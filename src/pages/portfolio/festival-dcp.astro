@@ -4,10 +4,10 @@ import T from "../../components/StudyText.astro";
 import RubyCaption from "../../components/RubyCaption.astro";
 import cues from "../../data/ruby-opening.json";
 import { withBase } from "../../lib/paths";
+import { dcpMedia as asset } from "../../lib/filmMedia";
 import "../../styles/film-study.css";
 import "../../styles/festival-dcp.css";
 
-const asset = (file:string) => withBase("/media/portfolio/festival-dcp/" + file);
 const doi = "https://doi.org/10.5594/SMPTE.ST428-7.2014";
 const fps = 24;
 const duration = 16 * fps;
@@ -55,7 +55,7 @@ const steps = [
 const title = "从 XML 到银幕 · DCP 放映测试";
 const description = "在 C329 用 Barco 投影机测试 DCP 外挂字幕，逐帧拆解 SMPTE ST 428-7 中的打轴、日文竖排、Ruby 注音和字幕交付。";
 ---
-<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} activePath="/portfolio" backgroundVariant="portfolio" preloadImage="/media/portfolio/festival-dcp/ruby-208.webp"
+<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} activePath="/portfolio" backgroundVariant="portfolio" preloadImage={asset("ruby-208.webp")}
     structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,description,author:{"@type":"Person",name:"祝庆"},citation:doi}}>
     <main class="film-study dcp">
         <div class="crumbs contain">

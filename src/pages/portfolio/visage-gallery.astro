@@ -2,9 +2,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import T from "../../components/StudyText.astro";
 import { withBase } from "../../lib/paths";
+import { visageMedia as asset } from "../../lib/filmMedia";
 import "../../styles/film-study.css";
 import "../../styles/visage-gallery.css";
-const asset = (file:string)=>withBase("/media/portfolio/visage-gallery/"+file);
 const shots = [
     {
         id:"wall", width:1280, label:"墙面", labelEn:"Wall",
@@ -24,7 +24,7 @@ const shots = [
 ];
 const title="《奈亚的橱窗》视效解析";
 const description="短片《奈亚的橱窗》的视效解析。跟随镜头看模拟直播、空间浮动文字，以及手机蓝幕抠像与换屏合成。";
-const cover="/media/portfolio/visage-gallery/mirror.webp";
+const cover=asset("mirror.webp");
 ---
 <BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} image={cover} preloadImage={cover} activePath="/portfolio" backgroundVariant="portfolio"
     structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,alternateName:"The Visage Gallery · VFX Breakdown",description,author:{"@type":"Person",name:"祝庆"},image:new URL(asset("mirror.webp"),Astro.site ?? Astro.url.origin).toString()}}>

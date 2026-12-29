@@ -1,6 +1,7 @@
 ---
 import DetroitPair from "../components/DetroitPair.astro";
 import RubyCaption from "../components/RubyCaption.astro";
+import { dcpMedia, visageMedia } from "../lib/filmMedia";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClickToPlayBilibili from "../components/ClickToPlayBilibili.astro";
 import { getReferenceGroups } from "../lib/contentArchive";
@@ -147,7 +148,7 @@ const collectionStructuredData = {
 
                 <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-reveal>
                     <div class="card-image">
-                        <img src={withBase("/media/portfolio/visage-gallery/mirror.webp")} alt="镜前悬浮的金色评论沿镜框弯曲" width="1600" height="1200" loading="lazy" decoding="async" />
+                        <img src={visageMedia("mirror.webp")} alt="镜前悬浮的金色评论沿镜框弯曲" width="1600" height="1200" loading="lazy" decoding="async" />
                         <span class="case-arrow" aria-hidden="true">↗</span>
                     </div>
                     <div class="card-info">
@@ -159,7 +160,7 @@ const collectionStructuredData = {
 
                 <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-reveal>
                     <div class="card-image ruby-cover">
-                        <img src={withBase("/media/portfolio/festival-dcp/ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
+                        <img src={dcpMedia("ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
                         <RubyCaption cue={1}/>
                         <span class="case-arrow" aria-hidden="true">↗</span>
                     </div>
