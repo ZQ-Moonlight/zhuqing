@@ -1,0 +1,216 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import T from "../../components/StudyText.astro";
+import RubyCaption from "../../components/RubyCaption.astro";
+import cues from "../../data/ruby-opening.json";
+import { withBase } from "../../lib/paths";
+import "../../styles/film-study.css";
+import "../../styles/festival-dcp.css";
+
+const asset = (file:string) => withBase("/media/portfolio/festival-dcp/" + file);
+const doi = "https://doi.org/10.5594/SMPTE.ST428-7.2014";
+const fps = 24;
+const duration = 16 * fps;
+const frames = [132, 208, 278, 306];
+const tc = (frame: number) => ["00", "00", Math.floor(frame/fps), frame%fps].map(v => String(v).padStart(2, "0")).join(":");
+const marked = cues[1].parts.map(([word, reading]) => reading ? word+"#"+reading+"#" : word).join("");
+const steps = [
+    {
+        key:"time", label:"时间码", labelEn:"Timing", title:"这行字会停留多久？", titleEn:"How long is the cue on screen?",
+        text:"第一句从第 2 秒第 4 帧开始，到第 7 秒第 19 帧消失。按每秒 24 帧算，一共显示 135 帧。两句之间留了 7 帧，正好能看到第一句退场、第二句接上的瞬间。",
+        textEn:"The first line comes in at 2 seconds and 4 frames and disappears at 7 seconds and 19 frames. At 24 fps, that gives it 135 frames on screen, with a seven-frame gap before the second line.",
+        note:"拖动时间线看字幕进出。点播放，听两句之间的停顿。",noteEn:"Scrub to check the cue boundaries. Press play to hear the pause between lines.",
+        source:"p. 13 · §6.1.2", alt:"TimeIn 定义字幕开始淡入的时间点", altEn:"TimeIn defines when the cue begins to fade in.",
+        lines:(cue:typeof cues[number])=>['<Subtitle TimeIn="'+tc(cue.start)+'"','          TimeOut="'+tc(cue.end)+'" …>'],
+        size:[1446,222], marks:[[44,57,14.5,15],[1.1,74,28,14]]
+    },
+    {
+        key:"ttb", label:"竖排", labelEn:"Direction", title:"让日文从上往下读", titleEn:"Reading from top to bottom",
+        text:"我把 Text 的 Direction 设成 ttb，让字顺着一条竖线往下排。再从画面左边量出 12%，从上边量出 15%，把这行字放在左上方。",
+        textEn:"I set Direction to ttb on the Text element. The line now runs down the screen. With left and top alignment, its anchor sits 12% in from the left and 15% down from the top.",
+        note:"ttb 决定阅读方向。Hposition 和 Vposition 决定起点。",noteEn:"ttb sets the reading direction. Hposition and Vposition place the line.",
+        source:"p. 22 · §6.3.5 · Table 7", alt:"表 7 将 ttb 定义为自上而下", altEn:"Table 7 defines ttb as top-to-bottom.",
+        lines:()=>['  <Text Direction="ttb"','    Halign="left" Hposition="12"','    Valign="top" Vposition="15">'],
+        size:[1365,87], marks:[[8.6,34,5.5,38],[23.6,34,13.2,38]]
+    },
+    {
+        key:"group", label:"配对", labelEn:"Pairing", title:"把读音绑在汉字上", titleEn:"Keeping each reading with its word",
+        text:"「少年」只有两个汉字，读音「しょうねん」却有五个假名。我把它们作为一组写进 Ruby。Rb 放正文，Rt 放读音，五个假名就能对着整个词居中。",
+        textEn:"少年 takes two kanji but five kana to read. I keep the word in Rb and its reading しょうねん in Rt. Grouping them inside Ruby lets the five kana sit beside the whole word.",
+        note:marked, noteEn:marked,
+        source:"p. 13 · Figure 4", alt:"Ruby 元素下的 Rb 与 Rt 配对关系", altEn:"The Ruby element groups Rb and Rt.",
+        lines:(cue:typeof cues[number])=>['    <Ruby><Rb>'+cue.parts[0][0]+'</Rb>'],
+        size:[654,333],marks:[[5,46,16,8],[62.5,21,12,8],[62.5,60,12,8]]
+    },
+    {
+        key:"position",label:"注音", labelEn:"Position", title:"假名应该放在哪一侧？", titleEn:"Which side gets the reading?",
+        text:"竖排时，Position 的默认值 before 会把读音排在正文右侧。我在 Rt 里写入 after，把读音移到左侧。Size 设为正文的一半，再用 Offset 调整间距。",
+        textEn:"In a vertical line the default position, before, puts the reading to the right. I used after to move it to the left. Size scales the reading to half the base type, and Offset adjusts the gap.",
+        note:"切换 before 和 after，对照一下两侧的留白。",noteEn:"Switch between before and after to compare the spacing.",
+        source:"p. 31 · §6.7.2",alt:"竖排使用 after 时，注音位于正文左侧",altEn:"For vertical text, after places the reading to the left.",
+        lines:(cue:typeof cues[number])=>['      <Rt Size="0.5" Position="after"','          Offset="0.15">'+cue.parts[0][1]+'</Rt>','    </Ruby>'],
+        size:[1446,372],marks:[[87.2,57,6.8,8.5],[13.3,76.2,62,8.5]]
+    }
+];
+const title = "从 XML 到银幕 · DCP 放映测试";
+const description = "在 C329 用 Barco 投影机测试 DCP 外挂字幕，逐帧拆解 SMPTE ST 428-7 中的打轴、日文竖排、Ruby 注音和字幕交付。";
+---
+<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} activePath="/portfolio" backgroundVariant="portfolio" preloadImage="/media/portfolio/festival-dcp/ruby-208.webp"
+    structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,description,author:{"@type":"Person",name:"祝庆"},citation:doi}}>
+    <main class="film-study dcp">
+        <div class="crumbs contain">
+            <a href={withBase("/portfolio/#festival-dcp")}><T cn="作品集" en="Portfolio" /></a>
+            <span class="mono">DIGITAL CINEMA &nbsp;/&nbsp; TIMED TEXT</span>
+        </div>
+        <header class="dcp-hero">
+            <div class="hero-art">
+                <img src={asset("ruby-208.webp")} width="1440" height="1080" fetchpriority="high" alt="《新世纪福音战士》片头的竖排字幕练习" data-aria-cn="《新世纪福音战士》片头的竖排字幕练习" data-aria-en="Vertical Japanese subtitle study using the Neon Genesis Evangelion opening."/>
+                <RubyCaption cue={1}/>
+                <span class="hero-time mono">{tc(208)} &nbsp;/&nbsp; 24 FPS</span>
+            </div>
+            <div class="hero-copy">
+                <div class="mono overline">C329 &nbsp;/&nbsp; BARCO &nbsp;·&nbsp; DCP</div>
+                <h1><T cn="从 XML 到银幕" en="From XML to the Screen" /></h1>
+                <p><T cn="DCP 放映测试 · 日文竖排与 Ruby 注音" en="DCP projection test · Vertical Japanese and ruby text" /></p>
+                <a class="launch-cue" href="#cue-time">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4L20 12L6 20Z"/></svg>
+                    <T cn="播放 EVA 片头示例" en="Play the EVA opening study" /> <span class="mono">00:16</span>
+                </a>
+            </div>
+        </header>
+        <nav class="study-nav contain" aria-label="章节" data-aria-cn="章节" data-aria-en="Chapters">
+            <a href="#timed-text"><span class="mono">01</span><T cn="打轴与排版" en="Timed text" /></a>
+            <a href="#package"><span class="mono">02</span><T cn="封装与交付" en="Packaging" /></a>
+            <a href="#screening"><span class="mono">03</span><T cn="现场放映" en="Projection" /></a>
+        </nav>
+
+        <section class="study-part contain" id="timed-text">
+            <div class="study-head">
+                <div>
+                    <div class="mono overline">01 &nbsp;/&nbsp; SMPTE ST 428-7:2014</div>
+                    <h2><T cn="给片头的两句歌配上注音" en="Two lines from the opening" /></h2>
+                </div>
+                <p><T cn="我选了《新世纪福音战士》片头的前两句，重新打轴，给汉字加上假名。往下滚，画面、XML 和标准原文会一起变化。后面是我在 C329 做的另一次放映测试。" en="I timed the first two lines of the Neon Genesis Evangelion opening and added kana beside the kanji. Scroll to compare each frame with the XML and the standard. The C329 projection test below used different material." /></p>
+            </div>
+            <div class="walkthrough" data-step="0" data-fps={fps}>
+                <div class="console">
+                    <nav class="step-index" aria-label="字幕参数" data-aria-cn="字幕参数" data-aria-en="Subtitle parameters">
+                        {steps.map((step,i) => <a href={"#cue-"+step.key} aria-current={i===0?"step":undefined}><span class="mono">0{i+1}</span><T cn={step.label} en={step.labelEn}/></a>)}
+                    </nav>
+                    <div class="monitor" data-side="after">
+                        <div class="film-frame">
+                            {frames.map((frame,i) => <img class="cue-still" data-frame={frame} width={frame===208?1440:912} height={frame===208?1080:684} loading="lazy" src={asset("ruby-"+frame+".webp")} alt="" hidden={i!==0}/>)}
+                            <video playsinline preload="none" aria-hidden="true" data-src={asset("ruby-opening.mp4")} width="640" height="480"
+                                aria-label="《新世纪福音战士》片头前 16 秒" data-aria-cn="《新世纪福音战士》片头前 16 秒" data-aria-en="First 16 seconds of the Neon Genesis Evangelion opening"></video>
+                            {cues.map((_,i) => <RubyCaption cue={i} hidden={i!==0}/>)}
+                            <div class="ruby-lens" aria-hidden="true"><RubyCaption cue={1} detail/></div>
+                            <div class="guides" aria-hidden="true"><span>12%</span><span>15%</span></div>
+                            <span class="monitor-label mono">EVA &nbsp; / &nbsp; 24 FPS</span>
+                            <div class="side-switch" hidden>
+                                {["before","after"].map(side=><button type="button" data-side={side} aria-pressed={side==="after"?"true":"false"}>{side}</button>)}
+                            </div>
+                            <div class="media-error" role="status" hidden><T cn="原声片段加载失败，仍可看分帧演示。点播放重试。" en="The clip is unavailable. Still frames remain active. Press play to retry." /></div>
+                        </div>
+                    </div>
+                    <div class="timebar">
+                        <button type="button" class="cue-play" aria-label="播放或暂停 16 秒片头" data-aria-cn="播放或暂停 16 秒片头" data-aria-en="Play or pause the 16-second excerpt" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="play-mark" d="M6 4L20 12L6 20Z"/><path class="pause-mark" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+                        </button>
+                        <div class="cue-track">
+                            {cues.map(cue=><span style={"left:"+cue.start/duration*100+"%;width:"+(cue.end-cue.start)/duration*100+"%"}></span>)}
+                            <input type="range" min="0" max={duration-1} step="1" value={frames[0]} aria-label="逐帧查看字幕" data-aria-cn="逐帧查看字幕" data-aria-en="Inspect the cue frame by frame"/>
+                        </div>
+                        <output aria-live="off">{tc(frames[0])}</output>
+                        <button type="button" class="cue-mute" aria-label="静音" data-aria-cn="静音" data-aria-en="Mute" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="sound-on" d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/><path class="sound-off" d="M16 9l6 6m0-6-6 6"/></svg>
+                        </button>
+                    </div>
+                    <div class="listing" role="region" aria-label="XML 片段" data-aria-cn="XML 片段" data-aria-en="XML excerpt">
+                        <div class="listing-title mono"><span>ruby-opening.xml</span><span><T cn="节选" en="EXCERPT" /></span></div>
+                        {cues.map((cue,n)=><pre hidden={n!==0}>{steps.map((step,i)=><code class:list={[{active:i===0}]}>{step.lines(cue).map(line=><span>{line}</span>)}</code>)}</pre>)}
+                    </div>
+                </div>
+                <div class="chapters">
+                    {steps.map((step,i)=>(
+                        <article class:list={["cue-note", {current:i===0}]} id={"cue-"+step.key}>
+                            <div class="mono"><em>0{i+1}</em> / 04 &nbsp;·&nbsp; {step.labelEn.toUpperCase()}</div>
+                            <h3><T cn={step.title} en={step.titleEn}/></h3>
+                            <p><T cn={step.text} en={step.textEn}/></p>
+                            <p class="nudge" lang={i===2?"ja":undefined}><T cn={step.note} en={step.noteEn}/></p>
+                            <figure class={"standard crop-"+step.key}>
+                                <a class="paper" href={asset("st428-"+step.key+".png")} target="_blank" rel="noopener" data-aria-cn={step.alt+"，放大原文"} data-aria-en={step.altEn+" Open full excerpt."} aria-label={step.alt+"，放大原文"}>
+                                    <img loading="lazy" src={asset("st428-"+step.key+".png")} alt={step.alt} width={step.size[0]} height={step.size[1]}/>
+                                    {step.marks.map(([x,y,w,h],index)=><i style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--delay:${index*.15}s`}></i>)}
+                                    {step.key==="position" && <><i class="before-mark" style="left:85.6%;top:38.5%;width:8.5%;height:8.5%;--delay:0s"></i><i class="before-mark" style="left:13.3%;top:57%;width:63.7%;height:8.5%;--delay:.15s"></i></>}
+                                </a>
+                                <figcaption><span>ST 428-7:2014 &nbsp;·&nbsp; {step.source}</span><a href={asset("st428-"+step.key+".png")} target="_blank" rel="noopener"><T cn="放大" en="Enlarge" /> ↗</a></figcaption>
+                            </figure>
+                        </article>
+                    ))}
+                </div>
+            </div>
+            <div class="resources">
+                <div><span class="mono">RUBY-OPENING.XML</span>
+                    <p class="small-copy"><T cn="这两条字幕共含四组 Ruby，下载版采用左侧注音（after），已通过 2014 版 XSD 结构校验。文件仅含字幕 XML，放映还需要字体和 DCP 封装。" en="The two cues contain four ruby pairs. The download uses left-side readings (after) and validates against the 2014 XSD. Projection also requires fonts and DCP packaging." /></p>
+                    <a class="read-on" href={asset("ruby-opening.xml")} download="ruby-opening.xml"><T cn="下载两句字幕 XML" en="Download both cues as XML" /> ↓</a>
+                </div>
+                <div><span class="mono">SMPTE ST 428-7:2014</span>
+                    <p class="small-copy"><T cn="上方摘图来自《D-Cinema Distribution Master — Subtitle》，重点标记为网页添加。原文版权归 SMPTE 所有。" en="Excerpts from D-Cinema Distribution Master — Subtitle, © SMPTE. Highlighting was added for this walkthrough." /></p>
+                    <a class="read-on" href={doi} target="_blank" rel="noopener"><T cn="查看标准原文" en="Read the standard" /> ↗</a>
+                </div>
+            </div>
+        </section>
+        <section class="study-part contain" id="package">
+            <div class="study-head">
+                <div><div class="mono overline">02 &nbsp;/&nbsp; DCP DELIVERY</div><h2><T cn="让字幕单独走一条轨" en="A track of its own" /></h2></div>
+                <p><T cn="在 C329 的课程测试里，我把字幕 XML 和字体封装到独立的 MXF 文件中，再让播放列表 CPL 里的 MainSubtitle 引用它。这样修改一个读音时，可以保留原有的画面和声音。" en="For my C329 class project, I packaged the timed XML and font resources in a separate subtitle MXF, referenced by MainSubtitle in the composition playlist (CPL). I could correct a reading without changing the picture or sound." /></p>
+            </div>
+            <div class="cpl">
+                <div class="cpl-title mono"><span>CPL &nbsp; / &nbsp; REEL 01</span><span>2K FLAT &nbsp; · &nbsp; 24 FPS</span></div>
+                {[["MainPicture","画面","Picture"],["MainSound","声音","Sound"],["MainSubtitle","字幕","Subtitles"]].map(([id,cn,en],i)=><div class="track-row">
+                    <span><T cn={cn} en={en}/></span>
+                    <span class="track-name">{id}</span>
+                    <div class={"track-graphic track-"+i} aria-hidden="true"></div>
+                    <span>1,919 <T cn="帧" en="frames"/></span>
+                </div>)}
+                <div class="cpl-foot"><T cn="测试包核对记录" en="Test package check" /><span><T cn="18 条字幕　/　10 组 Ruby" en="18 cues　/　10 ruby pairs" /></span></div>
+            </div>
+            <p class="small-copy track-caption"><T cn="三轨长度取自测试包的 CPL。上图只比较轨道总长，字幕轨内仍有无对白的空段。" en="Track lengths come from the test CPL. The diagram compares total durations, including gaps between cues." /></p>
+        </section>
+        <section class="study-part contain screening" id="screening">
+            <figure>
+                <div class="photo">
+                    <img src={asset("c329-ceiling.webp")} width="1706" height="240" loading="lazy" alt=""/>
+                    <div class="photo-detail">
+                        <img src={asset("c329-detail.webp")} width="204" height="532" loading="lazy" alt="C329 实拍局部，星和郷里的读音位于汉字左侧"/>
+                        <div class="loupe">
+                            <span class="mono">C329 &nbsp;/&nbsp; BARCO</span>
+                            <div class="zoom"><img src={asset("c329-detail.webp")} width="204" height="532" loading="lazy" alt=""/></div>
+                            <span class="cut-note"><T cn="注音局部放大" en="Reading detail" /></span>
+                        </div>
+                    </div>
+                </div>
+                <figcaption class="small-copy"><T cn="C329 放映现场照片裁切，保留银幕左侧的字幕细节。" en="Cropped photograph of the projection in C329, showing the left edge of the screen." /></figcaption>
+            </figure>
+            <div>
+                <div class="mono overline">03 &nbsp;/&nbsp; PROJECTION TEST</div>
+                <h2><T cn="回到银幕前检查" en="Back in the screening room" /></h2>
+                <p><T cn="在 C329 教室，我用系里的 Barco 投影机放映了测试包。看现场照片里的「星」，左边的「ほし」是一个很好的检查点。只看 XML，很难判断这些小字投出来之后能不能读清。" en="I played the test package on the department’s Barco projector in C329. Look for ほし to the left of 星 in the photograph. The XML can specify that relationship, but the projection shows how legible the small characters are." /></p>
+                <ul>
+                    <li><T cn="先核对入点和出点，确认声音、画面和字幕对得上。" en="Check the in and out points against the picture and sound." /></li>
+                    <li><T cn="逐行看汉字、假名和音符，检查缺字、错位和裁切。" en="Check kanji, kana and musical symbols for missing glyphs, offsets and clipping." /></li>
+                    <li><T cn="从观众席再读一遍，留意小字的间距和亮度。" en="Read from the audience seats to judge spacing and brightness." /></li>
+                </ul>
+                <p class="small-copy"><T cn="这次测试是数字影院课程实践。另一次在 ISFVF 字幕组的工作中，我整理了双语打轴、画幅和交接方法。" en="This projection test was a digital cinema class project. My separate ISFVF notes cover bilingual timing, formats and handoff." /></p>
+                <a class="read-on" href={withBase("/blog/isfvf-subtitle-workflow/")}><T cn="读 ISFVF 字幕组工作流" en="Read my ISFVF subtitling notes" /> ↗</a>
+            </div>
+        </section>
+        <footer class="contain study-end">
+            <a href={withBase("/portfolio/#festival-dcp")}><T cn="作品集" en="Portfolio" /></a>
+            <a href={withBase("/portfolio/visage-gallery/")}><T cn="《奈亚的橱窗》视效解析" en="The Visage Gallery · VFX" /></a>
+        </footer>
+    </main>
+</BaseLayout>
+<script>
+    import "../../scripts/festival-dcp";
+</script>

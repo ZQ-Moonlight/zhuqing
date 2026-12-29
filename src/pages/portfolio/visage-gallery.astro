@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import T from "../../components/StudyText.astro";
+import { withBase } from "../../lib/paths";
+import "../../styles/film-study.css";
+import "../../styles/visage-gallery.css";
+const asset = (file:string)=>withBase("/media/portfolio/visage-gallery/"+file);
+const shots = [
+    {
+        id:"wall", width:1280, label:"墙面", labelEn:"Wall",
+        cn:"我在 Fusion 里摆好三维相机，让两行字顺着海报的透视悬在墙前。",
+        en:"I set up a 3D camera in Fusion and aligned two floating lines with the posters on the wall."
+    },
+    {
+        id:"mirror", width:1600, label:"镜框", labelEn:"Mirror",
+        cn:"用一条曲线牵着字绕过椭圆镜框，把中间的倒影留出来。",
+        en:"I set the type on a curved path around the oval frame, leaving the reflection clear."
+    },
+    {
+        id:"desk", width:1280, label:"桌面", labelEn:"Desk",
+        cn:"让字沿桌边向远处排开，再用点光和方向光照出字面的明暗。",
+        en:"The words recede along the desk. A point light and a directional light shade the letters."
+    }
+];
+const title="《奈亚的橱窗》视效解析";
+const description="短片《奈亚的橱窗》的视效解析。跟随镜头看模拟直播、空间浮动文字，以及手机蓝幕抠像与换屏合成。";
+const cover="/media/portfolio/visage-gallery/mirror.webp";
+---
+<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} image={cover} preloadImage={cover} activePath="/portfolio" backgroundVariant="portfolio"
+    structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,alternateName:"The Visage Gallery · VFX Breakdown",description,author:{"@type":"Person",name:"祝庆"},image:new URL(asset("mirror.webp"),Astro.site ?? Astro.url.origin).toString()}}>
+    <main class="film-study visage">
+        <div class="crumbs contain">
+            <a href={withBase("/portfolio/#visage-gallery")}><T cn="作品集" en="Portfolio"/></a>
+            <span class="mono">SHORT FILM &nbsp;/&nbsp; VFX BREAKDOWN</span>
+        </div>
+        <header class="visage-hero">
+            <div class="visage-still">
+                <img src={asset("mirror.webp")} width="1600" height="1200" alt="金色评论沿椭圆镜框悬浮在梳妆台上方" data-aria-cn="金色评论沿椭圆镜框悬浮在梳妆台上方" data-aria-en="Golden lettering curves around the oval mirror above the dressing table." fetchpriority="high"/>
+            </div>
+            <div class="visage-intro">
+                <div class="mono overline"><T cn="短片视效解析" en="VISUAL EFFECTS"/></div>
+                <h1><T cn="奈亚的橱窗" en="The Visage Gallery"/></h1>
+                <div class="subhead"><T cn="The Visage Gallery" en="奈亚的橱窗"/></div>
+                <p><T cn="直播间里的评论越过屏幕，落在墙上，绕过镜框，一直延伸到她的桌边。" en="Comments spill out of a livestream, onto the wall, around the mirror and across her desk." /></p>
+                <div class="hero-spec mono">FUSION &nbsp; / &nbsp; 3840 × 2880 &nbsp; / &nbsp; 24 FPS</div>
+            </div>
+        </header>
+        <nav class="study-nav contain" aria-label="镜头章节" data-aria-cn="镜头章节" data-aria-en="Shot chapters">
+            <a href="#livestream"><span class="mono">01</span><T cn="模拟直播" en="Livestream"/></a>
+            <a href="#floating"><span class="mono">02</span><T cn="浮动字" en="Floating type"/></a>
+            <a href="#phone"><span class="mono">03</span><T cn="抠蓝与换屏" en="Screen insert"/></a>
+        </nav>
+
+        <section class="sequence contain" id="livestream" aria-labelledby="live-title">
+            <div class="pin">
+                <div class="chapter">
+                    <div class="overline mono">01 &nbsp;/&nbsp; LIVESTREAM UI</div>
+                    <h2 id="live-title"><T cn="拍完了，才开播。" en="Live, in post."/></h2>
+                </div>
+                <figure class="scene live-scene">
+                    <div class="crop">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset={asset("live-compact.webp")} width="2304" height="1728"/>
+                            <img src={asset("live-frames.webp")} class="sheet" width="3264" height="2448" loading="lazy" decoding="async" alt="主播微笑时，生日祝福、爱心和礼物出现在画面两侧" data-aria-cn="主播微笑时，生日祝福、爱心和礼物出现在画面两侧" data-aria-en="As the host smiles, birthday greetings, hearts and gifts appear on both sides."/>
+                        </picture>
+                        <img src={asset("plate.webp")} class="plate" width="1280" height="960" loading="lazy" decoding="async" alt="未叠加直播界面的同帧实拍" data-aria-cn="未叠加直播界面的同帧实拍" data-aria-en="The same shot before adding the interface."/>
+                        <i class="seam" aria-hidden="true"></i>
+                    </div>
+                </figure>
+                <div class="notes">
+                    <p><T cn="我把直播界面做成两层。气泡和辉光叠在实拍上，跟着背景变亮。评论、图标和边框单独放在上层，保持清晰。" en="I built the interface in two layers. Bubbles and glows pick up light from the footage. Comments, icons and borders stay crisp on top."/></p>
+                    <p><T cn="她一笑，右下角的礼物就跳出「+1」。用自己写的工具，我可以逐帧安排每条祝福出现的时机。" en="As she smiles, a little “+1” pops up over the gifts. I wrote a tool to time each birthday wish to the frame."/></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sequence contain reverse" id="floating" aria-labelledby="type-title">
+            <div class="pin">
+                <div class="chapter">
+                    <div class="overline mono">02 &nbsp;/&nbsp; TYPE IN SPACE</div>
+                    <h2 id="type-title"><T cn="评论走进了房间。" en="Comments enter the room."/></h2>
+                </div>
+                <figure class="scene type-scene">
+                    {shots.map(shot=>(
+                        <img src={asset(shot.id+".webp")} width={shot.width} height={shot.width*.75} loading="lazy" decoding="async" alt={shot.cn} data-aria-cn={shot.cn} data-aria-en={shot.en}/>
+                    ))}
+                </figure>
+                <div class="notes placements">
+                    {shots.map(shot=>(
+                        <p><strong><T cn={shot.label} en={shot.labelEn}/></strong><T cn={shot.cn} en={shot.en}/></p>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="sequence contain" id="phone" aria-labelledby="phone-title">
+            <div class="pin">
+                <div class="chapter">
+                    <div class="overline mono">03 &nbsp;/&nbsp; SCREEN REPLACEMENT</div>
+                    <h2 id="phone-title"><T cn="把画面放回手机。" en="Back on the phone."/></h2>
+                </div>
+                <figure class="scene phone-scene">
+                    <div class="crop">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset={asset("phone-compact.webp")} width="2304" height="1728"/>
+                            <img src={asset("phone-frames.webp")} class="sheet" width="3360" height="2520" loading="lazy" decoding="async" alt="手持手机换屏合成，视频随手机一起转动" data-aria-cn="手持手机换屏合成，视频随手机一起转动" data-aria-en="The finished screen replacement moves with the handheld phone."/>
+                        </picture>
+                        <svg class="tracker" viewBox="0 0 1200 900" aria-hidden="true">
+                            <polygon fill="#ffc55c09" stroke="#ffda82" vector-effect="non-scaling-stroke" stroke-width="1.4"/>
+                            {[0,1,2,3].map(()=><g><path d="M-19 0H19 M0-19V19" fill="none" stroke="#ffda82" vector-effect="non-scaling-stroke" stroke-width="1.25"/><circle r="6.5" fill="#ffdc86" stroke="#3b2912" stroke-width="2"/></g>)}
+                        </svg>
+                    </div>
+                </figure>
+                <div class="notes">
+                    <p><T cn="实拍时，蓝屏上留了五个十字。我用 Clean Plate 和 Delta Keyer 抠掉蓝色，保留手机的圆角和听筒缺口。" en="Five crosses mark the blue screen. I used Clean Plate and Delta Keyer to remove the blue while keeping the rounded corners and speaker notch."/></p>
+                    <p>
+                        <T cn="再用 Fusion 的平面跟踪把视频贴进屏幕，手腕一转，画面也跟着倾斜。" en="Fusion’s planar tracker pins the insert to the display as the wrist turns."/>
+                        <span class="tracking-note"><T cn="金线标出跟踪平面，边缘由抠像裁切。" en="Gold outlines the tracked plane. The key trims its edges."/></span>
+                    </p>
+                    <div class="sources">
+                        <figure>
+                            <img src={asset("phone-plate.jpg")} width="312" height="175" loading="lazy" alt="蓝幕手机上的五个十字跟踪标记" data-aria-cn="蓝幕手机上的五个十字跟踪标记" data-aria-en="Five tracking crosses on the blue phone display."/>
+                            <figcaption><T cn="蓝幕 · 工程缩略图" en="Blue screen · Thumbnail"/></figcaption>
+                        </figure>
+                        <figure>
+                            <div class="crop">
+                                <img src={asset("insert-frames.webp")} class="sheet" width="1152" height="648" loading="lazy" decoding="async" alt="放进手机屏幕的原始画面" data-aria-cn="放进手机屏幕的原始画面" data-aria-en="Original footage used for the screen insert."/>
+                            </div>
+                            <figcaption><T cn="屏幕素材" en="Screen insert"/></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="contain study-end">
+            <a href={withBase("/portfolio/#visage-gallery")}><T cn="作品集" en="Portfolio" /></a>
+            <a href={withBase("/portfolio/festival-dcp/")}><T cn="从 XML 到银幕 · DCP 放映测试" en="From XML to the Screen · DCP" /></a>
+        </footer>
+    </main>
+</BaseLayout>
+<script>
+    import "../../scripts/visage-gallery";
+</script>

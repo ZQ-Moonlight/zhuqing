@@ -21,6 +21,8 @@ export const GET: APIRoute = async ({ site }) => {
         { path: "portfolio/", priority: "0.9" },
         { path: "portfolio/detroit/", priority: "0.8" },
         { path: "portfolio/space-previs/", priority: "0.8" },
+        { path: "portfolio/visage-gallery/", priority: "0.8" },
+        { path: "portfolio/festival-dcp/", priority: "0.8" },
         { path: "blog/", priority: "0.8" },
     ];
 

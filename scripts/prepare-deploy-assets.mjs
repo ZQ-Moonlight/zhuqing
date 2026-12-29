@@ -4,9 +4,19 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { MAX_DEPLOY_BYTES } from "./deploy-limits.mjs";
 import { getPdfSources } from "./pdf-sources.mjs";
+import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
+
+// Older layouts still reference these names. Keep the uncropped screening
+// photograph in the local source tree only, outside both public build assets.
+const legacyPhoto = path.join(dist, "media/portfolio/post-production/images/dcp-screening");
+const sky = sharp(path.join(dist, "media/portfolio/festival-dcp/night-sky.svg"));
+await Promise.all([
+  sky.clone().jpeg({ quality: 89 }).toFile(legacyPhoto + ".jpg"),
+  sky.clone().webp({ quality: 90 }).toFile(legacyPhoto + ".webp"),
+]);
 
 // Keep the original release in public intact. Only change its transport in dist.
 const gamePath = path.join(dist, "play/puguang/index.html");

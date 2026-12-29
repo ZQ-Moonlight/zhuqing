@@ -1,0 +1,149 @@
+.visage{--spot:#f4c684;--gold:#ffdc9a;--paper:#fbf0dc}
+:root[data-theme=light] .visage{--spot:#8a4815}
+.visage .visage-hero{width:min(1472px,100% - var(--gutter));margin:auto;position:relative;isolation:isolate;display:grid;grid-template-columns:100%;align-items:center;overflow:hidden;background:#17090b;border-radius:5px;color:var(--paper)}
+.visage .visage-still{position:relative;grid-area:1/1;width:66%;margin-left:auto;align-self:stretch}
+.visage .visage-still img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.visage .visage-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 22% 40%,#591a215c 0%,transparent 53%),linear-gradient(125deg,#15090a 15%,#3d1615 50%,#120604 78%)}
+.visage .visage-intro{grid-area:1/1;position:relative;left:5.5%;width:36%;padding-block:26px;text-shadow:0 2px 19px #1405009e}
+.visage .visage-intro .overline{color:var(--gold);letter-spacing:.24em;margin-bottom:26px}
+.visage .visage-intro h1{font-size:clamp(2.65rem,5.8vw,5.8rem);letter-spacing:.02em;font-weight:500;line-height:1.28}
+.visage .visage-intro .subhead{font:italic 400 clamp(1.4rem,2.5vw,2.7rem)/1.35 Georgia,"Times New Roman",serif;margin-top:9px;color:var(--gold)}
+html[lang=en] .visage .visage-intro h1{font:500 clamp(3.2rem,6.4vw,6rem)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+html[lang=en] .visage .visage-intro .subhead{font:500 clamp(1.2rem,2vw,1.8rem)/1.3 var(--font-display);letter-spacing:.19em;margin-top:18px}
+.visage .visage-intro p{color:#eddbce;margin:clamp(22px,3vw,43px) 0;width:87%;max-width:21em;line-height:1.93;font-size:clamp(.94rem,1.25vw,1.25rem)}
+.visage .hero-spec{color:#e1b49e;letter-spacing:.105em;font-size:clamp(.625rem,.92vw,.82rem)}
+body:has(.visage){overflow-x:clip}
+.visage section.sequence[id]{
+    margin-block:var(--space,clamp(68px,12svh,145px));
+    position:relative;
+    scroll-margin-top:var(--hold,calc(var(--header-height) + 25px));
+}
+.visage section.sequence[id]:first-of-type{margin-top:clamp(48px,8svh,98px)}
+.visage .pin{
+    display:grid;
+    grid-template-areas:"image ." "image title" "image notes" "image .";
+    grid-template-rows:1fr auto auto 1fr;
+    grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);
+    column-gap:clamp(38px,5.6vw,90px);
+    align-items:center;
+}
+.visage .reverse .pin{
+    grid-template-areas:". image" "title image" "notes image" ". image";
+    grid-template-columns:minmax(0,1fr) minmax(0,1.92fr);
+}
+.visage .chapter{grid-area:title;align-self:end;padding-bottom:clamp(18px,2.3vw,32px)}
+.visage .chapter h2{font-size:clamp(1.76rem,3.2vw,3rem);font-weight:500;letter-spacing:-.04em}
+:root[lang=en] .visage .chapter h2{font:500 clamp(2.5rem,4.3vw,4.55rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+.visage .notes{grid-area:notes;align-self:start;display:grid;gap:clamp(14px,1.6vw,24px);min-width:0}
+.visage .notes p{line-height:1.83;letter-spacing:.005em;color:var(--text-main)}
+.visage .notes strong{color:var(--spot);font-weight:600;margin-right:.72em}
+.visage .scene{
+    grid-area:image;
+    align-self:center;
+    width:100%;
+    margin:auto;
+    max-width:max(420px,calc((100svh - var(--header-height) - 76px) * 4 / 3));
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    isolation:isolate;
+    background:#190c0b;
+    box-shadow:0 24px 70px -37px #23060280;
+}
+.visage .crop{aspect-ratio:4/3;position:relative;overflow:hidden}
+.visage .crop .sheet{
+    position:absolute;
+    inset:0 auto auto 0;
+    width:300%;
+    max-width:none;
+    height:300%;
+    transform:translate(var(--x,0%),var(--y,0%));
+}
+.visage .plate,.visage .tracker,.visage .seam{position:absolute;inset:0;pointer-events:none}
+.visage .plate{clip-path:inset(0 0 0 var(--cut,100%))}
+.visage .seam{left:var(--cut,100%);width:1px;opacity:var(--line,0);background:#fff0bc;box-shadow:0 0 16px 1px #ffdc9a9c}
+.visage .type-scene{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:transparent}
+.visage .type-scene img:first-child{grid-column:1/-1}
+.visage .tracker{width:100%;height:100%;opacity:var(--outline,0);filter:drop-shadow(0 1px 3px #10090899)}
+.visage .tracking-note{display:none}
+.visage .sources{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px;padding-top:6px}
+.visage .sources figure{max-width:312px;min-width:0}
+.visage .sources .crop,.visage .sources figure>img{width:100%;aspect-ratio:16/9;border-radius:3px}
+.visage .sources figcaption{margin-top:8px;color:var(--text-muted);line-height:1.4;font-size:.8rem}
+
+/* Hold only the artwork that fits comfortably in the viewport. */
+.visage [data-scrub]::after{content:"";display:block;height:var(--run,clamp(460px,75svh,790px))}
+.visage [data-scrub] .pin{position:sticky;top:var(--hold)}
+.visage [data-scrub] .notes p{color:var(--text-muted);transition:color .22s}
+.visage [data-scrub] .notes .current{color:var(--text-main)}
+.visage [data-scrub] .tracking-note{display:inline}
+.visage [data-scrub] .type-scene{display:block;aspect-ratio:4/3;background:#190c0b}
+.visage [data-scrub] .type-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visage [data-scrub] .type-scene img+img{opacity:0;transition:opacity .28s ease}
+.visage [data-scrub] .type-scene img.revealed{opacity:1}
+.visage [data-scrub] .scene{transform:scale(var(--scale,1))}
+.visage [data-scrub] .scene:not(.type-scene) .crop{clip-path:inset(.5px round 5px)}
+.visage [data-scrub] .placements p{position:relative;padding-left:20px}
+.visage [data-scrub] .placements p::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--spot)}
+.visage [data-scrub] .placements .current::before{background:var(--spot);box-shadow:0 0 10px #ffbc5b4f}
+
+.visage [data-flow]::after{display:none}
+.visage [data-flow] .pin{position:relative;top:auto}
+.visage .sequence:not([data-scrub]) :is(.tracker,.seam,.plate){display:none}
+@media(max-width:1080px){
+    .visage .pin,.visage .reverse .pin{column-gap:36px}
+    .visage .notes p{font-size:.95rem;line-height:1.72}
+    .visage .sources{gap:11px;padding-top:0}
+    .visage .sources figcaption{font-size:.75rem}
+}
+@media(max-width:850px){
+    .visage .pin,.visage .reverse .pin{
+        grid-template-areas:"title" "image" "notes";
+        grid-template-rows:auto auto auto;
+        grid-template-columns:minmax(0,1fr);
+        gap:clamp(14px,2.15svh,23px);
+        max-width:620px;
+        margin:auto;
+    }
+    .visage .chapter{padding:0}
+    .visage .chapter .overline{margin-bottom:6px}
+    .visage .chapter h2{font-size:clamp(1.65rem,5.3vw,2.15rem)}
+    :root[lang=en] .visage .chapter h2{font-size:clamp(1.85rem,6.8vw,2.4rem)}
+    .visage .scene{max-width:max(300px,51svh)}
+    .visage .notes{gap:11px}
+    .visage .notes p{font-size:clamp(.875rem,2.3vw,1rem);line-height:1.68}
+    .visage .sources{max-width:425px;margin-top:2px}
+    .visage .sources figcaption{margin-top:6px;font-size:.73rem}
+    .visage .sequence{--space:76px;--run:clamp(380px,63svh,580px)}
+    .visage [data-scrub] .placements p{padding-left:16px}
+    .visage [data-scrub] .placements p::before{top:.55em}
+}
+@media(max-width:850px) and (max-height:760px){
+    .visage .pin,.visage .reverse .pin{gap:13px}
+    .visage .scene{max-width:46svh}
+    .visage .notes{gap:8px}
+    .visage .notes p{font-size:.86rem;line-height:1.58}
+    .visage .sources{max-width:310px}
+    .visage .chapter .overline{font-size:.6rem;margin-bottom:3px}
+}
+
+@media(min-width:701px) and (max-width:890px){
+    .visage .visage-intro{left:4%;width:38%}
+    .visage .visage-intro .overline{margin-bottom:14px}
+    .visage .visage-intro p{width:96%;line-height:1.68;margin:17px 0}
+    html[lang=en] .visage .visage-intro h1{font-size:6vw}
+    html[lang=en] .visage .visage-intro .subhead{margin-top:12px}
+}
+@media(max-width:700px){
+    .visage .visage-hero{width:100%;border-radius:0;display:block}
+    .visage .visage-hero:before{background:linear-gradient(#340d0e 36%,#1b0b0c 66%,#220c0c)}
+    .visage .visage-still{width:100%}
+    .visage .visage-still img{height:auto;mask-image:linear-gradient(#000 73%,transparent)}
+    .visage .visage-intro{width:auto;text-align:left;position:relative;left:0;margin-top:-9%;padding:0 var(--gutter) 29px}
+    .visage .visage-intro h1{font-size:clamp(2.5rem,10vw,3.4rem)}
+    html[lang=en] .visage .visage-intro h1{font-size:clamp(2.2rem,9.2vw,3.5rem)}
+    .visage .visage-intro .overline{margin-bottom:9px;font-size:.63rem}
+    .visage .visage-intro .subhead{font-size:1.45rem;margin-top:4px}
+    .visage .visage-intro p{margin:18px 0 0;width:auto;font-size:.93rem;line-height:1.8;max-width:31em}
+    .visage .hero-spec{font-size:.62rem;margin-top:20px}
+}

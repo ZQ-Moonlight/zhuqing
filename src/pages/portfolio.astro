@@ -1,4 +1,6 @@
 ---
+import DetroitPair from "../components/DetroitPair.astro";
+import RubyCaption from "../components/RubyCaption.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClickToPlayBilibili from "../components/ClickToPlayBilibili.astro";
 import { getReferenceGroups } from "../lib/contentArchive";
@@ -78,13 +80,15 @@ const collectionStructuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "作品集 | 祝庆 Zhu Qing",
-    description: "祝庆的独立游戏、影视后期、UE5 交互、MetaHuman 与数字人工作流部分作品。",
+    description: "祝庆的独立游戏、UE5 交互、视效合成、数字人制作与 DCP 字幕放映案例。",
     url: portfolioUrl,
     mainEntity: {
         "@type": "ItemList",
         itemListElement: [
             { "@type": "CreativeWork", name: "《扑光：今夜回家》", url: new URL(withBase("/portfolio/puguang/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《星际险境》", url: new URL(withBase("/portfolio/space-previs/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "《奈亚的橱窗》视效解析", url: new URL(withBase("/portfolio/visage-gallery/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "从 XML 到银幕 · DCP 放映测试", url: new URL(withBase("/portfolio/festival-dcp/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "UE5 剧情动画与交互扫描流程", url: new URL(withBase("/portfolio/ue-cinematics-pipeline/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《底特律：化身为人》场景与交互复刻", url: new URL(withBase("/portfolio/detroit/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "MetaHuman 与数字人光场流程", url: new URL(withBase("/portfolio/metahuman/"), Astro.site ?? Astro.url.origin).toString() },
@@ -100,7 +104,7 @@ const collectionStructuredData = {
 
 <BaseLayout
     title="作品集 | 祝庆 Zhu Qing"
-    description="祝庆的独立游戏、影视后期、UE5 交互、MetaHuman 与数字人工作流部分作品。"
+    description="祝庆的独立游戏、UE5 交互、视效合成、数字人制作与 DCP 字幕放映案例。"
     activePath="/portfolio"
     backgroundVariant="portfolio"
     structuredData={collectionStructuredData}
@@ -141,29 +145,32 @@ const collectionStructuredData = {
                     </div>
                 </a>
 
-                <a href={withBase("/portfolio/ue-cinematics-pipeline")} class="project-card" data-reveal>
+                <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-reveal>
                     <div class="card-image">
-                        <img src={withBase("/media/portfolio/ue-cinematics-pipeline/images/cover.webp")} alt="UE5 cinematic integration and scan workflow" loading="lazy" />
-                        <span class="card-hover" data-i18n-cn="查看流程文档" data-i18n-en="View Pipeline Notes">查看流程文档</span>
+                        <img src={withBase("/media/portfolio/visage-gallery/mirror.webp")} alt="镜前悬浮的金色评论沿镜框弯曲" width="1600" height="1200" loading="lazy" decoding="async" />
+                        <span class="case-arrow" aria-hidden="true">↗</span>
                     </div>
                     <div class="card-info">
-                        <span class="category" data-i18n-cn="UE5 / Cinematics / 技术导演" data-i18n-en="UE5 / Cinematics / Technical Direction">UE5 / Cinematics / 技术导演</span>
-                        <h3 data-i18n-cn="UE5 剧情动画与交互扫描流程" data-i18n-en="UE5 Cinematic and Interactive Scan Pipeline">UE5 剧情动画与交互扫描流程</h3>
-                        <p data-i18n-cn="从白模、Sequencer、蓝图触发、扫描特效、UI 到雨水材质的过程复盘，强调如何把剧情动画落到可交互引擎片段。" data-i18n-en="A process case study covering blockout, Sequencer, Blueprint triggers, scan effects, UI, and rain shaders for an interactive cinematic sequence.">从白模、Sequencer、蓝图触发、扫描特效、UI 到雨水材质的过程复盘，强调如何把剧情动画落到可交互引擎片段。</p>
+                        <span class="category" data-i18n-cn="短片 / 视效合成" data-i18n-en="Short Film / VFX Breakdown">短片 / 视效合成</span>
+                        <h3 data-i18n-cn="《奈亚的橱窗》视效解析" data-i18n-en="The Visage Gallery · VFX Breakdown">《奈亚的橱窗》视效解析</h3>
+                        <p data-i18n-cn="搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。" data-i18n-en="Building a fictional livestream, wrapping comments around a mirror and replacing a moving phone screen.">搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。</p>
                     </div>
                 </a>
 
-                <a href={withBase("/portfolio/detroit")} class="project-card" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/detroit/images/cover.webp")} alt="Detroit Become Human UE5 recreation" loading="lazy" />
-                        <span class="card-hover" data-i18n-cn="查看技术复盘" data-i18n-en="View Case Study">查看技术复盘</span>
+                <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-reveal>
+                    <div class="card-image ruby-cover">
+                        <img src={withBase("/media/portfolio/festival-dcp/ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
+                        <RubyCaption cue={1}/>
+                        <span class="case-arrow" aria-hidden="true">↗</span>
                     </div>
                     <div class="card-info">
-                        <span class="category" data-i18n-cn="UE5 / 交互叙事" data-i18n-en="UE5 / Interactive Narrative">UE5 / 交互叙事</span>
-                        <h3 data-i18n-cn="《底特律：化身为人》场景与交互复刻" data-i18n-en="Detroit: Become Human Scene & Interaction Recreation">《底特律：化身为人》场景与交互复刻</h3>
-                        <p data-i18n-cn="章节级交互还原，包含蓝图 QTE、关卡序列、环境扫描、虚拟制片适配与镜头流程复盘。" data-i18n-en="A chapter-level interactive recreation covering Blueprint QTEs, level sequences, environmental scanning, virtual-production adaptation, and camera workflow notes.">章节级交互还原，包含蓝图 QTE、关卡序列、环境扫描、虚拟制片适配与镜头流程复盘。</p>
+                        <span class="category" data-i18n-cn="数字影院 / 外挂字幕" data-i18n-en="Digital Cinema / Timed Text">数字影院 / 外挂字幕</span>
+                        <h3 data-i18n-cn="从 XML 到银幕 · DCP 放映测试" data-i18n-en="From XML to the Screen · DCP Projection Test">从 XML 到银幕 · DCP 放映测试</h3>
+                        <p data-i18n-cn="用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。" data-i18n-en="Explore vertical Japanese and ruby text in the Evangelion opening, then see my separate Barco projection test in C329.">用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。</p>
                     </div>
                 </a>
+
+                <DetroitPair />
 
                 <a href={withBase("/portfolio/metahuman")} class="project-card" data-reveal>
                     <div class="card-image">
@@ -200,18 +207,6 @@ const collectionStructuredData = {
                         <p data-i18n-cn="围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。" data-i18n-en="An ICVFX workflow organized around LED volumes, nDisplay configuration, real-time playback, and main-camera viewpoint management.">围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。</p>
                     </div>
                 </a>
-
-                <article class="project-card project-card--summary" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/post-production/images/dcp-screening.webp")} alt="DCP screening on Barco projector" loading="lazy" />
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="DCP / 电影节字幕" data-i18n-en="DCP / Festival Subtitles">DCP / 电影节字幕</span>
-                        <span class="card-status" data-i18n-cn="项目简述" data-i18n-en="Brief">项目简述</span>
-                        <h3 data-i18n-cn="电影节 DCP 与外挂字幕放映" data-i18n-en="Festival DCP and External Subtitle Screening">电影节 DCP 与外挂字幕放映</h3>
-                        <p data-i18n-cn="这张图拍自C329教室，使用系里的 Barco 投影机完成 DCP 放映测试，并制作日语竖排加 ruby 注音的外挂字幕，字幕以外挂形式展示，不烧入画面。" data-i18n-en="A DCP screening test on the department's Barco projector, paired with external Japanese vertical subtitles with ruby annotation rather than burned-in text.">这张图拍自C329教室，使用系里的 Barco 投影机完成 DCP 放映测试，并制作日语竖排加 ruby 注音的外挂字幕，字幕以外挂形式展示，不烧入画面。</p>
-                    </div>
-                </article>
 
                 <article class="project-card project-card--summary" data-reveal>
                     <div class="card-image">
@@ -464,6 +459,16 @@ const collectionStructuredData = {
         line-height: 1;
         padding: 5px 9px;
     }
+
+    .story-card {scroll-margin-top:calc(var(--header-height) + 22px)}
+    .story-card .card-image {container-type:inline-size;background:#0b101d}
+    .story-card .card-image img {filter:none}
+    .story-card:focus-visible {outline:2px solid var(--accent);outline-offset:6px}
+    .story-card:is(:hover,:focus-visible) img {transform:scale(1.025);filter:brightness(1.08)}
+    .story-card .case-arrow {position:absolute;bottom:16px;right:16px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff85;border-radius:50%;font:21px/1 var(--font-sans);color:white;background:#080b1259;transition:transform .32s,background .32s}
+    .story-card:is(:hover,:focus-visible) .case-arrow{transform:translate(3px,-3px);background:#0009}
+    .ruby-cover {--cue-size:4.85cqw}
+    @media(prefers-reduced-motion:reduce){.story-card .case-arrow,.story-card img{transition:none!important;transform:none!important}}
 
     .project-card--summary .card-image::after {
         content: "Brief";

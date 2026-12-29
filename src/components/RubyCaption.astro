@@ -1,0 +1,70 @@
+---
+import cues from "../data/ruby-opening.json";
+
+interface Props {
+    cue: number;
+    hidden?: boolean;
+    detail?: boolean;
+}
+const {cue, hidden = false, detail = false} = Astro.props;
+const {plain, parts, start, end} = cues[cue];
+---
+<span class:list={["caption-line", {detail}]} lang="ja" aria-label={detail ? undefined : plain} data-start={start} data-end={end} hidden={hidden}>{(detail ? parts.slice(0,1) : parts).map(([word, reading]) =>
+    reading ? <ruby>{word}<rt>{reading}</rt></ruby> : word
+)}</span>
+<style>
+    @font-face {
+        font-family: "ZQ Ruby Demo";
+        src: url("/media/portfolio/festival-dcp/ruby-demo.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+    }
+    .caption-line {
+        position: absolute;
+        left: 12%;
+        top: 15%;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        white-space: nowrap;
+        color: white;
+        font: 400 var(--cue-size, 4.167cqw)/1 "ZQ Ruby Demo","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+        letter-spacing: 0;
+        -webkit-text-stroke: .083em #070a13;
+        paint-order: stroke fill;
+        text-shadow: 0 .04em .1em #01030b, 0 0 .15em #01030b;
+        pointer-events: none;
+        user-select: none;
+        isolation: isolate;
+    }
+    .detail {
+        position: relative;
+        inset: auto;
+        font-size: calc(var(--cue-size, 4.167cqw) * 2);
+        transform: translateX(.325em);
+    }
+    :global([data-side="before"]) .detail {
+        transform: translateX(-.325em);
+    }
+    ruby {
+        display: inline-block;
+        position: relative;
+        ruby-position: under;
+    }
+    rt {
+        display: block;
+        position: absolute;
+        inset-block-start: calc(100% + .3em);
+        inset-inline-start: 50%;
+        transform: translateY(-50%);
+        font-size: .5em;
+        line-height: 1;
+        color: var(--ruby-color, white);
+        -webkit-text-stroke-width: .114em;
+        transition: color .32s;
+    }
+    :global([data-side="before"]) rt {
+        inset-block-start: auto;
+        inset-block-end: calc(100% + .3em);
+    }
+</style>

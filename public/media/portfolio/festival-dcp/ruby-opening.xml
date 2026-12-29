@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubtitleReel xmlns="http://www.smpte-ra.org/schemas/428-7/2014/DCST">
+  <Id>urn:uuid:7a9192f5-774b-5bd4-a42e-a3c80beb3406</Id>
+  <ContentTitleText>EVA OP / Opening cues / 16 seconds</ContentTitleText>
+  <AnnotationText>Japanese vertical ruby study. 24 fps, original playback speed.</AnnotationText>
+  <IssueDate>2026-12-29T13:13:00+08:00</IssueDate>
+  <ReelNumber>1</ReelNumber>
+  <Language>ja</Language>
+  <EditRate>24 1</EditRate>
+  <TimeCodeRate>24</TimeCodeRate>
+  <StartTime>00:00:00:00</StartTime>
+  <SubtitleList>
+    <Font Color="FFFFFFFF" Effect="border" EffectColor="FF000000" Size="44" Weight="normal">
+      <Subtitle SpotNumber="1" TimeIn="00:00:02:04" TimeOut="00:00:07:19" FadeUpTime="00:00:00:00" FadeDownTime="00:00:00:00">
+        <Text Direction="ttb" Halign="left" Hposition="12" Valign="top" Vposition="15"><Ruby><Rb>残酷</Rb><Rt Size="0.5" Position="after" Offset="0.15">ざんこく</Rt></Ruby>な<Ruby><Rb>天使</Rb><Rt Size="0.5" Position="after" Offset="0.15">てんし</Rt></Ruby>のように</Text>
+      </Subtitle>
+      <Subtitle SpotNumber="2" TimeIn="00:00:08:02" TimeOut="00:00:15:17" FadeUpTime="00:00:00:00" FadeDownTime="00:00:00:00">
+        <Text Direction="ttb" Halign="left" Hposition="12" Valign="top" Vposition="15"><Ruby><Rb>少年</Rb><Rt Size="0.5" Position="after" Offset="0.15">しょうねん</Rt></Ruby>よ<Ruby><Rb>神話</Rb><Rt Size="0.5" Position="after" Offset="0.15">しんわ</Rt></Ruby>になれ</Text>
+      </Subtitle>
+    </Font>
+  </SubtitleList>
+</SubtitleReel>
