@@ -1,0 +1,66 @@
+---
+import { readFileSync } from "node:fs";
+const marks = ["cn","en"].map(lang => {
+  const source=readFileSync("public/media/portfolio/blade-runner-2049/title-"+lang+".svg","utf8");
+  return {lang,box:source.match(/viewBox="([^"]+)"/)![1],path:source.match(/ d="([^"]+)"/)![1]};
+});
+---
+<span class="blade-title">
+  {marks.map(({lang,box,path})=>(
+    <svg class={lang} viewBox={box} role="img" aria-label={lang==="cn"?"银翼杀手 2049":"Blade Runner 2049"}>
+      <defs>
+        <path id={"glyph-"+lang} d={path} fill-rule="evenodd" clip-rule="evenodd"/>
+        <linearGradient id={"chrome-"+lang} x1="0" y1="0" x2=".08" y2="1">
+          <stop stop-color="#fbffff"/><stop offset=".18" stop-color="#98b2ba"/>
+          <stop offset=".36" stop-color="#f8ffff"/><stop offset=".455" stop-color="#bcccd4"/>
+          <stop offset=".47" stop-color="#506674"/><stop offset=".61" stop-color="#92abb2"/>
+          <stop offset=".73" stop-color="#efffff"/><stop offset=".82" stop-color="#ffdab1"/>
+          <stop offset="1" stop-color="#b96f4d"/>
+        </linearGradient>
+        <linearGradient id={"shine-"+lang}>
+          <stop stop-color="#e3faff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity=".98"/>
+          <stop offset="1" stop-color="#e3faff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id={"cut-"+lang}><use href={"#glyph-"+lang}/></clipPath>
+      </defs>
+      <use href={"#glyph-"+lang} x="-2" y="4" fill="#09151e" stroke="#0d2027" stroke-width="1.5"/>
+      <use href={"#glyph-"+lang} x="-1.5" y="3" fill="#627884"/>
+      <use href={"#glyph-"+lang} x="-1" y="1.6" fill="#253843"/>
+      <use href={"#glyph-"+lang} fill={"url(#chrome-"+lang+")"} stroke="#edffff" stroke-width=".42"/>
+      <g clip-path={"url(#cut-"+lang+")"}><rect class="sheen" x="-130" width="95" height="170" fill={"url(#shine-"+lang+")"}/></g>
+    </svg>
+  ))}
+</span>
+<style>
+  .blade-title{display:block;pointer-events:none;transform:perspective(770px) rotateX(0) rotateY(0);transition:transform .42s ease-out}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  :global(html:not([lang=en])) .en,:global(html[lang=en]) .cn{display:none}
+  @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    :global([data-metal]:hover) .blade-title{transform:perspective(770px) rotateX(var(--pitch,5deg)) rotateY(var(--yaw,-7deg)) translateZ(26px);transition-duration:.2s}
+    :global([data-metal]:is(:hover,:focus-visible)) .sheen{animation:glint 1.1s cubic-bezier(.2,.6,.38,1) both}
+    @keyframes glint{from{transform:translateX(0) skewX(-22deg)}to{transform:translateX(580px) skewX(-22deg)}}
+  }
+</style>
+<script is:inline>
+  (() => {
+    const motion=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+    const title=document.currentScript.previousElementSibling;
+    const card=title.closest("[data-metal]");
+    if(!card)return;
+    let raf=0,x,y;
+    card.addEventListener("pointermove",e=>{
+      if(!motion.matches || e.pointerType==="touch")return;
+      x=e.clientX;y=e.clientY;
+      if(!raf)raf=requestAnimationFrame(()=>{
+        raf=0;
+        const r=card.getBoundingClientRect();
+        title.style.setProperty("--yaw",(x-r.left-r.width/2)*26/r.width+"deg");
+        title.style.setProperty("--pitch",(r.top+r.height/2-y)*20/r.height+"deg");
+      });
+    },{passive:true});
+    card.addEventListener("pointerleave",()=>{
+      cancelAnimationFrame(raf);raf=0;
+      title.style.removeProperty("--yaw");title.style.removeProperty("--pitch");
+    });
+  })();
+</script>

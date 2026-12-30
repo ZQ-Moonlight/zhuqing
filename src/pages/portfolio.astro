@@ -1,4 +1,5 @@
 ---
+import BladeTitle from "../components/BladeTitle.astro";
 import DetroitPair from "../components/DetroitPair.astro";
 import RubyCaption from "../components/RubyCaption.astro";
 import { dcpMedia, visageMedia } from "../lib/filmMedia";
@@ -32,7 +33,7 @@ const reelItems = [
         descriptionEn: "A VFX breakdown for a Blade Runner 2049-inspired recreation, covering compositing, atmosphere, and before-after comparisons.",
         bvid: "BV1nZMg6XEDq",
         page: 1,
-        poster: "/media/portfolio/reel-covers/blade-runner-2049-vfx.png",
+        poster: "/media/portfolio/blade-runner-2049/study/slate.webp",
         duration: "P1",
         tags: ["VFX", "Breakdown", "2049"],
     },
@@ -153,6 +154,23 @@ const collectionStructuredData = {
                     </a>
                 </div>
 
+                <article id="blade-runner" class="br-work" data-reveal>
+                    <a class="br-still" data-metal href={withBase("/portfolio/blade-runner-2049/")}>
+                        <img src={withBase("/media/portfolio/blade-runner-2049/study/door.webp")} alt="" width="2048" height="858" loading="lazy" decoding="async" />
+                        <h2>
+                            <BladeTitle/>
+                            <span data-i18n-cn="VFX 解析 · 仿拍与调色" data-i18n-en="VFX Breakdown · Color Grade">VFX 解析 · 仿拍与调色</span>
+                        </h2>
+                    </a>
+                    <div class="card-info">
+                        <div class="br-chapters">
+                            <a href={withBase("/portfolio/blade-runner-2049/#doorway")} data-i18n-cn="门厅调色 ↗" data-i18n-en="Opening ↗">门厅调色 ↗</a>
+                            <a href={withBase("/portfolio/blade-runner-2049/#warp")} data-i18n-cn="人脸合成 ↗" data-i18n-en="Faces ↗">人脸合成 ↗</a>
+                            <a href="#blade-video" data-i18n-cn="完整视频 ↓" data-i18n-en="Video ↓">完整视频 ↓</a>
+                        </div>
+                    </div>
+                </article>
+
                 <a href={withBase("/portfolio/space-previs/")} class="project-card" data-reveal>
                     <div class="card-image">
                         <img src={withBase("/media/portfolio/space-previs/black-hole-poster.webp")} alt="行星弧面后方的黑洞与玫红色吸积盘" width="1920" height="804" loading="lazy" decoding="async" />
@@ -235,7 +253,7 @@ const collectionStructuredData = {
 
             <div class="reel-showcase">
                 {reelItems.map((reel) => (
-                    <article class="reel-card" data-reveal>
+                    <article id={reel.page===1?"blade-video":undefined} class="reel-card" data-reveal>
                         <div class="reel-card__player">
                             <ClickToPlayBilibili
                                 bvid={reel.bvid}
@@ -255,6 +273,7 @@ const collectionStructuredData = {
                                 <span>{reel.duration}</span>
                                 {reel.tags.map((tag) => <em>{tag}</em>)}
                             </div>
+                            {reel.page === 1 && <a class="br-reel-link" href={withBase("/portfolio/blade-runner-2049/")} data-i18n-cn="查看视效与调色分解 ↗" data-i18n-en="Explore the interactive breakdown ↗">查看视效与调色分解 ↗</a>}
                             <a class="reel-card__link" data-i18n-cn="在 Bilibili 打开" data-i18n-en="Open on Bilibili" href={`https://www.bilibili.com/video/${reel.bvid}/?p=${reel.page}`} target="_blank" rel="noreferrer">
                                 在 Bilibili 打开
                             </a>
@@ -394,6 +413,27 @@ const collectionStructuredData = {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(28px, 4vw, 44px);
     }
+
+    .br-work{grid-column:1/-1;scroll-margin-top:calc(var(--header-height) + 30px)}
+    .br-still{position:relative;display:block;overflow:hidden;border-radius:6px;isolation:isolate;container-type:inline-size;background:#091215}
+    .br-still img{display:block;width:100%;height:auto}
+    .br-still:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#010c12ba,#07111884 30%,transparent 53%),linear-gradient(0deg,#0003,transparent 25%);z-index:1}
+    .br-still h2{position:absolute;left:6%;width:34%;top:51%;transform:translateY(-50%);margin:0;text-align:center;z-index:2;color:#f1f6f4}
+    .br-still h2>span:last-child{display:block;margin-top:2cqw;font:500 clamp(.68rem,1.35cqw,1.2rem)/1.45 var(--font-mono);letter-spacing:.22em}
+    @media(max-width:660px){
+        .br-still img{aspect-ratio:1.52;object-fit:cover;object-position:26% 50%}
+        .br-still h2{width:48%;left:4%}
+        .br-still h2>span:last-child{margin-top:4cqw;font-size:2.7cqw;letter-spacing:.08em}
+    }
+    #blade-video{scroll-margin-top:calc(var(--header-height) + 22px)}
+    #blade-video :global(.bilibili-embed-player__copy){display:none}
+    #blade-video :global(.bilibili-embed-player__poster img){object-fit:contain;filter:none;background:#060d10}
+
+    .br-chapters{display:flex;margin-top:10px;flex-wrap:wrap;column-gap:24px}
+    .br-chapters a,.br-reel-link{color:var(--text-main);font-size:.93rem;text-underline-offset:6px;line-height:2.7}
+    .br-work a:hover,.br-reel-link:hover{color:var(--accent)}
+
+
 
     .project-card {
         display: block;
