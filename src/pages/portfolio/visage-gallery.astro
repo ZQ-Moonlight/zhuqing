@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import VisagePhone from "../../components/VisagePhone.astro";
 import T from "../../components/StudyText.astro";
 import { withBase } from "../../lib/paths";
 import { visageMedia as asset } from "../../lib/filmMedia";
@@ -23,7 +24,7 @@ const shots = [
     }
 ];
 const title="《奈亚的橱窗》视效解析";
-const description="短片《奈亚的橱窗》的视效解析。跟随镜头看模拟直播、空间浮动文字，以及手机蓝幕抠像与换屏合成。";
+const description="短片《奈亚的橱窗》的视效解析。跟随镜头看模拟直播、空间浮动文字，以及手机蓝幕抠像、去溢色、换屏调色、运动模糊与镜头眩光。";
 const cover=asset("livestream-4109.webp");
 ---
 <BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} image={cover} activePath="/portfolio" backgroundVariant="portfolio"
@@ -53,7 +54,8 @@ const cover=asset("livestream-4109.webp");
         <nav class="study-nav contain" aria-label="镜头章节" data-aria-cn="镜头章节" data-aria-en="Shot chapters">
             <a href="#livestream"><span class="mono">01</span><T cn="模拟直播" en="Livestream"/></a>
             <a href="#floating"><span class="mono">02</span><T cn="浮动字" en="Floating type"/></a>
-            <a href="#phone"><span class="mono">03</span><T cn="抠蓝与换屏" en="Screen insert"/></a>
+            <a href="#phone"><span class="mono">03</span><T cn="手机换屏" en="Phone"/></a>
+            <a href="#despill"><span class="mono">04</span><T cn="Fusion 节点" en="Nodes"/></a>
         </nav>
 
         <section class="sequence contain" id="livestream" aria-labelledby="live-title">
@@ -98,45 +100,7 @@ const cover=asset("livestream-4109.webp");
             </div>
         </section>
 
-        <section class="sequence contain" id="phone" aria-labelledby="phone-title">
-            <div class="pin">
-                <div class="chapter">
-                    <div class="overline mono">03 &nbsp;/&nbsp; SCREEN REPLACEMENT</div>
-                    <h2 id="phone-title"><T cn="把画面放回手机。" en="Back on the phone."/></h2>
-                </div>
-                <figure class="scene phone-scene">
-                    <div class="crop">
-                        <picture>
-                            <source media="(max-width: 600px)" srcset={asset("phone-compact.webp")} width="2304" height="1728"/>
-                            <img src={asset("phone-frames.webp")} class="sheet" width="3360" height="2520" loading="lazy" decoding="async" alt="手持手机换屏合成，视频随手机一起转动" data-aria-cn="手持手机换屏合成，视频随手机一起转动" data-aria-en="The finished screen replacement moves with the handheld phone."/>
-                        </picture>
-                        <svg class="tracker" viewBox="0 0 1200 900" aria-hidden="true">
-                            <polygon fill="#ffc55c09" stroke="#ffda82" vector-effect="non-scaling-stroke" stroke-width="1.4"/>
-                            {[0,1,2,3].map(()=><g><path d="M-19 0H19 M0-19V19" fill="none" stroke="#ffda82" vector-effect="non-scaling-stroke" stroke-width="1.25"/><circle r="6.5" fill="#ffdc86" stroke="#3b2912" stroke-width="2"/></g>)}
-                        </svg>
-                    </div>
-                </figure>
-                <div class="notes">
-                    <p><T cn="实拍时，蓝屏上留了五个十字。我用 Clean Plate 和 Delta Keyer 抠掉蓝色，保留手机的圆角和听筒缺口。" en="Five crosses mark the blue screen. I used Clean Plate and Delta Keyer to remove the blue while keeping the rounded corners and speaker notch."/></p>
-                    <p>
-                        <T cn="再用 Fusion 的平面跟踪把视频贴进屏幕，手腕一转，画面也跟着倾斜。" en="Fusion’s planar tracker pins the insert to the display as the wrist turns."/>
-                        <span class="tracking-note"><T cn="金线标出跟踪平面，边缘由抠像裁切。" en="Gold outlines the tracked plane. The key trims its edges."/></span>
-                    </p>
-                    <div class="sources">
-                        <figure>
-                            <img src={asset("phone-plate.jpg")} width="312" height="175" loading="lazy" alt="蓝幕手机上的五个十字跟踪标记" data-aria-cn="蓝幕手机上的五个十字跟踪标记" data-aria-en="Five tracking crosses on the blue phone display."/>
-                            <figcaption><T cn="蓝幕 · 工程缩略图" en="Blue screen · Thumbnail"/></figcaption>
-                        </figure>
-                        <figure>
-                            <div class="crop">
-                                <img src={asset("insert-frames.webp")} class="sheet" width="1152" height="648" loading="lazy" decoding="async" alt="放进手机屏幕的原始画面" data-aria-cn="放进手机屏幕的原始画面" data-aria-en="Original footage used for the screen insert."/>
-                            </div>
-                            <figcaption><T cn="屏幕素材" en="Screen insert"/></figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <VisagePhone/>
 
         <footer class="contain study-end">
             <a href={withBase("/portfolio/#visage-gallery")}><T cn="作品集" en="Portfolio" /></a>

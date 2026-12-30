@@ -1,0 +1,96 @@
+/* The wiring diagram stays on one small Fusion-style canvas, even on touch screens. */
+.visage .fusion-study[id] {
+    margin-block:clamp(58px,10svh,116px) clamp(44px,7svh,84px);
+    scroll-margin-top:calc(var(--header-height) + 28px);
+}
+.fusion-head,.fusion-dialog-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.fusion-head { margin-bottom:12px }
+.visage .fusion-head h2 {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    color:var(--text-main);
+    font:500 clamp(1rem,1.4vw,1.35rem)/1.45 var(--font-sans);
+    letter-spacing:.016em;
+}
+.fusion-head .fusion-no {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    font:500 .94em/1 var(--font-mono);
+    color:var(--spot);
+    letter-spacing:.04em;
+}
+.fusion-head .fusion-no::after { content:""; width:29px; height:1px; background:currentColor }
+.visage .fusion-capture {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:40px;
+    color:var(--ink);
+    font:500 .95rem/1.35 var(--font-sans);
+}
+.visage .fusion-capture:hover { color:var(--spot) }
+.fusion-capture svg,.fusion-dialog-bar svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.45 }
+.fusion-scroll {
+    container-type:inline-size;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scrollbar-color:#636363 transparent;
+    scrollbar-width:thin;
+    border:1px solid #3a3a3c;
+    border-radius:7px;
+    background:#232426;
+    box-shadow:inset 0 1px 6px #0005;
+    color-scheme:dark;
+}
+[data-stage="0"] { --branch:#77b8db }
+[data-stage="1"] { --branch:#c0a2e6 }
+[data-stage="2"] { --branch:#f1b064 }
+[data-stage="3"] { --branch:#85cbb1 }
+
+.fusion-flow{position:relative;min-width:1020px;aspect-ratio:1400/532;background-color:#26282e;background-image:linear-gradient(#18191d55 1px,transparent 1px),linear-gradient(90deg,#18191d55 1px,transparent 1px);background-size:44px 44px}
+.wide-wires{position:absolute;inset:0;width:100%;height:100%;stroke:#bfc1c6;stroke-width:1.5}
+.wide-wires [data-connected]{stroke:#efbd48}
+.visage .fusion-flow button.fusion-op{position:absolute;transform:translate(-50%,-50%);display:grid;grid-template-rows:77% 23%;grid-template-columns:100%;width:11.428571%;height:21.804511%;padding:0;border:1px solid #101116;border-radius:4px;background:linear-gradient(#40434b,#292c33);color:#fff;box-shadow:0 2px 5px #0009;font:500 clamp(10px,0.94cqw,14px)/1 Arial,sans-serif;cursor:pointer}
+.fusion-op:after{content:"";position:absolute;inset:auto 2px 0;height:2px;background:var(--branch)}
+.visage .fusion-flow .fusion-op img{width:100%!important;height:100%!important;object-fit:cover;border-radius:3px 3px 0 0}
+.fusion-op span{align-self:center;text-align:center;padding-bottom:2px}
+.fusion-op:is(:focus-visible,:hover,[aria-pressed=true]){outline:1.5px solid #ee8157;outline-offset:1px}
+.fusion-op i{position:absolute;width:7px;height:7px;top:calc(50% - 3.5px);background:#ddd}
+.fusion-out{right:-5px}
+.fusion-plug{left:-7px;background:#f2cb50!important;clip-path:polygon(0 0,100% 50%,0 100%)}
+.fusion-op .fusion-branch{left:calc(50% - 3.5px);top:-7px;background:#9dcc58;clip-path:polygon(0 0,100% 0,50% 100%)}
+.fusion-op[data-node="Merge1"] .fusion-branch{top:100%;transform:rotate(180deg)}
+.fusion-op[data-node="CleanPlate1"] .fusion-out{top:100%;right:calc(50% - 3.5px)}
+.visage .fusion-note{margin-top:16px;min-height:4em}
+.visage .fusion-note p{font-size:1rem;line-height:1.75;margin:0}
+.fusion-note p[hidden]{display:none}
+.fusion-note b{color:var(--spot);margin-right:10px;font-family:var(--font-mono)}
+.fusion-head{flex-wrap:wrap}
+.fusion-dialog {
+    position:fixed;
+    inset:0;
+    margin:auto;
+    width:min(861px,94vw);
+    max-width:94vw;
+    max-height:94svh;
+    overflow:auto;
+    padding:0;
+    background:#1c1c1e;
+    color:#fff;
+    border:1px solid #3f4042;
+    border-radius:8px;
+    box-shadow:0 15px 80px #0008;
+}
+.fusion-dialog::backdrop { background:#08080bdd }
+.fusion-dialog:not([open]) { display:none }
+.fusion-dialog-bar { padding:3px 6px 3px 17px; font-size:1rem }
+.visage .fusion-dialog-bar button { display:grid; place-items:center; width:42px; height:42px }
+.fusion-dialog img { max-height:calc(94svh - 52px); object-fit:contain }
+html:has(.fusion-dialog[open]) { overflow:hidden }

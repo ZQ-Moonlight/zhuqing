@@ -1,0 +1,133 @@
+---
+import T from "./StudyText.astro";
+import { visageShot as shot } from "../lib/filmMedia";
+import "../styles/visage-phone.css";
+import VisageNodes from "./VisageNodes.astro";
+
+const steps = [
+    {
+        id:"track", title:"跟住五个十字", titleEn:"Track the screen",
+        phase:"蓝幕原片", phaseEn:"Camera original",
+        cn:"拍这场戏时，手机上只有一块蓝屏。手腕稍微一转，五个十字的位置就变了。我在 Fusion 里跟踪这块平面，算出每一帧的透视。",
+        en:"We filmed a blue screen with five crosses. As the wrist turns, those marks let me track the plane of the phone and recover its perspective frame by frame."
+    },
+    {
+        id:"key", title:"只挖空屏幕", titleEn:"Cut out the display",
+        phase:"过程还原", phaseEn:"Reconstruction",
+        cn:"我先取蓝屏的底色做参照，抠掉屏幕，再清掉五个十字。左边的拇指压住了一角，遮住的那一小块要跟听筒和圆角一起留下。",
+        en:"I sampled a clean blue, keyed the display and removed the five crosses. The matte keeps the rounded corners, the speaker notch and the bit of thumb that overlaps the screen."
+    },
+    {
+        id:"clean", title:"褪去指尖的蓝光", titleEn:"Remove the blue spill",
+        phase:"过程还原", phaseEn:"Reconstruction",
+        cn:"抠掉蓝屏后，指尖和手机壳上还留着一圈蓝光。我压低这部分蓝色，让手指的轮廓从蓝色里显出来。",
+        en:"Keying the screen left blue spill on the thumb and phone case. I reduced the blue along those contours to bring back the shape of the hand."
+    },
+    {
+        id:"pin", title:"把直播贴进去", titleEn:"Pin the livestream",
+        phase:"过程还原", phaseEn:"Reconstruction",
+        cn:"我用跟踪数据把直播画面的四角钉在手机上。四角管透视，刚才抠出的轮廓管遮挡，画面就能从拇指后面穿过去。",
+        en:"I pinned the four corners of the livestream to the tracked plane. The corners set the perspective and the matte tucks the picture behind the thumb."
+    },
+    {
+        id:"dim", title:"把屏幕压暗", titleEn:"Bring the level down",
+        phase:"过程还原", phaseEn:"Reconstruction",
+        cn:"直播间的窗户原本亮得发白，放进这间暗房里太抢眼。我压低整块屏幕的亮度，让窗户依然是最亮的地方，脸上也留得住明暗。",
+        en:"The bright window in the livestream took over the dark room. I brought the display down until the window still read as the brightest spot, with tone left in her face."
+    },
+    {
+        id:"focus", title:"对上镜头的焦点", titleEn:"Match the focus",
+        phase:"过程还原", phaseEn:"Reconstruction",
+        cn:"放大看，直播里连发丝都很清楚，手机边缘却是软的。我用高斯模糊把发丝和书脊稍稍柔化，和实拍的清晰度对齐。",
+        en:"Up close, the insert resolves individual hairs while the phone itself is soft. A little Gaussian blur brings the hair and book spines closer to the focus of the photographed phone."
+    },
+    {
+        id:"grain", title:"补回一层颗粒", titleEn:"Bring back the grain",
+        phase:"原版成片", phaseEn:"Original master",
+        cn:"画面柔下来后，浅色墙面显得太干净。我加回细小的胶片颗粒，让屏幕内外的质感接起来。退回全景，就是当时交付的这一帧。",
+        en:"After softening, the pale wall felt too smooth. Fine film grain ties the insert to the texture outside the screen. The pullback lands on the original delivered frame."
+    },
+    {
+        id:"shutter", title:"补上运动模糊", titleEn:"Match the motion blur",
+        phase:"本次重建", phaseEn:"New pass",
+        cn:"手腕一晃，手机壳带了拖影，屏幕上沿却很硬。我沿四角的运动轨迹柔化这圈边，保留人脸的清晰度。",
+        en:"The case blurs as the wrist turns. I used the four tracked corners to soften the hard screen edge without blurring the face."
+    },
+    {
+        id:"glare", title:"让亮处微微晕开", titleEn:"Let the light bloom",
+        phase:"镜头眩光", phaseEn:"Lens glare",
+        cn:"最亮的是右上角那扇窗。我从每一帧里提取亮部，让眩光从窗边漫过一小段黑框，书架和人脸依然清楚。",
+        en:"The window in the upper right is the brightest part of the shot. I isolated the highlights in each frame and let a little light spill over the rim, keeping the face and books clear."
+    },
+    {
+        id:"motion", title:"合在一个镜头里", titleEn:"The finished shot",
+        phase:"最终合成", phaseEn:"Final composite",
+        cn:"手腕一转，直播画面始终贴着屏幕。窗边的光晕越过黑框，屏幕边缘也和手机壳一起拖出短短的虚影。",
+        en:"As the phone turns, the livestream stays pinned to the screen. The window blooms over the rim and the edge of the picture blurs with the case."
+    }
+];
+const stills = ["key-dots","key","despill","pin","dim","focus","master","edge","glow"];
+const number = (i:number) => String(i).padStart(2,"0");
+---
+<section class="phone-story" id="phone" aria-labelledby="phone-title">
+    <div class="phone-pin">
+        <div class="phone-screen">
+            <figure class="phone-frame" role="img" aria-label="手机蓝幕换屏分解" data-aria-cn="手机蓝幕换屏分解" data-aria-en="Blue-screen phone replacement breakdown">
+                <div class="phone-camera">
+                    <picture data-layer="track" class="phone-strip">
+                        <source media="(max-width: 680px)" srcset={shot("track-sm")}/>
+                        <img src={shot("track")} width="3360" height="1680" alt="" loading="lazy" decoding="async"/>
+                    </picture>
+                    {stills.map(name=>(
+                        <picture data-layer={name}>
+                            <source media="(max-width: 680px)" srcset={shot(name+"-sm")}/>
+                            <img src={shot(name)} width="1536" height="1152" alt="" loading="lazy" decoding="async"/>
+                        </picture>
+                    ))}
+                    <picture class="phone-insert" data-layer="insert">
+                        <source media="(max-width: 680px)" srcset={shot("insert-sm")}/>
+                        <img src={shot("insert")} width="1088" height="612" alt="" loading="lazy" decoding="async"/>
+                    </picture>
+                    <picture data-layer="glare-pass">
+                        <source media="(max-width: 680px)" srcset={shot("glare-pass-sm")}/>
+                        <img src={shot("glare-pass")} width="1536" height="1152" alt="" loading="lazy" decoding="async"/>
+                    </picture>
+                    <picture data-layer="motion" class="phone-strip">
+                        <source media="(max-width: 680px)" srcset={shot("motion-sm")}/>
+                        <img src={shot("motion")} width="3360" height="3360" alt="" loading="lazy" decoding="async"/>
+                    </picture>
+                    <svg class="phone-solve" viewBox="0 0 1200 900" aria-hidden="true">
+                        <polygon fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                        {[0,1,2,3].map(()=><rect width="12" height="12" x="-6" y="-6" stroke="#492912" fill="currentColor" stroke-width="2"/>)}
+                        {[0,1,2,3,4].map(()=><g><circle r="34" stroke="currentColor" fill="none" stroke-width="2.1" stroke-dasharray="41 12.41"/></g>)}
+                    </svg>
+                </div>
+                <div class="phone-macro">
+                    {["sharp","soft","grain"].map(name=><img data-layer={"detail-"+name} src={shot("detail-"+name)} width="864" height="648" alt="" loading="lazy" decoding="async"/>)}
+                    {["before","after"].map(name=><img data-layer={"rim-"+name} src={shot("rim-"+name)} width="672" height="504" alt="" loading="lazy" decoding="async"/>)}
+                </div>
+                <i class="phone-edge" aria-hidden="true"></i>
+            </figure>
+            <div class="phone-controls" role="group" aria-label="选择分解步骤" data-aria-cn="选择分解步骤" data-aria-en="Choose a breakdown step">
+                <button type="button" data-back aria-label="上一步" data-aria-cn="上一步" data-aria-en="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+                <div class="phone-rail">
+                    {steps.map((s,i)=><button type="button" data-phase={s.id} aria-label={s.title} data-aria-cn={s.title} data-aria-en={s.titleEn} title={s.title} data-title-cn={s.title} data-title-en={s.titleEn} aria-pressed={i===0?"true":"false"}><i></i></button>)}
+                </div>
+                <button type="button" data-next aria-label="下一步" data-aria-cn="下一步" data-aria-en="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
+        <div class="phone-copy">
+            <h2 id="phone-title"><span>03</span><T cn="手机换屏" en="Screen replacement"/></h2>
+            <div class="phone-changes" aria-live="polite" aria-atomic="true">
+                {steps.map((s,i)=>(
+                    <div data-beat={s.id}>
+                        <div class="phone-source"><span>{number(i+1)} / {number(steps.length)}</span><T cn={s.phase} en={s.phaseEn}/></div>
+                        <h3><T cn={s.title} en={s.titleEn}/></h3>
+                        <p><T cn={s.cn} en={s.en}/></p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>
+<VisageNodes />

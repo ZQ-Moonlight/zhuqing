@@ -1,4 +1,5 @@
-import corners from "../data/visage-corners.json";
+import "./visage-phone";
+import "./visage-nodes.js";
 
 const reels = Array.from(document.querySelectorAll<HTMLElement>(".visage .sequence"));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,14 +9,12 @@ function ease(t: number, from: number, to: number) {
     return u * u * (3 - 2 * u);
 }
 
-// Each 3 × 3 contact sheet is a single static WebP. Both phone sheets share a frame.
+// The livestream uses one 3 × 3 contact sheet.
 function sequence(section: HTMLElement) {
     const pin = section.querySelector<HTMLElement>(".pin")!;
     const scene = section.querySelector<HTMLElement>(".scene")!;
     const notes = Array.from(section.querySelectorAll(".notes p"));
     const places = Array.from(scene.querySelectorAll<HTMLImageElement>(".type-scene img"));
-    const plane = scene.querySelector("polygon");
-    const marks = Array.from(scene.querySelectorAll(".tracker g"));
     let previous = -1, lastFrame = -1, lastNote = -1;
     let start = 0, travel = 1;
 
@@ -24,14 +23,6 @@ function sequence(section: HTMLElement) {
         lastFrame = index;
         section.style.setProperty("--x", -(index % 3) * 100 / 3 + "%");
         section.style.setProperty("--y", -Math.floor(index / 3) * 100 / 3 + "%");
-        if (plane) {
-            // Matched Fusion Corner Pin positions, in the 1200 × 900 reference space.
-            const xy = corners[index];
-            plane.setAttribute("points", xy.join(" "));
-            marks.forEach((mark, i) => {
-                mark.setAttribute("transform", `translate(${xy[i * 2]} ${xy[i * 2 + 1]})`);
-            });
-        }
     }
 
     function draw(t: number) {
@@ -49,10 +40,6 @@ function sequence(section: HTMLElement) {
         } else if (section.id === "floating") {
             // Settle on a single still even when scrolling stops right at the cut.
             active = t < .305 ? 0 : t < .685 ? 1 : 2;
-        } else {
-            selectFrame(Math.round(clamp((t - .1) / .8) * 8));
-            scene.style.setProperty("--outline", String(ease(t, 0, .18) * (1 - ease(t, .74, .94))));
-            active = t < .3 ? 0 : 1;
         }
         if (lastNote !== active) {
             notes.forEach((note, i) => note.classList.toggle("current", i === active));

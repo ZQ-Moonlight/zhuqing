@@ -63,24 +63,17 @@ body:has(.visage){overflow-x:clip}
     height:300%;
     transform:translate(var(--x,0%),var(--y,0%));
 }
-.visage .plate,.visage .tracker,.visage .seam{position:absolute;inset:0;pointer-events:none}
+.visage .plate,.visage .seam{position:absolute;inset:0;pointer-events:none}
 .visage .plate{clip-path:inset(0 0 0 var(--cut,100%))}
 .visage .seam{left:var(--cut,100%);width:1px;opacity:var(--line,0);background:#fff0bc;box-shadow:0 0 16px 1px #ffdc9a9c}
 .visage .type-scene{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:transparent}
 .visage .type-scene img:first-child{grid-column:1/-1}
-.visage .tracker{width:100%;height:100%;opacity:var(--outline,0);filter:drop-shadow(0 1px 3px #10090899)}
-.visage .tracking-note{display:none}
-.visage .sources{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px;padding-top:6px}
-.visage .sources figure{max-width:312px;min-width:0}
-.visage .sources .crop,.visage .sources figure>img{width:100%;aspect-ratio:16/9;border-radius:3px}
-.visage .sources figcaption{margin-top:8px;color:var(--text-muted);line-height:1.4;font-size:.8rem}
 
 /* Hold only the artwork that fits comfortably in the viewport. */
 .visage [data-scrub]::after{content:"";display:block;height:var(--run,clamp(460px,75svh,790px))}
 .visage [data-scrub] .pin{position:sticky;top:var(--hold)}
 .visage [data-scrub] .notes p{color:var(--text-muted);transition:color .22s}
 .visage [data-scrub] .notes .current{color:var(--text-main)}
-.visage [data-scrub] .tracking-note{display:inline}
 .visage [data-scrub] .type-scene{display:block;aspect-ratio:4/3;background:#190c0b}
 .visage [data-scrub] .type-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .visage [data-scrub] .type-scene img+img{opacity:0;transition:opacity .28s ease}
@@ -93,12 +86,10 @@ body:has(.visage){overflow-x:clip}
 
 .visage [data-flow]::after{display:none}
 .visage [data-flow] .pin{position:relative;top:auto}
-.visage .sequence:not([data-scrub]) :is(.tracker,.seam,.plate){display:none}
+.visage .sequence:not([data-scrub]) :is(.seam,.plate){display:none}
 @media(max-width:1080px){
     .visage .pin,.visage .reverse .pin{column-gap:36px}
     .visage .notes p{font-size:.95rem;line-height:1.72}
-    .visage .sources{gap:11px;padding-top:0}
-    .visage .sources figcaption{font-size:.75rem}
 }
 @media(max-width:850px){
     .visage .pin,.visage .reverse .pin{
@@ -116,8 +107,6 @@ body:has(.visage){overflow-x:clip}
     .visage .scene{max-width:max(300px,51svh)}
     .visage .notes{gap:11px}
     .visage .notes p{font-size:clamp(.875rem,2.3vw,1rem);line-height:1.68}
-    .visage .sources{max-width:425px;margin-top:2px}
-    .visage .sources figcaption{margin-top:6px;font-size:.73rem}
     .visage .sequence{--space:76px;--run:clamp(380px,63svh,580px)}
     .visage [data-scrub] .placements p{padding-left:16px}
     .visage [data-scrub] .placements p::before{top:.55em}
@@ -127,7 +116,6 @@ body:has(.visage){overflow-x:clip}
     .visage .scene{max-width:46svh}
     .visage .notes{gap:8px}
     .visage .notes p{font-size:.86rem;line-height:1.58}
-    .visage .sources{max-width:310px}
     .visage .chapter .overline{font-size:.6rem;margin-bottom:3px}
 }
 
@@ -150,4 +138,15 @@ body:has(.visage){overflow-x:clip}
     .visage .visage-intro .subhead{font-size:1.45rem;margin-top:4px}
     .visage .visage-intro p{margin:18px 0 0;width:auto;font-size:.93rem;line-height:1.8;max-width:31em}
     .visage .hero-spec{font-size:.62rem;margin-top:20px}
+}
+
+.film-study.visage .study-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:850px){
+    .film-study.visage .study-nav a,.film-study.visage .study-nav a+a{padding:14px 0 14px clamp(7px,1.5vw,12px);gap:5px;font-size:clamp(.75rem,2.94vw,.93rem)}
+    .film-study.visage .study-nav a:first-child{padding-left:0}
+    .film-study.visage .study-nav a:after{content:none}
+}
+@media(max-width:530px){
+    .film-study.visage .study-nav{grid-template-columns:1fr .94fr 1.06fr 1.26fr}
+    .film-study.visage .study-nav a{white-space:nowrap}
 }

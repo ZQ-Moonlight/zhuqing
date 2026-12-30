@@ -9,3 +9,5 @@ export const dcpMedia = (file: string) => source("festival-dcp", file);
 export const visageMedia = (file: string) => file.startsWith("livestream-4109")
     ? withBase('/media/portfolio/visage-gallery/' + file + '?v=4109')
     : source("visage-gallery", file);
+export const visageShot = (name: string) =>
+    withBase(`/media/portfolio/visage-gallery/phone-study/${name}.webp?v=phone-7`);

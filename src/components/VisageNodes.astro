@@ -1,0 +1,47 @@
+---
+import T from "./StudyText.astro";
+import { visageMedia as asset, visageShot } from "../lib/filmMedia";
+import { tools,wires,positions } from "../data/visage-fusion";
+import "../styles/visage-nodes.css";
+---
+<section id="despill" class="contain fusion-study" aria-labelledby="fusion-title">
+    <div class="fusion-head">
+        <h2 id="fusion-title"><span class="fusion-no">04</span><T cn="Fusion 节点示意" en="Fusion node graph"/></h2>
+        <button type="button" class="fusion-capture" aria-haspopup="dialog" aria-controls="fusion-original">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="13" rx="2"/><path d="M2.5 14l4.5-4.5 3.4 3.4L13 10.3l4.5 4.5"/><circle cx="12.5" cy="7.5" r="1.25"/></svg>
+            <T cn="抠像时的截图" en="Keying still"/>
+        </button>
+    </div>
+    <div class="fusion-scroll" role="group" aria-label="手机换屏工作流程" data-aria-cn="手机换屏工作流程" data-aria-en="Phone replacement workflow">
+        <div class="fusion-flow">
+            <svg class="wide-wires" viewBox="0 0 1400 532" preserveAspectRatio="none" aria-hidden="true" fill="none">
+                {wires.map(([from,to,d])=><path d={d} data-from={tools[from].id} data-to={tools[to].id} vector-effect="non-scaling-stroke"/>)}
+            </svg>
+            {tools.map(({id,thumb,stage,title:[cn,en]},i)=>(
+                <button type="button" class="fusion-op" data-node={id} data-stage={stage}
+                    style={{left:positions[i][0]/14+"%",top:positions[i][1]/5.32+"%"}}
+                    aria-pressed={i===2?"true":"false"} aria-label={id+" · "+cn} data-aria-cn={id+" · "+cn} data-aria-en={id+" · "+en}>
+                    <img src={visageShot("node-"+thumb)} width="192" height={thumb==="feed"?108:144} loading="lazy" alt=""/>
+                    <span>{id}</span>
+                    {i!==0 && i!==3 && <i class="fusion-plug"/>}
+                    {[2,4,8].includes(i) && <i class="fusion-branch"/>}
+                    {i !== 9 && <i class="fusion-out"/>}
+                </button>
+            ))}
+        </div>
+    </div>
+    <div class="fusion-note" aria-live="polite">
+        {tools.map(({id,text:[cn,en]},i)=><p hidden={i!==2}><b>{id}</b> <T cn={cn} en={en}/></p>)}
+    </div>
+    <dialog class="fusion-dialog" id="fusion-original" aria-labelledby="fusion-caption">
+        <div>
+            <div class="fusion-dialog-bar">
+                <span id="fusion-caption"><T cn="原始工程截图 · 去溢色前" en="Fusion capture before despill"/></span>
+                <button type="button" aria-label="关闭" data-aria-cn="关闭" data-aria-en="Close" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
+            </div>
+            <img src={asset("phone-key.png")} width="861" height="684" alt="工程截图中屏幕已经透明，边缘还泛着蓝光" data-aria-cn="工程截图中屏幕已经透明，边缘还泛着蓝光" data-aria-en="The original Fusion capture shows a transparent screen with blue spill along its edge." loading="lazy" decoding="async"/>
+        </div>
+    </dialog>
+</section>
