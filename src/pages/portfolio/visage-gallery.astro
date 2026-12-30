@@ -24,10 +24,10 @@ const shots = [
 ];
 const title="《奈亚的橱窗》视效解析";
 const description="短片《奈亚的橱窗》的视效解析。跟随镜头看模拟直播、空间浮动文字，以及手机蓝幕抠像与换屏合成。";
-const cover=asset("mirror.webp");
+const cover=asset("livestream-4109.webp");
 ---
-<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} image={cover} preloadImage={cover} activePath="/portfolio" backgroundVariant="portfolio"
-    structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,alternateName:"The Visage Gallery · VFX Breakdown",description,author:{"@type":"Person",name:"祝庆"},image:new URL(asset("mirror.webp"),Astro.site ?? Astro.url.origin).toString()}}>
+<BaseLayout title={title+" | 祝庆 Zhu Qing"} description={description} image={cover} activePath="/portfolio" backgroundVariant="portfolio"
+    structuredData={{"@context":"https://schema.org","@type":"CreativeWork",name:title,alternateName:"The Visage Gallery · VFX Breakdown",description,author:{"@type":"Person",name:"祝庆"},image:new URL(cover,Astro.site ?? Astro.url.origin).toString()}}>
     <main class="film-study visage">
         <div class="crumbs contain">
             <a href={withBase("/portfolio/#visage-gallery")}><T cn="作品集" en="Portfolio"/></a>
@@ -35,7 +35,12 @@ const cover=asset("mirror.webp");
         </div>
         <header class="visage-hero">
             <div class="visage-still">
-                <img src={asset("mirror.webp")} width="1600" height="1200" alt="金色评论沿椭圆镜框悬浮在梳妆台上方" data-aria-cn="金色评论沿椭圆镜框悬浮在梳妆台上方" data-aria-en="Golden lettering curves around the oval mirror above the dressing table." fetchpriority="high"/>
+                <img src={cover} width="1600" height="1200" fetchpriority="high"
+                    srcset={asset("livestream-4109-sm.webp") + " 832w, " + cover + " 1600w"}
+                    sizes="(max-width: 700px) 100vw, (max-width: 1540px) 58vw, 882px"
+                    alt="粉发主播托着下巴，直播画面周围浮着生日祝福和礼物"
+                    data-aria-cn="粉发主播托着下巴，直播画面周围浮着生日祝福和礼物"
+                    data-aria-en="A pink-haired host holds her chin in her hands, surrounded by birthday messages and gifts."/>
             </div>
             <div class="visage-intro">
                 <div class="mono overline"><T cn="短片视效解析" en="VISUAL EFFECTS"/></div>
@@ -138,7 +143,7 @@ const cover=asset("mirror.webp");
             <a href={withBase("/portfolio/festival-dcp/")}><T cn="从 XML 到银幕 · DCP 放映测试" en="From XML to the Screen · DCP" /></a>
         </footer>
     </main>
+    <script>
+        import "../../scripts/visage-gallery";
+    </script>
 </BaseLayout>
-<script>
-    import "../../scripts/visage-gallery";
-</script>

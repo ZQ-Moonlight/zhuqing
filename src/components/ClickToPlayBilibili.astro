@@ -71,7 +71,7 @@ const posterSrc = poster ? withBase(poster) : undefined;
 
 <style>
     .bilibili-embed-player,
-    .bilibili-embed-player iframe,
+    .bilibili-embed-player > :global(iframe),
     .bilibili-embed-player__poster {
         position: absolute;
         inset: 0;
@@ -158,7 +158,7 @@ const posterSrc = poster ? withBase(poster) : undefined;
         text-transform: uppercase;
     }
 
-    .bilibili-embed-player iframe {
+    .bilibili-embed-player > :global(iframe) {
         display: block;
         border: 0;
         background: #050505;
