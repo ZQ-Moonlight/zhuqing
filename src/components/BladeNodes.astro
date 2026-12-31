@@ -1,0 +1,137 @@
+---
+import T from "./StudyText.astro";
+import BladeTile from "./BladeTile.astro";
+
+// Resolve color node IDs refer to the display numbers. A repeated plate in a
+// Fusion comp is kept as two readers here so both incoming branches stay clear.
+type Point = [string,string,string,number,number,string,string,string];
+type Edge = [string,string,("key"|"fg"|"bg")?];
+const color:Point[]=[
+  ["01","遮罩","Mask",108,176,"s1-g1","先从门厅中选出人物，蓝线把遮罩送到下一步。","Separate the actor from the hall. The blue line carries the key."],
+  ["02","HSL","HSL",278,176,"s1-g1","用色相、饱和度和亮度收紧选区，再分成两路。","Refine the selection by hue, saturation and luminance before splitting it."],
+  ["03","亮度对比度","Contrast",455,102,"s1-g2","这一路做色彩空间转换，再调整整体亮度和反差。","This branch converts color space and sets the overall exposure and contrast."],
+  ["04","人物","Subject",455,250,"s1-g5","人物这一路接收选区，单独调整脸上的光。","The subject branch receives the key and shapes the light on the face."],
+  ["05","并行混合器","Parallel mixer",643,176,"","两路校正并行合回，改人物时可以保留门厅的明暗关系。","Combine the parallel corrections so the subject can change independently of the hall."],
+  ["06","白平衡","Balance",818,176,"s1-g3","白平衡接在混合器之后，两路画面一起校正。","Balance both branches together after the mixer."],
+  ["07","饱和度、遮罩","Saturation",990,176,"s1-g4","用人物遮罩约束饱和度变化，保留皮肤和墙面的色差。","Use the mask to keep skin and wall colors distinct."],
+  ["08","Look","Look",1160,176,"s1-final","最后统一暗部和高光里的冷色。","Bring the cool tones in the shadows and highlights together."]
+];
+const wiring:Edge[]=[["01","02"],["01","02","key"],["02","03"],["02","04"],["02","04","key"],["03","05"],["04","05"],["05","06"],["06","07"],["07","08"]];
+function fusion(shot:3|4){
+  const fourth=shot===4, id="s"+shot+"-";
+  const nodes:Point[]=[
+    ["A","MediaIn1_1","MediaIn1_1",fourth?120:288,68,id+"a","浅发底片从这一路进入第一次合成。","The fair-haired plate feeds the first merge."],
+    ["B","MediaIn2_1","MediaIn2_1",fourth?358:288,180,id+"warp","黑发层已经过人物遮罩和变形，接到第一次合成的背景端。","The masked, warped dark-haired plate enters the background of the first merge."],
+    ["A₂","MediaIn1_1_2","MediaIn1_1_2",fourth?358:575,292,id+"a","这里再读一次同一张底片，给第二次合成做背景。","A second reader supplies the same plate to the final merge."],
+    ["M1","Merge2","Merge2",590,123,"","第一步用 Geometric 混合，把两次表演放在一起。","Combine both performances with the Geometric merge mode."],
+    ["M2","Merge2_1","Merge2_1",855,193,"","再把这一层合回底片，画面只从这里往外走。","Merge the result back over the original plate."],
+    ["OUT","MediaOut1_1","MediaOut1_1",1117,193,id+"fade","两次合成共用一个输出，之后才进入调色。","Both merges feed one output before grading."]
+  ];
+  if(fourth)nodes.push(
+    ["T1","Transform1","Transform1",358,68,id+"a","这条路径保留工程里的变换节点，当前帧没有额外缩放。","The transform remains in the original path with no extra scale at this frame."],
+    ["T2","Transform1_3","Transform1_3",590,292,id+"a","回到底片这一路同样保留原工程的变换节点。","The bottom path also retains the original transform."]
+  );
+  const edges:Edge[]=[["B","M1","bg"],[fourth?"T1":"A","M1","fg"],["M1","M2","fg"],[fourth?"T2":"A₂","M2","bg"],["M2","OUT"]];
+  if(fourth)edges.push(["A","T1"],["A₂","T2"]);
+  return {nodes,edges};
+}
+const graphs=[
+  {key:"hall",cn:"01 · 调色",en:"01 · Color",nodes:color,edges:wiring,kind:"COLOR",init:"05"},
+  {key:"glance",cn:"03 · 合成",en:"03 · Fusion",...fusion(3),kind:"FUSION CLIP 03",init:"M1"},
+  {key:"head",cn:"04 · 合成",en:"04 · Fusion",...fusion(4),kind:"FUSION CLIP 20",init:"M2"}
+];
+
+function path(nodes:Point[],[a,b,type]:Edge){
+  const p=nodes.find(n=>n[0]===a)!,q=nodes.find(n=>n[0]===b)!;
+  const key=type==="key";
+  const x1=p[3]+68,y1=p[4]+(key?17:-8);
+  const x2=q[3]-68,y2=q[4]+(key?17:!q[5]?(p[4]<q[4]?-22:7):-8);
+  return {x1,y1,x2,y2};
+}
+---
+<details class="br-graphs contain" id="nodes">
+  <summary>
+    <span class="mono">DAVINCI RESOLVE</span>
+    <strong><T cn="查看调色与合成节点" en="Explore color and compositing nodes"/></strong>
+    <i aria-hidden="true"></i>
+  </summary>
+  <div class="br-workbench">
+    <div class="br-sheets" role="group" data-aria-cn="工程节点" data-aria-en="Project graphs" aria-label="工程节点">
+      {graphs.map((graph,i)=><button type="button" data-board={graph.key} aria-pressed={i===0?"true":"false"}><T cn={graph.cn} en={graph.en}/></button>)}
+    </div>
+    {graphs.map((graph,i)=><div data-diagram={graph.key} hidden={i!==0}>
+      <div class="br-map-port" tabindex="0" aria-label={graph.cn} data-aria-cn={graph.cn} data-aria-en={graph.en}>
+        <div class="br-map">
+          <svg viewBox="0 0 1268 360" aria-hidden="true" preserveAspectRatio="none">
+            {graph.edges.map(e=>{
+              const z=path(graph.nodes,e);
+              return <g data-line-from={e[0]} data-line-to={e[1]} class={e[2]||"rgb"}>
+                <line {...z}/>
+                <rect x={z.x1-3} y={z.y1-3} width="6" height="6"/>
+                <path d={`M${z.x2-4} ${z.y2-4}l7 4-7 4z`}/>
+              </g>
+            })}
+          </svg>
+          {graph.nodes.map(([key,cn,en,x,y,img])=>
+            <button type="button" class="br-g-node" data-cell={key} aria-pressed={key===graph.init?"true":"false"} style={`left:${100*x/1268}%;top:${100*y/360}%`}>
+              <span class="br-g-img">
+                {img?<BladeTile frame={img}/>:
+                <svg viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  {i===0?<><path d="M5 12h19l13 10h27M5 32h19l13-10"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="32" r="2"/></>:<><path d="M12 6h30v22H12z" opacity=".64"/><path d="M26 16h30v22H26z" fill="#345950"/><path d="M33 27h15m-7-7v14"/></>}
+                </svg>}
+                <b>{key}</b>
+              </span>
+              <T cn={cn} en={en}/>
+            </button>)}
+        </div>
+      </div>
+      <div class="br-n-note">
+        <span class="mono">{graph.kind}</span>
+        {graph.nodes.map(([k,,,,,,cn,en])=><p data-hint={k} hidden={k!==graph.init}><T cn={cn} en={en}/></p>)}
+      </div>
+    </div>)}
+  </div>
+  <p class="br-graph-note"><T cn="连线按原工程重排，缩略图取自演示画面。点选节点查看作用。" en="Original connections, rearranged for clarity. Thumbnails use demonstration frames. Select a node to see its role."/></p>
+</details>
+<style>
+  .br-graphs{scroll-margin-top:calc(var(--header-height) + 18px);margin-top:clamp(42px,7svh,82px);border-block:1px solid var(--edge)}
+  .br-graphs summary{display:flex;align-items:center;gap:22px;cursor:pointer;padding-block:25px;list-style:none}
+  .br-graphs summary::-webkit-details-marker{display:none}
+  .br-graphs summary strong{font-size:clamp(1.05rem,1.5vw,1.33rem);font-weight:550}
+  .br-graphs summary .mono{color:var(--spot)}
+  .br-graphs summary i{position:relative;display:block;margin-left:auto;width:21px;height:1.5px;background:var(--spot)}
+  .br-graphs summary i::before{content:"";position:absolute;inset:0;background:inherit;transform:rotate(90deg)}
+  .br-graphs[open] summary i::before{display:none}
+  .br-workbench{color:#e6ecea;background:#161b1c;border:1px solid #343a3a;border-radius:5px;--g-act:#ffb386;--g-ink:#a2ddcd;overflow:hidden}
+  .br-sheets,.br-n-note{display:flex;align-items:center;gap:28px;background:#202627;padding:0 25px}
+  .br-sheets button{font-size:.98rem;color:#adb7b8;padding:15px 0;border-bottom:2px solid transparent}
+  .br-sheets button[aria-pressed=true]{color:white;border-color:var(--g-act)}
+  .br-map-port{background-image:radial-gradient(circle,#ffffff16 .82px,transparent 1px);background-size:15px 15px;overflow-x:auto;scrollbar-color:#617573 #282e30;scrollbar-width:thin}
+  .br-map{position:relative;width:100%;min-width:1088px;aspect-ratio:1268/360}
+  .br-map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .br-map>svg g{color:#99c39f;fill:currentColor}
+  .br-map>svg g.key{color:#78a9d2}
+  .br-map>svg g.bg{color:#eebb73}
+  .br-map>svg line{stroke:currentColor;stroke-width:1.6;opacity:.76}
+  .br-map>svg .is-linked line{stroke-width:2.8;opacity:1}
+  .br-map .br-g-node{position:absolute;width:10.45%;transform:translate(-50%,-50%);text-align:center;font-size:.86rem;color:#d1dcdb;line-height:1.2}
+  .br-g-img{position:relative;display:grid;place-items:center;aspect-ratio:2/1;margin-bottom:7px;border-radius:3px;background:#293335;box-shadow:0 0 0 1.6px #798485,0 4px 12px #0007}
+  .br-g-img :global(.br-tile){width:100%;height:100%;border-radius:inherit}
+  .br-g-img b{position:absolute;top:0;left:0;padding:3px 6px;background:#101a1cda;color:#fff;font:500 .67rem/1.1 var(--font-mono)}
+  .br-g-img svg{width:45%;color:var(--g-ink)}
+  .br-g-node[aria-pressed=true] .br-g-img{box-shadow:0 0 0 2px var(--g-act)}
+  .br-g-node[aria-pressed=true] .br-g-img b{color:#15202a;background:var(--g-act)}
+  .br-g-node[aria-pressed=true],.br-g-node:hover{color:var(--g-act)}
+  .br-n-note{min-height:68px;padding-block:12px}
+  .br-n-note .mono{color:var(--g-ink);white-space:nowrap}
+  .br-n-note p{color:#eef3f2;line-height:1.55;font-size:1.035rem}
+  .br-graphs .br-graph-note{font-size:.96rem;margin:15px 0 26px}
+  @media(max-width:760px){
+    .br-graphs summary .mono{display:none}
+    .br-n-note{display:block;min-height:122px;padding:14px 16px}
+    .br-n-note p{font-size:.96rem;margin-top:6px}
+    .br-sheets{padding:0 12px;gap:12px;justify-content:space-between}
+    .br-sheets button{font-size:.86rem}
+    :global(html[lang=en]) .br-sheets button{font-size:.74rem}
+  }
+</style>

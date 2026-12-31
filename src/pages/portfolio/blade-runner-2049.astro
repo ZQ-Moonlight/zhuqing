@@ -1,153 +1,148 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BladeNodes from "../../components/BladeNodes.astro";
+import { readFileSync } from "node:fs";
+import assets from "../../data/bladeAssets.json";
+import BladeTile from "../../components/BladeTile.astro";
 import BladeTitle from "../../components/BladeTitle.astro";
 import ClickToPlayBilibili from "../../components/ClickToPlayBilibili.astro";
 import T from "../../components/StudyText.astro";
 import { withBase } from "../../lib/paths";
+import { reel } from "../../data/bladeReel";
 import "../../styles/film-study.css";
 import "../../styles/blade-runner.css";
 
 const name = "《银翼杀手 2049》仿拍 · 视效与调色";
-const description = "从开场门厅的冷光，到两张面孔的融合，滚动看仿拍镜头的视效与调色。";
+const description = "从门厅的冷光，到两次表演合成的一道目光。滚动看四个仿拍镜头的变形、对齐、淡化与调色。";
 const still = (key:string) => withBase("/media/portfolio/blade-runner-2049/study/"+key+".webp");
 const original = "https://www.bilibili.com/video/BV1nZMg6XEDq/?p=1";
-const shots = [
-  {
-    id:"doorway", tag:"OPENING SHOT", nav:"第一镜", en:"Opening",
-    title:"门厅里的冷光", titleEn:"Cool light in the hall",
-    layers:["hall","dim","spill","key","door"],
-    steps:[
-      ["原画","Source","原画里，左侧白墙比人物更抢眼。","The white wall on the left draws the eye away from the actor."],
-      ["压暗","Dim","压低门厅的亮度，留下门边的一道竖光。","Darken the hall and keep the strip of light by the door."],
-      ["染色","Tint","墙面转冷，左侧浮出一抹粉光。","A soft pink glow appears on the cooler wall."],
-      ["提亮","Face","提亮迎光的半张脸，让视线回到人物。","Lift the lit side of the face to draw the eye back."],
-      ["成片","Final","把门框和皮衣的反光收进同一层青色里。","A teal tint brings the doorframe and leather highlights together."],
-    ]
-  },
-  {
-    id:"warp", tag:"MESH WARP", nav:"变形", en:"Warp",
-    title:"沿着脸形推网格", titleEn:"Shaping the face",
-    layers:["start","mesh","shape"],
-    steps:[
-      ["原画","Source","先看眼角和嘴角的位置。","Start with the eyes and mouth."],
-      ["网格","Mesh","轻推脸颊的网格，尽量稳住眼角。","Push the cheek outward while keeping the eye steady."],
-      ["变形后","Result","嘴角向右上移，背景保持不动。","The mouth shifts up and right while the backdrop stays still."],
-    ]
-  },
-  {
-    id:"align", tag:"EYE MATCH", nav:"对齐", en:"Align",
-    title:"让两道视线重合", titleEn:"Meeting the eyes",
-    layers:["dark","light"],
-    steps:[
-      ["底层","Base","用黑发演员的双眼作基准。","Use the dark-haired actor’s eyes as anchors."],
-      ["叠放","Overlay","半透明叠上第二张脸，先看瞳距差多少。","Overlay the faces to compare pupil spacing."],
-      ["对齐","Match","缩小浅发层再上移，让两双眼睛重合。","Scale down the upper layer and lift it until the eyes meet."],
-    ]
-  },
-  {
-    id:"blend", tag:"LAYER BLEND", nav:"淡化", en:"Blend",
-    title:"五官逐渐淡化", titleEn:"Fading the features",
-    layers:["dark","light","merge"],
-    steps:[
-      ["对齐后","Aligned"],
-      ["淡化五官","Fade"],
-      ["合成帧","Final"],
-    ]
-  },
-  {
-    id:"grade", tag:"COLOR GRADE", nav:"调色", en:"Grade",
-    title:"冷光里留下肤色", titleEn:"Warm skin in cool light",
-    layers:["low","green","skin","finish"],
-    steps:[
-      ["暗部","Shadows","压暗房间，保留窗帘的褶皱。","Darken the room while keeping the curtain folds visible."],
-      ["冷青","Teal","把窗帘的紫灰调成冷青。","Shift the curtains from violet to teal."],
-      ["肤色","Skin","单独提亮鼻梁和脸颊。","Lift the light on the nose and cheeks."],
-      ["成片","Final","让暖肤色从冷青背景里浮出来。","Warm skin stands out against the cool room."],
-    ]
-  },
-] as const;
+const inlineWebp = (key:string) => "data:image/webp;base64," + readFileSync("public/media/portfolio/blade-runner-2049/demo/"+key+".webp").toString("base64");
+const files = Object.fromEntries(Object.entries(assets.shots).map(([number, paths]) => [
+  number, Object.fromEntries(Object.entries(paths).map(([key, url]) => [key,withBase("/media/portfolio/blade-runner-2049/"+url)]))
+]));
+const pad=(n:number)=>String(n).padStart(2,"0");
+const frame=(s:number,key:string)=>withBase("/media/portfolio/blade-runner-2049/frames/s"+(s+1)+"-"+key+".webp");
 ---
 <BaseLayout title={name+" | 祝庆 Zhu Qing"} description={description} image={still("cover")} preloadImage={still("cover")}
-    activePath="/portfolio" backgroundVariant="portfolio" showInteractions={false}>
+  activePath="/portfolio" backgroundVariant="portfolio" showInteractions={false}>
   <main class="film-study br-study">
     <div class="crumbs contain">
       <a href={withBase("/portfolio/#blade-runner")}><T cn="作品集" en="Portfolio"/></a>
-      <span class="mono">VFX &amp; COLOR &nbsp; / &nbsp; 2024</span>
+      <span>2024</span>
     </div>
     <header class="br-hero" data-metal>
       <img src={still("cover")} alt="两位演员合成的面孔在青色窗帘前微微侧倾" fetchpriority="high" width="2048" height="858"/>
       <div class="br-title">
-        <span class="mono">VFX &amp; COLOR</span>
         <h1><BladeTitle/></h1>
         <p><T cn="仿拍 · 视效与调色" en="Recreation · VFX and color grading"/></p>
       </div>
-      <a class="br-slate mono" href="#doorway"><i aria-hidden="true"></i><T cn="从第一镜开始 ↓" en="Start with the opening ↓"/></a>
+      <a class="br-slate mono" href="#doorway"><i aria-hidden="true"></i><T cn="向下滚动看分解 ↓" en="Scroll to explore ↓"/></a>
     </header>
-    <nav class="study-nav contain" aria-label="分解步骤" data-aria-cn="分解步骤" data-aria-en="Breakdown">
-      <a href="#doorway"><span class="mono">01</span><T cn="门厅调色" en="Opening"/></a>
-      <a href="#warp"><span class="mono">02</span><T cn="人脸合成" en="Faces"/></a>
-      <a href="#video"><span class="mono">03</span><T cn="完整视频" en="Video"/></a>
-    </nav>
-    {[shots.slice(0,1),shots.slice(1)].map((group,g)=>(
-    <div class="br-sequence">
-      <div class="br-stack">
-      {group.map((s,i)=>(
-      <section id={s.id} data-shot={s.id} class="br-section" aria-labelledby={s.id+"-title"}>
-        <div class="br-pin">
-          <figure class="br-window" aria-labelledby={s.id+"-title"} aria-describedby={s.id+"-copy"}>
-            <div class="br-film" aria-hidden="true">
-              {s.layers.map((frame,j)=>(
-                <div class="br-layer" data-layer={frame}>
-                  <img src={still(frame)} alt="" loading={g===0?"eager":"lazy"} decoding="async" width="2048" height="858"/>
-                  {s.id==="align" && j<2 && (
-                    <svg class="br-target" viewBox="0 0 4096 1716" fill="none" stroke={j===0?"#8dffe7":"#ffbb84"} stroke-width="4">
-                      <g transform={j===0?"translate(1836 569) rotate(-2.34)":"translate(1842 674) rotate(-2.33)"}>
-                        <path d={j===0?"M-205 0H-50 M50 0H244 M344 0H499":"M-257 0H-62 M62 0H307 M431 0H626"} stroke-dasharray="9 8"/>
-                        {[0,j===0?294:369].map(x=><g transform={"translate("+x+" 0)"}><circle r={j===0?43:54}/><path d="M0 -75v18M0 57v18"/></g>)}
-                      </g>
-                    </svg>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div class="br-mark mono"><i></i><T cn="存档静帧" en="Archive still"/></div>
-            {(s.id==="align" || s.id==="blend") && <div class="br-demo mono"><i></i><T cn="合成示意" en="Composite study"/></div>}
-            {(s.id==="grade" || s.id==="doorway") && <span class="br-divider" aria-hidden="true"></span>}
-          </figure>
-          <div class="br-info">
-            {g===1 && <nav class="br-phases" aria-label="人脸合成" data-aria-cn="人脸合成" data-aria-en="Face composite">
-              {group.map(part=><a href={"#"+part.id} aria-current={part===s?"step":undefined}><T cn={part.nav} en={part.en}/></a>)}
-            </nav>}
-            <div class="mono overline">0{g+1} &nbsp; / &nbsp; {s.tag}</div>
-            <h2 id={s.id+"-title"}><T cn={s.title} en={s.titleEn}/></h2>
-            <div class="br-copy" id={s.id+"-copy"} aria-live="polite" aria-atomic="true">
-              {s.id==="blend"
-                ? <p><T cn="只降低上层五官的不透明度，保留两侧发丝，让底层的眼神透出来。" en="Reduce opacity over the upper face while preserving the hair, so the eyes beneath show through."/></p>
-                : s.steps.map((row,j)=><p aria-hidden={j!==0?"true":"false"}><T cn={row[2]} en={row[3]}/></p>)}
-            </div>
-            <div class="br-controls" role="group" aria-labelledby={s.id+"-title"}>
-              {s.steps.map((row,j)=><button type="button" aria-pressed={j===0?"true":"false"} data-step={j}><i></i><T cn={row[0]} en={row[1]}/></button>)}
-            </div>
+
+    <img hidden id="br-sheet" src={inlineWebp("steps")} alt="" width={assets.preview.w*assets.preview.cols} height={assets.preview.h*assets.preview.rows}/>
+    <img hidden id="br-rolls" src={inlineWebp("rolls")} alt="" width={(assets.rollPreview.w+assets.rollPreview.pad)*assets.rollPreview.cols} height={assets.rollPreview.h*assets.rollPreview.rows}/>
+    <img hidden id="br-detail-sheet" src={inlineWebp("detail")} alt="" width="1600" height="448"/>
+    {[3,4].map(n=><img hidden data-mini={n} src={inlineWebp("s"+n+"-mini")} alt=""/>)}
+    <script is:inline type="application/json" id="br-assets" set:html={JSON.stringify({...assets,shots:files})}></script>
+    <section class="br-reel" aria-label="镜头分解" data-aria-cn="镜头分解" data-aria-en="Shot breakdown">
+      <nav class="br-index" aria-label="镜头目录" data-aria-cn="镜头目录" data-aria-en="Shot index">
+        <div class="br-deck">
+          <span class="br-index-label"><T cn="镜头" en="Shots"/></span>
+          <div class="br-cuts">
+            {reel.map((s,i)=><a class="mono" href={"#"+s.id} aria-current={i===0?"step":undefined}
+              aria-label={"镜头 "+pad(i+1)} data-aria-cn={"镜头 "+pad(i+1)} data-aria-en={"Shot "+pad(i+1)}>{pad(i+1)}</a>)}
           </div>
+          <a class="br-jump" href="#nodes"><T cn="节点图" en="Nodes"/></a>
+          <a class="br-watch" href="#video">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.7v8.6l6.6-4.3Z" fill="currentColor"/></svg>
+            <T cn="完整视频" en="Full video"/>
+          </a>
         </div>
-      </section>
-      ))}
+      </nav>
+      {reel.map((s,i)=>{
+        const id=pad(i+1),first=s.groups[0].steps[0];
+        const list=s.groups.flatMap(g=>g.steps);
+        const poster=i < 2 ?frame(i,'g1'):withBase('/media/portfolio/blade-runner-2049/demo/s'+(i+1)+'-a.webp');
+        return (
+          <article class="br-shot" data-shot={s.id} data-start={s.start} data-x={s.x} data-y={s.y}
+            aria-label={"镜头 "+id} data-aria-cn={"镜头 "+id} data-aria-en={"Shot "+id}>
+            <div class="br-anchors" aria-hidden="true">
+              <span id={s.id}></span>
+              {list.map(c=>c.anchor && <span id={c.anchor}></span>)}
+              <span id={s.id+"-motion"}></span>
+            </div>
+            <div class="br-pin" tabindex="0" aria-label="按左右键查看节点" data-aria-cn="按左右键查看节点" data-aria-en="Use the arrow keys to move through nodes">
+              <figure class="br-screen" aria-describedby={"br-caption-"+id}>
+                <div class="br-negative">
+                  <img class="br-poster" width="2048" height="858" src={poster} alt={"镜头 "+id} loading={i?"lazy":"eager"} decoding="async"/>
+                  <canvas data-renderer width="1280" height="536" role="img" aria-label={"镜头 "+id} hidden></canvas>
+                </div>
+                <aside class="br-inspect" aria-hidden="true">
+                  <canvas class="br-lens" width="480" height="264"></canvas>
+                  <div class="br-measure">
+                    <span data-detail></span>
+                    <span class="br-readout mono" data-readout></span>
+                  </div>
+                </aside>
+              </figure>
+              <div class="br-caption" id={"br-caption-"+id}>
+                <div class="br-copy" aria-live="polite" aria-atomic="true">
+                  <h3 data-heading>{first.cn}</h3>
+                  <p data-copy>{first.line}</p>
+                </div>
+                <button type="button" class="br-auto" data-play aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>
+                  <span>连播本镜</span>
+                </button>
+              </div>
+              <div class="br-controls">
+                <button class="br-skip" type="button" data-skip="-1" aria-label="上一步" data-aria-cn="上一步" data-aria-en="Previous step">
+                  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg>
+                </button>
+                <div class="br-rack" role="group" aria-label="制作步骤" data-aria-cn="制作步骤" data-aria-en="Steps">
+                  <div class="br-chain">
+                    {list.map((c,j)=>(
+                      <button class:list={["br-node",{"br-output":c.key==="run"}]} type="button" data-node={c.key}
+                        data-label={c.cn} data-en={c.en} data-line={c.line} data-english={c.english} data-hold={c.units}
+                        data-anchor={c.anchor} aria-pressed={j===0?"true":"false"}>
+                        <span class="br-thumb">
+                          <BladeTile frame={"s"+(i+1)+"-"+(c.key==="run"?"final":c.key)}/>
+                          {c.key==="run" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l15-9Z" fill="currentColor"/></svg>}
+                          <i class="br-port" aria-hidden="true"></i>
+                          {j < list.length-1 && list[j+1].key!=="b" && <i class="br-link" aria-hidden="true"></i>}
+                        </span>
+                        <span class="br-node-text"><T cn={c.cn} en={c.en}/></span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button class="br-skip" type="button" data-skip="1" aria-label="下一步" data-aria-cn="下一步" data-aria-en="Next step">
+                  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <input type="range" class="br-jog" data-jog min="0" max="10000" value="0" step="1"
+                aria-label={"逐帧浏览镜头 "+id} data-aria-cn={"逐帧浏览镜头 "+id} data-aria-en={"Scrub shot "+id}/>
+            </div>
+          </article>
+        )
+      })}
+    </section>
+    <noscript><style>.br-reel{display:none}</style>
+      <div class="br-contact contain">
+        {reel.map((s,i)=><figure><img loading="lazy" src={frame(i,'final')} width="2048" height="858" alt={"镜头 "+pad(i+1)}/></figure>)}
       </div>
-    </div>
-    ))}
+    </noscript>
+    <BladeNodes/>
+    <aside class="br-credit contain">
+      <p><T cn="中间步骤为演示重制，运动划像取自仿拍的调色前素材和成片。" en="Intermediate steps were rebuilt for this demonstration. The moving wipe pairs ungraded footage with the finished recreation."/></p>
+      <a class="read-on" href={original} target="_blank" rel="noreferrer"><T cn="在 B 站看完整分解" en="Full breakdown on Bilibili"/> ↗</a>
+    </aside>
     <section id="video" class="br-video contain">
-      <h2 class="overline mono">03 &nbsp; / &nbsp; <T cn="完整分解视频" en="Full breakdown"/></h2>
+      <h2 class="overline mono"><T cn="完整分解视频" en="Full breakdown"/></h2>
       <div class="br-player">
         <ClickToPlayBilibili bvid="BV1nZMg6XEDq" page={1} title={name} poster="/media/portfolio/blade-runner-2049/study/slate.webp" compact/>
       </div>
     </section>
-    <aside class="br-credit contain">
-      <div>
-        <div class="mono overline">FRAME NOTES</div>
-        <p><T cn="画面来自仿拍存档，对位和透明度变化为重建示意。" en="Archive stills with reconstructed alignment and opacity changes."/></p>
-      </div>
-      <a class="read-on" href={original} target="_blank" rel="noreferrer"><T cn="在 B 站看完整分解" en="Full breakdown on Bilibili"/> ↗</a>
-    </aside>
     <footer class="study-end contain">
       <a href={withBase("/portfolio/#blade-runner")}><T cn="作品集" en="Portfolio"/></a>
       <a href={withBase("/portfolio/visage-gallery/")}><T cn="《奈亚的橱窗》视效解析" en="The Visage Gallery · VFX"/></a>

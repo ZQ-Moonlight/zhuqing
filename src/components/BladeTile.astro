@@ -1,0 +1,10 @@
+---
+import { tiles, preview } from "../data/bladeAssets.json";
+interface Props { frame: string }
+const {frame} = Astro.props;
+const index = (tiles as Record<string, number>)[frame];
+if (index == null) throw new Error("Missing Blade Runner thumbnail " + frame);
+const x = (index % preview.cols) / (preview.cols - 1);
+const y = Math.floor(index / preview.cols) / (preview.rows - 1);
+---
+<span aria-hidden="true" class="br-tile" style={ {backgroundPosition:(x*100)+"% "+(y*100)+"%"} }></span>
