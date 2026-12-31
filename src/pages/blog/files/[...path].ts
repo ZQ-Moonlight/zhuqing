@@ -2,6 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import nodePath from "node:path";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getContentRoot, MAX_PUBLIC_PDF_BYTES, walkContentFiles } from "../../../lib/contentArchive";
+import { retiredPhotobook } from "../../../../scripts/pdf-sources.mjs";
 
 const toPosix = (value: string) => value.split(nodePath.sep).join("/");
 
@@ -32,7 +33,8 @@ export const GET: APIRoute = async ({ params }) => {
     const relativePath = params.path ?? "";
     const fullPath = nodePath.resolve(root, ...relativePath.split("/"));
 
-    if (!fullPath.startsWith(nodePath.resolve(root)) || !fullPath.toLowerCase().endsWith(".pdf")) {
+    if (toPosix(nodePath.relative(root, fullPath)) === retiredPhotobook ||
+        !fullPath.startsWith(nodePath.resolve(root) + nodePath.sep) || !fullPath.toLowerCase().endsWith(".pdf")) {
         return new Response("Not found", { status: 404 });
     }
 

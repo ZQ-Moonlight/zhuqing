@@ -1,12 +1,13 @@
 import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { withBase } from "./paths";
+import { retiredPhotobook } from "../../scripts/pdf-sources.mjs";
 
 export interface ReferenceItem {
     title: string;
     description?: string;
     href?: string;
-    kind: "PDF" | "LaTeX / PDF";
+    kind: "PDF" | "LaTeX / PDF" | "HTML";
     path: string;
     sizeLabel: string;
     published: boolean;
@@ -41,12 +42,6 @@ const referenceMetadata: Record<
         description: "面向片场素材管理、转码、校验、备份与数据交接的 DIT 工作流手册。",
         tags: ["DIT", "Workflow", "Set Data"],
         uploadedDate: "2026-05-20",
-    },
-    "分享资料/影像册_V1.pdf": {
-        title: "影像册 V1",
-        description: "以摄影作品为主体的阶段性影像合集，用于展示画面观察、叙事气质与视觉整理能力。",
-        tags: ["Photography", "Reel", "Portfolio"],
-        uploadedDate: "2025-05-04",
     },
 };
 
@@ -107,6 +102,7 @@ export const walkContentFiles = async (dir = contentRoot): Promise<string[]> => 
             .map(async (entry) => {
                 const fullPath = path.join(dir, entry.name);
                 if (entry.isDirectory()) return walkContentFiles(fullPath);
+                if (toPosix(path.relative(contentRoot, fullPath)) === retiredPhotobook) return [];
                 return [fullPath];
             })
     );
@@ -131,7 +127,7 @@ export const getReferenceGroups = async (): Promise<ReferenceGroup[]> => {
                 const group = groupLabelFromPath(file);
                 const folder = path.posix.dirname(file);
                 const hasTexSibling = texFolders.has(folder);
-                const kind = hasTexSibling ? "LaTeX / PDF" : "PDF";
+                const kind: ReferenceItem["kind"] = hasTexSibling ? "LaTeX / PDF" : "PDF";
                 const metadata = metadataForFile(file, fileStat.mtime, kind);
 
                 return {

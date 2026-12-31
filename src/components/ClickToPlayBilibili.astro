@@ -37,11 +37,13 @@ const posterSrc = poster ? withBase(poster) : undefined;
 >
     <button class="bilibili-embed-player__poster" type="button" data-bilibili-play aria-label={`播放视频：${title}`}>
         {posterSrc && <img src={posterSrc} alt="" loading="lazy" />}
-        <span class="bilibili-embed-player__copy">
-            <span class="bilibili-embed-player__eyebrow">{eyebrow}</span>
-            <strong>{heading}</strong>
-            {description && <small>{description}</small>}
-        </span>
+        <slot name="poster">
+            <span class="bilibili-embed-player__copy">
+                <span class="bilibili-embed-player__eyebrow">{eyebrow}</span>
+                <strong>{heading}</strong>
+                {description && <small>{description}</small>}
+            </span>
+        </slot>
         <span class="bilibili-embed-player__play" aria-hidden="true">Play</span>
     </button>
     <a class="bilibili-embed-player__fallback" href={videoUrl} target="_blank" rel="noreferrer">

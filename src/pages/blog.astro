@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getReferenceGroups } from "../lib/contentArchive";
+import { getReferenceGroups, type ReferenceGroup } from "../lib/contentArchive";
 import { withBase } from "../lib/paths";
 
 const posts = [
@@ -20,6 +20,19 @@ const posts = [
 );
 
 const references = await getReferenceGroups();
+const shared: ReferenceGroup = references.find((group) => group.label === "分享资料") ?? { label: "分享资料", items: [] };
+if (!references.includes(shared)) references.push(shared);
+shared.items.push({
+    title: "黑白影像册",
+    description: "翻阅 2023 年至 2025 年的黑白摄影作品。悬停或按住英文图注即可查看中文。",
+    href: withBase("/portfolio/photobook/"),
+    kind: "HTML",
+    path: "portfolio/photobook/",
+    sizeLabel: "42 页",
+    uploadedLabel: "2023–2025",
+    published: false,
+    tags: ["Photography", "Black & White"],
+});
 const webTools = [
     {
         title: "Stereoscopic 3D Camera Base Calculator",
@@ -128,7 +141,7 @@ const groupedPosts = posts.reduce((groups, post) => {
                             <div class="reference-items">
                                 {group.items.map((item) => (
                                     item.href ? (
-                                        <a class="reference-item" href={item.href} target="_blank" rel="noreferrer" download={item.published}>
+                                        <a class="reference-item" href={item.href} target={item.kind === "HTML" ? undefined : "_blank"} rel="noreferrer" download={item.published || undefined}>
                                             <span class="file-chip">{item.kind}</span>
                                             <span class="reference-item__main">
                                                 <strong>{item.title}</strong>

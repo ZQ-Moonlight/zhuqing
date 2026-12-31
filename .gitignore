@@ -52,6 +52,8 @@ src/content/blog/**/*.synctex.gz
 
 # duplicate exported PDFs kept locally, not needed for the site archive
 src/content/blog/**/main_副本*.pdf
+# The superseded photobook stays local. Only the selected web edition is public.
+/src/content/blog/分享资料/影像册_V1.pdf
 
 # Private backend development data
 .dev.vars*

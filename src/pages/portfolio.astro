@@ -1,4 +1,7 @@
 ---
+import WorkArtwork from "../components/WorkArtwork.astro";
+import PhotoBookEntry from "../components/PhotoBookEntry.astro";
+import WorkDate from "../components/WorkDate.astro";
 import BladeTitle from "../components/BladeTitle.astro";
 import TongxinEntry from "../components/TongxinEntry.astro";
 import DetroitPair from "../components/DetroitPair.astro";
@@ -11,15 +14,12 @@ import { withBase } from "../lib/paths";
 
 const shareDocs = (await getReferenceGroups()).find((group) => group.label === "分享资料")?.items ?? [];
 const shareDocCopy: Record<string, { titleEn: string; descriptionEn?: string }> = {
-    "影像册 V1": {
-        titleEn: "Image Collection V1",
-        descriptionEn: "A staged image collection centered on photography, showing visual observation, narrative mood, and image organization.",
-    },
     "DIT 快速入门手册 V1.1": {
         titleEn: "DIT Quick Start Guide V1.1",
         descriptionEn: "A DIT workflow guide for on-set media management, transcoding, verification, backup, and data handoff.",
     },
 };
+const ditPath = "分享资料/DIT快速入门手册_V1.1.pdf";
 const getShareDocCopy = (title: string) => shareDocCopy[title] ?? { titleEn: title };
 const stereoCalculatorUrl = "https://zq-moonlight.github.io/Stereoscopic-3D-Camera-Base-Calculator/";
 const duboisAnaglyphUrl = "https://github.com/ZQ-Moonlight/dubois-anaglyph-converter";
@@ -33,6 +33,8 @@ const reelItems = [
         descriptionCn: "以《银翼杀手2049》的影像气质为参考，展示仿拍镜头的后期视效制作过程、画面氛围塑造与前后对比。",
         descriptionEn: "A VFX breakdown for a Blade Runner 2049-inspired recreation, covering compositing, atmosphere, and before-after comparisons.",
         bvid: "BV1nZMg6XEDq",
+        work: "blade" as const,
+        cover: "slate" as const,
         page: 1,
         poster: "/media/portfolio/blade-runner-2049/study/slate.webp",
         duration: "P1",
@@ -46,6 +48,8 @@ const reelItems = [
         descriptionCn: "记录 Houdini 程序化破损资产的制作思路，以及导入 Unreal Engine 后的材质、展示和镜头效果测试。",
         descriptionEn: "A Houdini procedural fracture study brought into Unreal Engine, covering asset setup, materials, presentation, and shot tests.",
         bvid: "BV1nZMg6XEDq",
+        work: "houdini" as const,
+        cover: "fracture" as const,
         page: 2,
         poster: "/media/portfolio/reel-covers/houdini-ue-fracture.jpg",
         duration: "P2",
@@ -59,6 +63,8 @@ const reelItems = [
         descriptionCn: "从吧台远景到下巴特写，拖动划像线，查看同一帧里的换脸与去痣。",
         descriptionEn: "Follow the actor from the bar into close-up. Drag the wipe to compare face replacement and skin cleanup on matching frames.",
         bvid: "BV1nZMg6XEDq",
+        work: "tongxin" as const,
+        cover: "retouch" as const,
         page: 3,
         poster: "/media/portfolio/reel-covers/face-replacement-vfx.jpg",
         duration: "P3",
@@ -72,6 +78,8 @@ const reelItems = [
         descriptionCn: "DaVinci Resolve 调色练习整理，包含不同画面风格、色彩倾向和影调控制的阶段性测试。",
         descriptionEn: "A DaVinci Resolve color grading reel collecting style, color direction, and tonal-control studies.",
         bvid: "BV1nZMg6XEDq",
+        work: "grading" as const,
+        cover: "grading" as const,
         page: 4,
         poster: "/media/portfolio/reel-covers/davinci-color-reel.jpg",
         duration: "P4",
@@ -83,22 +91,24 @@ const collectionStructuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "作品集 | 祝庆 Zhu Qing",
-    description: "祝庆的 UE5 交互复刻、短片视效合成、独立游戏、数字人制作与 DCP 字幕放映案例。",
+    description: "祝庆的 UE5 交互复刻、短片视效与调色、独立游戏、黑白摄影、数字人制作和 DCP 字幕放映案例。",
     url: portfolioUrl,
     mainEntity: {
         "@type": "ItemList",
         itemListElement: [
             { "@type": "CreativeWork", name: "《底特律：化身为人》场景与交互复刻", url: new URL(withBase("/portfolio/detroit/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "UE5 剧情动画与交互扫描流程", url: new URL(withBase("/portfolio/ue-cinematics-pipeline/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "《银翼杀手 2049》仿拍视效与调色", url: new URL(withBase("/portfolio/blade-runner-2049/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "《扑光：今夜回家》", url: new URL(withBase("/portfolio/puguang/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "MetaHuman 与数字人光场流程", url: new URL(withBase("/portfolio/metahuman/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "黑白影像册 · Black & White", url: new URL(withBase("/portfolio/photobook/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《奈亚的橱窗》视效解析", url: new URL(withBase("/portfolio/visage-gallery/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《无物结同心》人物换脸与去痣", url: new URL(withBase("/portfolio/tongxin/"), Astro.site ?? Astro.url.origin).toString() },
-            { "@type": "CreativeWork", name: "《扑光：今夜回家》", url: new URL(withBase("/portfolio/puguang/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《星际险境》", url: new URL(withBase("/portfolio/space-previs/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "从 XML 到银幕 · DCP 放映测试", url: new URL(withBase("/portfolio/festival-dcp/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "nDisplay 虚拟拍摄主摄影系统构建", url: new URL(withBase("/portfolio/ndisplay/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《光影长青》", url: new URL(withBase("/portfolio/guangying-changqing/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《光影长青》创新影像项目技术工作流", url: new URL(guangyingWorkflowUrl, Astro.site ?? Astro.url.origin).toString() },
-            { "@type": "CreativeWork", name: "MetaHuman 与数字人光场流程", url: new URL(withBase("/portfolio/metahuman/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "SoftwareApplication", name: "Stereoscopic 3D Camera Base Calculator", url: stereoCalculatorUrl },
             { "@type": "SoftwareApplication", name: "Dubois Anaglyph Converter", url: duboisAnaglyphUrl },
         ],
@@ -117,7 +127,8 @@ const collectionStructuredData = {
         <header class="portfolio-hero">
             <h1 id="works-title"><span lang="zh-CN">作品</span> <i lang="en">Works</i></h1>
             <nav class="works-index" aria-label="作品集目录" data-aria-cn="作品集目录" data-aria-en="Portfolio index">
-                <a href="#tongxin" data-i18n-cn="视效解析" data-i18n-en="Breakdowns">视效解析</a>
+                <a href="#blade-runner" data-i18n-cn="视效解析" data-i18n-en="Breakdowns">视效解析</a>
+                <a href="#photobook" data-i18n-cn="摄影" data-i18n-en="Photography">摄影</a>
                 <a href="#reels" data-i18n-cn="影像练习" data-i18n-en="Reels">影像练习</a>
                 <a href="#tools" data-i18n-cn="工具" data-i18n-en="Tools">工具</a>
                 {shareDocs.length > 0 && <a href="#documents" data-i18n-cn="资料" data-i18n-en="Documents">资料</a>}
@@ -128,37 +139,7 @@ const collectionStructuredData = {
             <div class="work-grid">
                 <DetroitPair />
 
-                <TongxinEntry />
-
-                <div class="featured-works">
-                    <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-reveal>
-                        <div class="card-image broadcast-cover">
-                            <img src={visageMedia("livestream-4109.webp")}
-                                srcset={visageMedia("livestream-4109-sm.webp") + " 832w, " + visageMedia("livestream-4109.webp") + " 1600w"}
-                                sizes="(max-width: 900px) 91vw, (max-width: 1420px) 40vw, 565px"
-                                alt="戴粉色假发的主播托着下巴，弹幕和礼物沿直播窗口两侧出现" width="1600" height="1200" loading="lazy" decoding="async" />
-                        </div>
-                        <div class="card-info">
-                            <span class="category" data-i18n-cn="短片 / 视效合成" data-i18n-en="Short Film / VFX Breakdown">短片 / 视效合成</span>
-                            <h2 data-i18n-cn="《奈亚的橱窗》视效解析" data-i18n-en="The Visage Gallery · VFX Breakdown">《奈亚的橱窗》视效解析</h2>
-                            <p data-i18n-cn="搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。" data-i18n-en="Building a fictional livestream, wrapping comments around a mirror and replacing a moving phone screen.">搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。</p>
-                        </div>
-                    </a>
-
-                    <a href={withBase("/portfolio/puguang/")} class="project-card" data-reveal>
-                        <div class="card-image">
-                            <img src={withBase("/media/portfolio/puguang/cover.webp")} alt="《扑光：今夜回家》正式宣传封面，提灯少女与飞蛾" width="1920" height="1080" loading="lazy" decoding="async" />
-                            <span class="card-hover" data-i18n-cn="查看游戏" data-i18n-en="Explore the Game">查看游戏</span>
-                        </div>
-                        <div class="card-info">
-                            <span class="category" data-i18n-cn="独立游戏 / 玩法与关卡设计" data-i18n-en="Independent Game / Gameplay & Level Design">独立游戏 / 玩法与关卡设计</span>
-                            <h2 data-i18n-cn="《扑光：今夜回家》" data-i18n-en="Puguang: Home Tonight">《扑光：今夜回家》</h2>
-                            <p data-i18n-cn="《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。" data-i18n-en="A warm, light-guided puzzle game. Join Xiaoye, the garden's keeper, along twenty paths through the night, guiding lost moths home with lights and tools.">《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。</p>
-                        </div>
-                    </a>
-                </div>
-
-                <article id="blade-runner" class="br-work" data-reveal>
+                <article data-cover="blade" id="blade-runner" class="br-work" data-reveal>
                     <a class="br-still" data-metal href={withBase("/portfolio/blade-runner-2049/")}>
                         <img src={withBase("/media/portfolio/blade-runner-2049/study/door.webp")} alt="" width="2048" height="858" loading="lazy" decoding="async" />
                         <h2>
@@ -171,81 +152,154 @@ const collectionStructuredData = {
                             <a href={withBase("/portfolio/blade-runner-2049/#doorway")} data-i18n-cn="门厅调色 ↗" data-i18n-en="Opening ↗">门厅调色 ↗</a>
                             <a href={withBase("/portfolio/blade-runner-2049/#warp")} data-i18n-cn="人脸合成 ↗" data-i18n-en="Faces ↗">人脸合成 ↗</a>
                             <a href="#blade-video" data-i18n-cn="完整视频 ↓" data-i18n-en="Video ↓">完整视频 ↓</a>
+                            <WorkDate project="blade" />
                         </div>
                     </div>
                 </article>
 
-                <a href={withBase("/portfolio/space-previs/")} class="project-card" data-reveal>
+                <div class="work-row left-wide">
+                    <a href={withBase("/portfolio/puguang/")} class="project-card" data-cover="puguang" data-reveal>
+                        <div class="card-image">
+                            <img src={withBase("/media/portfolio/puguang/cover.webp")} alt="《扑光：今夜回家》正式宣传封面，提灯少女与飞蛾" width="1920" height="1080" loading="lazy" decoding="async" />
+                            <WorkArtwork kind="puguang" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="独立游戏 / 玩法与关卡设计" data-i18n-en="Independent Game / Gameplay & Level Design">独立游戏 / 玩法与关卡设计</span>
+                                <WorkDate project="puguang" />
+                            </div>
+                            <h2 data-i18n-cn="《扑光：今夜回家》" data-i18n-en="Puguang: Home Tonight">《扑光：今夜回家》</h2>
+                            <p data-i18n-cn="《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。" data-i18n-en="A warm, light-guided puzzle game. Join Xiaoye, the garden's keeper, along twenty paths through the night, guiding lost moths home with lights and tools.">《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。</p>
+                        </div>
+                    </a>
+
+                    <a href={withBase("/portfolio/metahuman")} class="project-card" data-cover="metahuman" data-reveal>
+                        <div class="card-image">
+                            <img src={withBase("/media/portfolio/metahuman/images/lightstage-article-cover.webp")} alt="MetaHuman and Light Stage workflow" loading="lazy" />
+                            <WorkArtwork kind="metahuman" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="数字人 / 工作流" data-i18n-en="Digital Human / Workflow">数字人 / 工作流</span>
+                                <WorkDate project="metahuman" />
+                            </div>
+                            <h2 data-i18n-cn="MetaHuman 与数字人光场流程" data-i18n-en="MetaHuman and Digital-Human Light-Stage Pipeline">MetaHuman 与数字人光场流程</h2>
+                            <p data-i18n-cn="研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。" data-i18n-en="Research into digital-human asset standards, facial and material workflows, and high-precision lighting capture for believable real-time characters.">研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <PhotoBookEntry />
+
+                <div class="work-row right-wide">
+                    <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-cover="visage" data-reveal>
+                        <div class="card-image broadcast-cover">
+                            <img src={visageMedia("livestream-4109.webp")}
+                                srcset={visageMedia("livestream-4109-sm.webp") + " 832w, " + visageMedia("livestream-4109.webp") + " 1600w"}
+                                sizes="(max-width: 900px) 91vw, (max-width: 1420px) 48vw, 660px"
+                                alt="戴粉色假发的主播托着下巴，弹幕和礼物沿直播窗口两侧出现" width="1600" height="1200" loading="lazy" decoding="async" />
+                            <WorkArtwork kind="visage" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="短片 / 视效合成" data-i18n-en="Short Film / VFX Breakdown">短片 / 视效合成</span>
+                                <WorkDate project="visage" />
+                            </div>
+                            <h2 data-i18n-cn="《奈亚的橱窗》视效解析" data-i18n-en="The Visage Gallery · VFX Breakdown">《奈亚的橱窗》视效解析</h2>
+                            <p data-i18n-cn="搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。" data-i18n-en="Building a fictional livestream, wrapping comments around a mirror and replacing a moving phone screen.">搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。</p>
+                        </div>
+                    </a>
+
+                    <article class="tongxin-work">
+                        <TongxinEntry />
+                        <div class="br-chapters">
+                            <a href={withBase("/portfolio/tongxin/#study")} data-i18n-cn="人物换脸 ↗" data-i18n-en="Faces ↗">人物换脸 ↗</a>
+                            <a href={withBase("/portfolio/tongxin/#retouch")} data-i18n-cn="去痣 ↗" data-i18n-en="Retouch ↗">去痣 ↗</a>
+                            <a href="#tongxin-video" data-i18n-cn="完整视频 ↓" data-i18n-en="Video ↓">完整视频 ↓</a>
+                            <WorkDate project="tongxin" />
+                        </div>
+                    </article>
+                </div>
+
+                <a href={withBase("/portfolio/space-previs/")} class="project-card space-work" data-cover="space" data-reveal>
                     <div class="card-image">
                         <img src={withBase("/media/portfolio/space-previs/black-hole-poster.webp")} alt="行星弧面后方的黑洞与玫红色吸积盘" width="1920" height="804" loading="lazy" decoding="async" />
-                        <span class="card-hover" data-i18n-cn="查看作品" data-i18n-en="View Project">查看作品</span>
+                        <WorkArtwork kind="space" />
                     </div>
                     <div class="card-info">
-                        <span class="category" data-i18n-cn="分镜设计 / 镜头试制" data-i18n-en="Storyboarding / Shot Tests">分镜设计 / 镜头试制</span>
+                        <div class="work-meta">
+                            <span class="category" data-i18n-cn="分镜设计 / 镜头试制" data-i18n-en="Storyboarding / Shot Tests">分镜设计 / 镜头试制</span>
+                            <WorkDate project="space" />
+                        </div>
                         <h2 data-i18n-cn="《星际险境》" data-i18n-en="Peril in Space">《星际险境》</h2>
                     </div>
                 </a>
 
-                <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-reveal>
-                    <div class="card-image ruby-cover">
-                        <img src={dcpMedia("ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
-                        <RubyCaption cue={1}/>
-                        <span class="case-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="数字影院 / 外挂字幕" data-i18n-en="Digital Cinema / Timed Text">数字影院 / 外挂字幕</span>
-                        <h2 data-i18n-cn="从 XML 到银幕 · DCP 放映测试" data-i18n-en="From XML to the Screen · DCP Projection Test">从 XML 到银幕 · DCP 放映测试</h2>
-                        <p data-i18n-cn="用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。" data-i18n-en="Explore vertical Japanese and ruby text in the Evangelion opening, then see my separate Barco projection test in C329.">用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。</p>
-                    </div>
-                </a>
+                <div class="work-row">
+                    <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-cover="dcp" data-reveal>
+                        <div class="card-image ruby-cover">
+                            <img src={dcpMedia("ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
+                            <RubyCaption cue={1}/>
+                            <WorkArtwork kind="dcp" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="数字影院 / 外挂字幕" data-i18n-en="Digital Cinema / Timed Text">数字影院 / 外挂字幕</span>
+                                <WorkDate project="dcp" />
+                            </div>
+                            <h2 data-i18n-cn="从 XML 到银幕 · DCP 放映测试" data-i18n-en="From XML to the Screen · DCP Projection Test">从 XML 到银幕 · DCP 放映测试</h2>
+                            <p data-i18n-cn="用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。" data-i18n-en="Explore vertical Japanese and ruby text in the Evangelion opening, then see my separate Barco projection test in C329.">用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。</p>
+                        </div>
+                    </a>
 
-                <a href={withBase("/portfolio/ndisplay")} class="project-card" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/ndisplay/images/cover.webp")} alt="nDisplay ICVFX LED volume workflow" loading="lazy" />
-                        <span class="card-hover" data-i18n-cn="查看虚拟拍摄流程" data-i18n-en="View Virtual-Production Workflow">查看虚拟拍摄流程</span>
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="nDisplay / ICVFX / 虚拟拍摄" data-i18n-en="nDisplay / ICVFX / Virtual Production">nDisplay / ICVFX / 虚拟拍摄</span>
-                        <h2 data-i18n-cn="nDisplay 虚拟拍摄主摄影系统构建" data-i18n-en="nDisplay Virtual-Production Camera System">nDisplay 虚拟拍摄主摄影系统构建</h2>
-                        <p data-i18n-cn="围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。" data-i18n-en="An ICVFX workflow organized around LED volumes, nDisplay configuration, real-time playback, and main-camera viewpoint management.">围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。</p>
-                    </div>
-                </a>
+                    <a href={withBase("/portfolio/ndisplay")} class="project-card" data-cover="ndisplay" data-reveal>
+                        <div class="card-image">
+                            <img src={withBase("/media/portfolio/ndisplay/images/cover.webp")} alt="nDisplay ICVFX LED volume workflow" loading="lazy" />
+                            <WorkArtwork kind="ndisplay" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="nDisplay / ICVFX / 虚拟拍摄" data-i18n-en="nDisplay / ICVFX / Virtual Production">nDisplay / ICVFX / 虚拟拍摄</span>
+                                <WorkDate project="ndisplay" />
+                            </div>
+                            <h2 data-i18n-cn="nDisplay 虚拟拍摄主摄影系统构建" data-i18n-en="nDisplay Virtual-Production Camera System">nDisplay 虚拟拍摄主摄影系统构建</h2>
+                            <p data-i18n-cn="围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。" data-i18n-en="An ICVFX workflow organized around LED volumes, nDisplay configuration, real-time playback, and main-camera viewpoint management.">围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。</p>
+                        </div>
+                    </a>
+                </div>
 
-                <a href={withBase("/portfolio/guangying-changqing")} class="project-card" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/guangying-changqing/images/still.webp")} alt="Light and Shadow Changqing digital image work" loading="lazy" />
-                        <span class="card-hover" data-i18n-cn="查看项目复盘" data-i18n-en="View Project Notes">查看项目复盘</span>
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="数字人 / 高斯泼溅 / 叙事短片" data-i18n-en="Digital Human / Gaussian Splatting / Narrative Film">数字人 / 高斯泼溅 / 叙事短片</span>
-                        <h2 data-i18n-cn="《光影长青》" data-i18n-en="Light and Shadow, Evergreen">《光影长青》</h2>
-                        <p data-i18n-cn="结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。" data-i18n-en="A time-spanning visual dialogue combining MetaHuman digital humans, Gaussian Splatting campus reconstruction, and humanistic narrative design.">结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。</p>
-                    </div>
-                </a>
+                <div class="work-row">
+                    <a href={withBase("/portfolio/guangying-changqing")} class="project-card" data-cover="evergreen" data-reveal>
+                        <div class="card-image">
+                            <img src={withBase("/media/portfolio/guangying-changqing/images/still.webp")} alt="Light and Shadow Changqing digital image work" loading="lazy" />
+                            <WorkArtwork kind="evergreen" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="数字人 / 高斯泼溅 / 叙事短片" data-i18n-en="Digital Human / Gaussian Splatting / Narrative Film">数字人 / 高斯泼溅 / 叙事短片</span>
+                                <WorkDate project="evergreen" />
+                            </div>
+                            <h2 data-i18n-cn="《光影长青》" data-i18n-en="Light and Shadow, Evergreen">《光影长青》</h2>
+                            <p data-i18n-cn="结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。" data-i18n-en="A time-spanning visual dialogue combining MetaHuman digital humans, Gaussian Splatting campus reconstruction, and humanistic narrative design.">结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。</p>
+                        </div>
+                    </a>
 
-                <a href={withBase("/portfolio/metahuman")} class="project-card" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/metahuman/images/lightstage-article-cover.webp")} alt="MetaHuman and Light Stage workflow" loading="lazy" />
-                        <span class="card-hover" data-i18n-cn="查看数字人流程" data-i18n-en="View Digital-Human Pipeline">查看数字人流程</span>
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="数字人 / 工作流" data-i18n-en="Digital Human / Workflow">数字人 / 工作流</span>
-                        <h2 data-i18n-cn="MetaHuman 与数字人光场流程" data-i18n-en="MetaHuman and Digital-Human Light-Stage Pipeline">MetaHuman 与数字人光场流程</h2>
-                        <p data-i18n-cn="研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。" data-i18n-en="Research into digital-human asset standards, facial and material workflows, and high-precision lighting capture for believable real-time characters.">研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。</p>
-                    </div>
-                </a>
-
-                <article class="project-card project-card--summary" data-reveal>
-                    <div class="card-image">
-                        <img src={withBase("/media/portfolio/post-production/images/brand-post-cover.webp")} alt="Post-production and color grading work" loading="lazy" />
-                    </div>
-                    <div class="card-info">
-                        <span class="category" data-i18n-cn="后期 / 剪辑 / 调色" data-i18n-en="Post / Editing / Color">后期 / 剪辑 / 调色</span>
-                        <span class="card-status" data-i18n-cn="项目简述" data-i18n-en="Brief">项目简述</span>
-                        <h2 data-i18n-cn="商业与品牌后期合作" data-i18n-en="Commercial and Brand Post-Production">商业与品牌后期合作</h2>
-                        <p data-i18n-cn="参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。" data-i18n-en="Editing, color grading, and visual packaging for short-form and commercial projects, with DaVinci Resolve as the core finishing tool.">参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。</p>
-                    </div>
-                </article>
+                    <article class="project-card project-card--summary" data-cover="brand" data-reveal>
+                        <div class="card-image">
+                            <span class="card-status" data-i18n-cn="项目简述" data-i18n-en="Brief">项目简述</span>
+                            <img src={withBase("/media/portfolio/post-production/images/brand-post-cover.webp")} alt="Post-production and color grading work" loading="lazy" />
+                            <WorkArtwork kind="brand" />
+                        </div>
+                        <div class="card-info">
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn="后期 / 剪辑 / 调色" data-i18n-en="Post / Editing / Color">后期 / 剪辑 / 调色</span>
+                                <WorkDate project="brand" />
+                            </div>
+                            <h2 data-i18n-cn="商业与品牌后期合作" data-i18n-en="Commercial and Brand Post-Production">商业与品牌后期合作</h2>
+                            <p data-i18n-cn="参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。" data-i18n-en="Editing, color grading, and visual packaging for short-form and commercial projects, with DaVinci Resolve as the core finishing tool.">参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。</p>
+                        </div>
+                    </article>
+                </div>
             </div>
 
         </section>
@@ -257,7 +311,7 @@ const collectionStructuredData = {
 
             <div class="reel-showcase">
                 {reelItems.map((reel) => (
-                    <article id={reel.page===1?"blade-video":reel.page===3?"tongxin-video":undefined} class="reel-card" data-reveal>
+                    <article id={reel.page===1?"blade-video":reel.page===3?"tongxin-video":undefined} class="reel-card" data-cover={reel.cover} data-reveal>
                         <div class="reel-card__player">
                             <ClickToPlayBilibili
                                 bvid={reel.bvid}
@@ -267,10 +321,15 @@ const collectionStructuredData = {
                                 eyebrow={`Bilibili ${reel.duration}`}
                                 heading={reel.titleCn}
                                 compact
-                            />
+                            >
+                                <WorkArtwork kind={reel.cover} slot="poster" />
+                            </ClickToPlayBilibili>
                         </div>
                         <div class="reel-card__body">
-                            <span class="category" data-i18n-cn={reel.categoryCn} data-i18n-en={reel.categoryEn}>{reel.categoryCn}</span>
+                            <div class="work-meta">
+                                <span class="category" data-i18n-cn={reel.categoryCn} data-i18n-en={reel.categoryEn}>{reel.categoryCn}</span>
+                                <WorkDate project={reel.work} />
+                            </div>
                             <h3 data-i18n-cn={reel.titleCn} data-i18n-en={reel.titleEn}>{reel.titleCn}</h3>
                             <p data-i18n-cn={reel.descriptionCn} data-i18n-en={reel.descriptionEn}>{reel.descriptionCn}</p>
                             <div class="reel-card__meta">
@@ -294,34 +353,28 @@ const collectionStructuredData = {
             </div>
 
             <div class="tool-grid">
-                <article class="tool-card" data-reveal>
-                    <div class="tool-preview" aria-hidden="true">
-                        <div class="tool-preview__viewport">
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <div class="tool-preview__baseline">
-                            <i></i>
-                            <strong>Camera Base</strong>
-                            <i></i>
-                        </div>
-                    </div>
+                <article data-cover="stereo" class="tool-card" data-reveal>
+                    <a class="tool-preview" href={stereoCalculatorUrl} target="_blank" rel="noreferrer" aria-label="Stereoscopic 3D Camera Base Calculator">
+                        <WorkArtwork kind="stereo" />
+                    </a>
                     <div class="tool-info">
-                        <h3>Stereoscopic 3D Camera Base Calculator</h3>
+                        <div class="tool-title">
+                            <WorkDate project="stereo" />
+                            <h3>Stereoscopic 3D Camera Base Calculator</h3>
+                        </div>
                         <a class="tool-button" href={stereoCalculatorUrl} target="_blank" rel="noreferrer" data-i18n-cn="打开网页" data-i18n-en="Open Tool">打开网页</a>
                     </div>
                 </article>
 
-                <article class="tool-card" data-reveal>
-                    <div class="tool-preview anaglyph-preview" aria-hidden="true">
-                        <div class="anaglyph-preview__frame">
-                            <span class="anaglyph-preview__left"></span>
-                            <span class="anaglyph-preview__right"></span>
-                            <strong>Dubois</strong>
-                        </div>
-                    </div>
+                <article data-cover="dubois" class="tool-card" data-reveal>
+                    <a class="tool-preview anaglyph-preview" href={duboisAnaglyphUrl} target="_blank" rel="noreferrer" aria-label="Dubois Anaglyph Converter">
+                        <WorkArtwork kind="dubois" />
+                    </a>
                     <div class="tool-info">
-                        <h3>ZQ-Moonlight/dubois-anaglyph-converter</h3>
+                        <div class="tool-title">
+                            <WorkDate project="dubois" />
+                            <h3>ZQ-Moonlight/dubois-anaglyph-converter</h3>
+                        </div>
                         <a class="tool-button" href={duboisAnaglyphUrl} target="_blank" rel="noreferrer" data-i18n-cn="打开网页" data-i18n-en="Open Repository">打开网页</a>
                     </div>
                 </article>
@@ -336,16 +389,18 @@ const collectionStructuredData = {
 
                 <div class="reel-list">
                     {shareDocs.map((item) => (
-                        <a class="reel-item" href={item.href} target="_blank" rel="noreferrer" data-reveal>
-                            <span class="file-chip">{item.kind}</span>
+                        <a class="reel-item" data-cover={item.path === ditPath ? "dit" : undefined} href={item.href} target="_blank" rel="noreferrer" data-reveal>
+                            {item.path === ditPath ? (
+                                <span class="manual-cover"><WorkArtwork kind="dit" /></span>
+                            ) : <span class="file-chip">{item.kind}</span>}
                             <span class="reel-item__main">
                                 <strong data-i18n-cn={item.title} data-i18n-en={getShareDocCopy(item.title).titleEn}>{item.title}</strong>
                                 {item.description && (
                                     <small data-i18n-cn={item.description} data-i18n-en={getShareDocCopy(item.title).descriptionEn ?? item.description}>{item.description}</small>
                                 )}
                                 <span class="reel-meta">
-                                    <time>{item.uploadedLabel}</time>
-                                    <span>{item.sizeLabel}</span>
+                                    {item.path === ditPath && <WorkDate project="dit" />}
+                                    <span>{item.kind} · {item.sizeLabel}</span>
                                 </span>
                                 <span class="reel-tags">
                                     {item.tags.map((tag) => <em>{tag}</em>)}
@@ -359,6 +414,9 @@ const collectionStructuredData = {
     </main>
 
     <footer class="site-footer" data-i18n-cn="© 2026 祝庆 Zhu Qing" data-i18n-en="© 2026 Zhu Qing">© 2026 祝庆 Zhu Qing</footer>
+    <script>
+        import "../scripts/coverMotion";
+    </script>
 </BaseLayout>
 
 <style>
@@ -384,29 +442,20 @@ const collectionStructuredData = {
     .works-index a::after { content:"↘";font:1em/1 var(--font-mono);margin-left:7px;color:var(--accent) }
     .works-index a:is(:hover,:focus-visible) { color:var(--text-main) }
     .work-section[id] { scroll-margin-top:calc(var(--header-height) + 24px) }
-    /* Match the height of the 4:3 and 16:9 covers without cropping either image. */
-    .featured-works {
-        display:grid;
-        grid-column:1/-1;
-        grid-template-columns:minmax(0,3fr) minmax(0,4fr);
-        gap:inherit;
-    }
-    .story-card .broadcast-cover { aspect-ratio:4/3 }
-    .story-card .broadcast-cover img { object-fit:contain }
-    .project-card.story-card .card-image img { filter:none }
-    .story-card:is(:hover,:focus-visible) .broadcast-cover img { transform:none }
-    .broadcast-cover + .card-info::before {
-        content:"↗"; float:right; margin:0 2px 0 10px; color:var(--text-muted); font:1.45rem/1 var(--font-sans)
-    }
     @media(max-width:680px) {
         .portfolio-hero { display:block; margin-bottom:12px }
-        .works-index { margin-top:12px;justify-content:space-between;gap:4px 10px }
+        .works-index { margin-top:12px;justify-content:flex-start;gap:4px 16px }
         .works-index a { font-size:.84rem }
         .works-index a::after { margin-left:4px }
     }
+    @media(max-width:480px) {
+        .works-index { justify-content:space-between; column-gap:6px; }
+        .works-index a::after { display:none; }
+        .reel-showcase .reel-card__body { padding:16px; }
+    }
 
     .work-section {
-        margin-bottom: 96px;
+        margin-bottom: clamp(58px, 7vw, 96px);
     }
 
     .reel-section {
@@ -414,14 +463,69 @@ const collectionStructuredData = {
     }
 
     .work-grid {
+        --work-gap: clamp(24px, 2.6vw, 38px);
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(28px, 4vw, 44px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(32px, 4vw, 54px);
+        container-type: inline-size;
     }
 
-    .br-work{grid-column:1/-1;scroll-margin-top:calc(var(--header-height) + 30px)}
+    .work-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--work-gap);
+    }
+
+    .work-row > *, .tool-card { min-width: 0; }
+    .tool-card { align-content:start; }
+    .tool-card .tool-preview { display:block; }
+    .tool-card .tool-preview:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .work-meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin-bottom: 8px;
+    }
+    .reel-card__body .work-meta { margin-bottom: 0; }
+    .br-work { scroll-margin-top: calc(var(--header-height) + 30px); }
+    .space-work .card-image { aspect-ratio: 3.06; }
+    .space-work .card-image img { object-position: 50% 46%; filter: none; }
+    .space-work .work-meta { margin-bottom: 6px; }
+    .tool-title { display: grid; gap: 6px; min-width:0; }
+    .tool-title h3 { overflow-wrap: anywhere; }
+    .manual-cover {
+        display: block; position: relative; width: clamp(48px,6vw,78px);
+        aspect-ratio: .72; border-radius: 2px; overflow: hidden;
+        box-shadow: 2px 2px 0 #938f83, 3px 3px 0 #373532;
+    }
+    @media(max-width:480px) {
+        .reel-section .reel-item { padding:14px; column-gap:13px; }
+    }
+
+    /* Both images meet the same baseline, including in the two asymmetrical rows. */
+    @media (min-width: 901px) {
+        .work-row.left-wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+        .work-row.right-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+        .work-row {
+            --cover-height: calc((100cqw + var(--work-gap)) * 3.5 / 12 - var(--work-gap));
+        }
+        .work-row .card-image { height: var(--cover-height); aspect-ratio: auto; }
+        .br-work .br-still { height: calc((100cqw + var(--work-gap)) * 3.5 / 12 - var(--work-gap)); }
+        .space-work .card-image { height: calc((100cqw + var(--work-gap)) * 4 / 12 - var(--work-gap)); aspect-ratio:auto; }
+        .br-work .br-still img { height: 100%; object-fit: cover; object-position: center 38%; }
+        .broadcast-cover img { object-position: 50% 42%; }
+    }
+
+    @media (max-width: 900px) {
+        .work-row { grid-template-columns: minmax(0,1fr); gap: inherit; }
+        .story-card .broadcast-cover { aspect-ratio: 4 / 3; }
+        .space-work .card-image { aspect-ratio: 1920 / 804; }
+    }
+
     .br-still{position:relative;display:block;overflow:hidden;border-radius:6px;isolation:isolate;container-type:inline-size;background:#091215}
-    .br-still img{display:block;width:100%;height:auto}
+    .br-still img{display:block;width:100%}
     .br-still:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#010c12ba,#07111884 30%,transparent 53%),linear-gradient(0deg,#0003,transparent 25%);z-index:1}
     .br-still h2{position:absolute;left:6%;width:34%;top:51%;transform:translateY(-50%);margin:0;text-align:center;z-index:2;color:#f1f6f4}
     .br-still h2>span:last-child{display:block;margin-top:2cqw;font:500 clamp(.68rem,1.35cqw,1.2rem)/1.45 var(--font-mono);letter-spacing:.22em}
@@ -431,14 +535,12 @@ const collectionStructuredData = {
         .br-still h2>span:last-child{margin-top:4cqw;font-size:2.7cqw;letter-spacing:.08em}
     }
     #blade-video,#tongxin-video{scroll-margin-top:calc(var(--header-height) + 22px)}
-    #blade-video :global(.bilibili-embed-player__copy){display:none}
     #blade-video :global(.bilibili-embed-player__poster img){object-fit:contain;filter:none;background:#060d10}
 
-    .br-chapters{display:flex;margin-top:10px;flex-wrap:wrap;column-gap:24px}
-    .br-chapters a,.br-reel-link{color:var(--text-main);font-size:.93rem;text-underline-offset:6px;line-height:2.7}
-    .br-work a:hover,.br-reel-link:hover{color:var(--accent)}
-
-
+    .br-chapters{display:flex;align-items:baseline;margin-top:10px;flex-wrap:wrap;column-gap:clamp(12px,2.2vw,24px)}
+    .br-chapters :global(.work-date){margin-inline-start:auto}
+    .br-chapters a,.br-reel-link{color:var(--text-main);font-size:clamp(.82rem,2.55vw,.93rem);text-underline-offset:6px;line-height:2.7}
+    .br-chapters a:hover,.br-reel-link:hover{color:var(--accent)}
 
     .project-card {
         display: block;
@@ -468,37 +570,19 @@ const collectionStructuredData = {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        filter: brightness(0.72) saturate(0.82);
+        filter: brightness(.86) saturate(.94);
         transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 260ms ease;
     }
 
-    .project-card:hover img,
-    .tool-card:hover .tool-preview__viewport,
-    .tool-card:hover .anaglyph-preview__frame {
-        transform: scale(1.045);
-        filter: brightness(0.92) saturate(0.92);
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+        .project-card:hover .card-image > img { filter: brightness(1) saturate(1); }
     }
-
-    .card-hover {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        color: #fff;
-        font-weight: 700;
-        background: rgba(0, 0, 0, 0.64);
-        opacity: 0;
-        transition: opacity 220ms ease;
-    }
-
-    .project-card:hover .card-hover,
-    .tool-card:hover .card-hover {
-        opacity: 1;
-    }
+    .project-card[data-cover="puguang"] .card-image > img { filter:none; }
+    .project-card[data-cover="brand"] .card-image > img { filter:brightness(.94); }
+    .project-card:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
 
     .category {
         display: block;
-        margin-bottom: 8px;
         color: var(--accent);
         font-family: var(--font-mono);
         font-size: 0.72rem;
@@ -515,30 +599,13 @@ const collectionStructuredData = {
         line-height: 1.32;
     }
 
-    .card-status {
-        display: inline-flex;
-        width: fit-content;
-        margin: 0 0 10px;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        color: var(--text-muted);
-        font-size: 0.72rem;
-        line-height: 1;
-        padding: 5px 9px;
-    }
-
     .story-card {scroll-margin-top:calc(var(--header-height) + 22px)}
     .story-card .card-image {container-type:inline-size;background:#0b101d}
     .story-card .card-image img {filter:none}
-    .story-card:focus-visible {outline:2px solid var(--accent);outline-offset:6px}
-    .story-card:is(:hover,:focus-visible) img {transform:scale(1.025);filter:brightness(1.08)}
-    .story-card .case-arrow {position:absolute;bottom:16px;right:16px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff85;border-radius:50%;font:21px/1 var(--font-sans);color:white;background:#080b1259;transition:transform .32s,background .32s}
-    .story-card:is(:hover,:focus-visible) .case-arrow{transform:translate(3px,-3px);background:#0009}
     .ruby-cover {--cue-size:4.85cqw}
-    @media(prefers-reduced-motion:reduce){.story-card .case-arrow,.story-card img{transition:none!important;transform:none!important}}
 
-    .project-card--summary .card-image::after {
-        content: "Brief";
+    .card-status {
+        z-index: 2;
         position: absolute;
         right: 12px;
         bottom: 12px;
@@ -626,130 +693,16 @@ const collectionStructuredData = {
         border-radius: 6px;
         display: grid;
         place-items: center;
-        padding: clamp(22px, 4vw, 38px);
+        padding: 0;
         background:
             linear-gradient(135deg, rgba(0, 240, 255, 0.14), transparent 46%),
             radial-gradient(circle at 78% 22%, rgba(255, 94, 0, 0.22), transparent 14rem),
             #0b0f12;
     }
 
-    .tool-preview__viewport {
-        position: relative;
-        width: min(100%, 420px);
-        aspect-ratio: 16 / 9;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 6px;
-        background:
-            linear-gradient(90deg, transparent 49.7%, rgba(255, 255, 255, 0.28) 49.7% 50.3%, transparent 50.3%),
-            linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-            rgba(255, 255, 255, 0.045);
-        background-size: auto, 24px 24px, 24px 24px, auto;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-        transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 260ms ease;
-    }
-
-    .tool-preview__viewport span {
-        position: absolute;
-        top: 30%;
-        width: 18%;
-        aspect-ratio: 1;
-        border: 2px solid currentColor;
-        border-radius: 50%;
-    }
-
-    .tool-preview__viewport span:first-child {
-        left: 26%;
-        color: var(--ue-cyan);
-    }
-
-    .tool-preview__viewport span:last-child {
-        right: 26%;
-        color: var(--accent);
-    }
-
-    .tool-preview__viewport span::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 32%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: currentColor;
-        transform: translate(-50%, -50%);
-    }
-
-    .tool-preview__baseline {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: min(100%, 420px);
-        margin-top: 18px;
-        color: var(--text-main);
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .tool-preview__baseline i {
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    }
-
     .anaglyph-preview {
-        background:
-            linear-gradient(135deg, rgba(255, 42, 42, 0.16), transparent 42%),
-            linear-gradient(315deg, rgba(0, 240, 255, 0.16), transparent 48%),
-            #0b0f12;
-    }
-
-    .anaglyph-preview__frame {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: min(100%, 420px);
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 6px;
-        background:
-            linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-            linear-gradient(0deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-            rgba(255, 255, 255, 0.045);
-        background-size: 24px 24px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-        transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 260ms ease;
-    }
-
-    .anaglyph-preview__frame span {
-        position: absolute;
-        width: 44%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        mix-blend-mode: screen;
-        opacity: 0.72;
-    }
-
-    .anaglyph-preview__left {
-        left: 22%;
-        background: rgba(255, 42, 42, 0.72);
-    }
-
-    .anaglyph-preview__right {
-        right: 22%;
-        background: rgba(0, 240, 255, 0.72);
-    }
-
-    .anaglyph-preview__frame strong {
-        position: relative;
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.92rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        background: radial-gradient(ellipse at 25% 56%, #42111d, transparent 54%),
+                    radial-gradient(ellipse at 76% 34%, #073748, transparent 58%), #090d16;
     }
 
     .reel-list {
@@ -897,11 +850,14 @@ const collectionStructuredData = {
 
     .reel-meta {
         order: 10;
+        align-items: center;
+        gap: 14px;
         margin-top: 6px;
     }
 
-    .reel-meta time,
-    .reel-meta span {
+    .portfolio-layout .reel-meta :global(.work-date),
+    .portfolio-layout .reel-meta :global(.work-date time) { background:transparent; }
+    .reel-meta > span:last-child {
         border: 1px solid var(--border);
         border-radius: 999px;
         color: var(--text-muted);
@@ -933,8 +889,6 @@ const collectionStructuredData = {
     }
 
     @media (max-width: 900px) {
-        .work-grid,
-        .featured-works,
         .tool-grid,
         .reel-showcase,
         .reel-list {

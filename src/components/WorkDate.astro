@@ -1,0 +1,25 @@
+---
+import { workDates, type WorkId } from "../data/workDates";
+
+interface Props {
+    project: WorkId;
+}
+
+const { project } = Astro.props;
+const [start, end] = workDates[project];
+const label = (value: string) => value.replace("-", ".");
+const sameYear = end && start.slice(0, 4) === end.slice(0, 4) && end.length > 4;
+---
+<span class="work-date" data-project={project}>
+    <time datetime={start}>{label(start)}</time>{end && <>–<time datetime={end}>{sameYear ? end.slice(5) : label(end)}</time></>}
+</span>
+
+<style>
+    .work-date {
+        color: var(--date-color, var(--text-muted));
+        font: 400 clamp(11px, .78vw, 12px)/1.45 var(--font-mono);
+        letter-spacing: .045em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+</style>

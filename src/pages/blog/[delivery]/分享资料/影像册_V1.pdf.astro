@@ -1,0 +1,22 @@
+---
+import { withBase } from "../../../../lib/paths";
+
+// Keep bookmarks to both former download URLs working on static hosts.
+export function getStaticPaths() {
+    return ["download", "files"].map((delivery) => ({ params: { delivery } }));
+}
+
+const href = withBase("/portfolio/photobook/");
+---
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href={new URL(href, Astro.site ?? Astro.url.origin)} />
+        <meta http-equiv="refresh" content={"0; url=" + href} />
+        <title>黑白影像册 · 祝庆 Zhu Qing</title>
+    </head>
+    <body><a href={href}>翻阅黑白影像册 · Black &amp; White</a></body>
+</html>

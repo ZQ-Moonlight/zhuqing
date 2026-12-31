@@ -1,0 +1,159 @@
+---
+import detroit from "../assets/lettering/detroit.svg?raw";
+import visage from "../assets/lettering/visage.svg?raw";
+import space from "../assets/lettering/space.svg?raw";
+import dcp from "../assets/lettering/dcp.svg?raw";
+import evergreen from "../assets/lettering/evergreen.svg?raw";
+import "../styles/work-art.css";
+
+interface Props {
+    kind: "detroit" | "sequence" | "puguang" | "metahuman" | "visage" | "space" |
+          "dcp" | "ndisplay" | "evergreen" | "brand" | "slate" | "fracture" |
+          "retouch" | "grading" | "stereo" | "dubois" | "dit";
+}
+
+const { kind } = Astro.props;
+const lamps = [[50, 5], [25, 15], [75, 15], [10, 34], [90, 34], [5, 60], [95, 60],
+               [21, 83], [79, 83], [49, 96], [50, 29], [29, 45], [71, 45], [50, 56]];
+const points = [[0, -3], [9, -8], [14, 4], [5, 11], [22, 2], [35, 6], [49, -4]];
+---
+<span class={"work-art art-" + kind} aria-hidden="true">
+    {kind === "detroit" && (
+        <>
+            <span class="android-word">
+                <span class="type-mark" set:html={detroit} />
+                <span class="film-line">Become Human</span>
+            </span>
+            <span class="iris-scan"></span>
+        </>
+    )}
+    {kind === "sequence" && (
+        <span class="cut-word">
+            <span class="cut-track">
+                {[11,34,54,72,86].map((left, i) => <i style={"left:" + left + "%;--i:" + i} />)}
+                <b></b>
+            </span>
+            <span class="film-line">Technical</span>
+            <span class="cut-main">Breakdown</span>
+        </span>
+    )}
+    {kind === "puguang" && (
+        <>
+            <span class="lantern-light"></span>
+            <span class="moth-path">
+                <svg viewBox="0 0 48 44" fill="currentColor">
+                    <path d="M24 25C8 25 2 17 2 3Q18 1 24 23Q29 2 46 3C45 15 40 23 24 25Z"/>
+                    <path d="M23 26Q6 23 10 36Q18 44 23 26M25 26Q43 23 38 36Q31 43 25 26"/>
+                    <path d="M24 28Q25 18 20 11M24 28Q23 18 28 11" fill="none" stroke="currentColor"/>
+                </svg>
+            </span>
+            {points.map(([x,y],i)=><i class="dust" style={"left:"+(38+x)+"%;top:"+(42+y)+"%;--i:"+i}/>)}
+        </>
+    )}
+    {kind === "metahuman" && (
+        <>
+            <span class="light-word">
+                <span class="film-line">MetaHuman</span>
+                <em>Light</em>
+                <span>Stage</span>
+            </span>
+            <span class="lighting-rig">
+                {lamps.map(([x,y],i)=><i style={"left:"+x+"%;top:"+y+"%;--i:"+i}/>)}
+            </span>
+        </>
+    )}
+    {kind === "visage" && (
+        <>
+            <span class="gallery-word">
+                <span class="type-mark" set:html={visage} />
+                <span class="film-line">The Visage Gallery</span>
+            </span>
+            {[0,1,2].map(i=><svg class="gift" viewBox="0 0 32 32" style={"--i:"+i}>
+                <path d="M16 29C-13 9 8 -6 16 7C24 -6 45 9 16 29Z" fill="currentColor" stroke="#fff4df" stroke-width="1.2"/>
+                <path d="M6 11Q6 7 10 7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>)}
+        </>
+    )}
+    {kind === "space" && (
+        <>
+            <span class="orbit">
+                <svg viewBox="0 0 500 206" fill="none">
+                    <ellipse cx="250" cy="103" rx="244" ry="68" stroke="currentColor" stroke-width=".85" pathLength="100" stroke-dasharray="28 24 26 22"/>
+                    <ellipse class="arc-light" cx="250" cy="103" rx="244" ry="68" stroke="#ffe1d1" stroke-width="2" pathLength="100" stroke-dasharray=".25 2 6 91.75" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="space-word">
+                <span class="type-mark" set:html={space} />
+                <span class="film-line">Peril in Space</span>
+            </span>
+        </>
+    )}
+    {kind === "dcp" && (
+        <span class="projection">
+            <span class="type-mark" set:html={dcp} />
+            <span class="film-line">XML to Screen</span>
+            <i></i>
+        </span>
+    )}
+    {kind === "ndisplay" && (
+        <>
+            <svg class="led-wall" viewBox="0 0 620 348" fill="none" preserveAspectRatio="none">
+                <path pathLength="1" d="M156 112V56L362 -5H524L480 251L312 203" stroke="currentColor" stroke-width="1.6"/>
+                <path pathLength="1" d="M271 132L280 22M393 219L426 -4M157 108L498 144M157 75L513 51M315 157L489 207" stroke="#f6fff5" stroke-width=".85" opacity=".65"/>
+                <path d="M156 81V56L181 49M455 243L480 251L486 225" stroke="currentColor" stroke-width="4"/>
+            </svg>
+            <span class="volume-word"><span class="volume-n">n</span>Display<span class="volume-frame"></span></span>
+        </>
+    )}
+    {kind === "evergreen" && (
+        <>
+            <span class="film-burn"></span>
+            <span class="evergreen-word">
+                <span class="type-mark" set:html={evergreen} />
+                <span class="film-line">Evergreen</span>
+            </span>
+        </>
+    )}
+    {kind === "brand" && (
+        <span class="brand-word">
+            <span class="brand-bars">{["#fec35f","#61cddb","#ff7069","#cfa6ff","#c5ec77"].map((c,i)=><i style={"background:"+c+";--i:"+i}/>)}</span>
+            <span>Post</span><em>Production</em>
+        </span>
+    )}
+    {kind === "slate" && <span class="leader"></span>}
+    {kind === "fracture" && (
+        <span class="fracture-word">
+            <span class="film-line">Houdini <i>→</i> Unreal</span>
+            <span class="stone">{[0,1,2,3].map(i => <b style={"--i:"+i}>Fracture</b>)}</span>
+        </span>
+    )}
+    {kind === "retouch" && (
+        <>
+            <span class="match-word"><em>Face</em><span>Replacement</span></span>
+            <svg class="match-points" viewBox="0 0 105 130" fill="none" stroke="currentColor" stroke-width=".9">
+                <path d="M1 35V15L15 1H33M74 1H91L104 15V35M104 96V117L92 129H74M33 129H15L1 116V96"/>
+                <path class="match-spline" d="M11 63C13 85 25 106 46 114Q53 116 60 110C81 96 91 74 95 53M27 36L43 25L63 23L77 32" pathLength="1"/>
+            </svg>
+        </>
+    )}
+    {kind === "grading" && (
+        <>
+            <span class="grade-light"></span>
+            <span class="grade-word">Color<em>Grade</em></span>
+        </>
+    )}
+    {kind === "stereo" && (
+        <>
+            <span class="base-word">Stereo<span>Base</span></span>
+            <span class="datum">
+                <i></i><b></b><i></i>
+            </span>
+        </>
+    )}
+    {kind === "dubois" && (
+        <span class="anaglyph"><i></i><i></i><span>Dubois</span></span>
+    )}
+    {kind === "dit" && (
+        <span class="manual"><span>DIT</span><span>{[0,1,2].map(i=><i style={"--i:"+i}/>)}</span></span>
+    )}
+</span>
