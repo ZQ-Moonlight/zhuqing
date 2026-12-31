@@ -1,5 +1,6 @@
 ---
 import BladeTitle from "../components/BladeTitle.astro";
+import TongxinEntry from "../components/TongxinEntry.astro";
 import DetroitPair from "../components/DetroitPair.astro";
 import RubyCaption from "../components/RubyCaption.astro";
 import { dcpMedia, visageMedia } from "../lib/filmMedia";
@@ -116,7 +117,7 @@ const collectionStructuredData = {
         <header class="portfolio-hero">
             <h1 id="works-title"><span lang="zh-CN">作品</span> <i lang="en">Works</i></h1>
             <nav class="works-index" aria-label="作品集目录" data-aria-cn="作品集目录" data-aria-en="Portfolio index">
-                <a href="#visage-gallery" data-i18n-cn="视效解析" data-i18n-en="Breakdowns">视效解析</a>
+                <a href="#tongxin" data-i18n-cn="视效解析" data-i18n-en="Breakdowns">视效解析</a>
                 <a href="#reels" data-i18n-cn="影像练习" data-i18n-en="Reels">影像练习</a>
                 <a href="#tools" data-i18n-cn="工具" data-i18n-en="Tools">工具</a>
                 {shareDocs.length > 0 && <a href="#documents" data-i18n-cn="资料" data-i18n-en="Documents">资料</a>}
@@ -126,6 +127,8 @@ const collectionStructuredData = {
         <section class="work-section" aria-labelledby="works-title">
             <div class="work-grid">
                 <DetroitPair />
+
+                <TongxinEntry />
 
                 <div class="featured-works">
                     <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-reveal>
@@ -254,7 +257,7 @@ const collectionStructuredData = {
 
             <div class="reel-showcase">
                 {reelItems.map((reel) => (
-                    <article id={reel.page===1?"blade-video":reel.page===3?"tongxin":undefined} class="reel-card" data-reveal>
+                    <article id={reel.page===1?"blade-video":reel.page===3?"tongxin-video":undefined} class="reel-card" data-reveal>
                         <div class="reel-card__player">
                             <ClickToPlayBilibili
                                 bvid={reel.bvid}
@@ -427,7 +430,7 @@ const collectionStructuredData = {
         .br-still h2{width:48%;left:4%}
         .br-still h2>span:last-child{margin-top:4cqw;font-size:2.7cqw;letter-spacing:.08em}
     }
-    #blade-video,#tongxin{scroll-margin-top:calc(var(--header-height) + 22px)}
+    #blade-video,#tongxin-video{scroll-margin-top:calc(var(--header-height) + 22px)}
     #blade-video :global(.bilibili-embed-player__copy){display:none}
     #blade-video :global(.bilibili-embed-player__poster img){object-fit:contain;filter:none;background:#060d10}
 
