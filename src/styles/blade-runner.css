@@ -21,8 +21,11 @@ body:has(.br-study){overflow-x:clip}
 .br-player{position:relative;aspect-ratio:16/9;max-width:min(100%,136svh);margin:auto;overflow:hidden;border-radius:6px}
 .br-player .bilibili-embed-player__poster{background:#04090b}
 #video .br-player .bilibili-embed-player__poster img{object-fit:contain;filter:none;transform:none;background:#060d10}
-.br-player .bilibili-embed-player__copy{display:none}
-.br-player .bilibili-embed-player__play{left:50%;transform:translateX(-50%);bottom:5%;color:#fff;border-color:#c2e2dd}
+#video .br-player .bilibili-embed-player__copy{display:none}
+#video .br-player .bilibili-embed-player__play{display:flex;align-items:center;gap:.62em;left:50%;transform:translateX(-50%);bottom:6%;color:#fff;border-color:#c2e2dd;background:#060d10db}
+#video .br-player .bilibili-embed-player__play::before{content:"";width:.68em;height:.84em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#video .br-player .bilibili-embed-player__poster:is(:hover,:focus-visible) .bilibili-embed-player__play{background:#c2e2dd;color:#060d10}
+@media(max-width:760px){#video .br-player .bilibili-embed-player__play{font-size:10px;padding:6px 12px}}
 .br-credit{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(58px,10svh,110px)}
 .br-credit p{max-width:42em;font-size:.96rem}
 .br-credit a{white-space:nowrap}
@@ -241,7 +244,6 @@ body:has(.br-study) .film-grain{display:none}
   .br-credit{display:block}
   .br-credit a{margin-top:16px}
   .br-credit p{font-size:.92rem}
-  .br-player .bilibili-embed-player__play{font-size:10px;padding:6px 12px}
 }
 
 /* Keep the full plate and the inspection image at the same width.
