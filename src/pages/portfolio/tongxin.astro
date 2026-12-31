@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="祝庆的短片视效分解。沿吧台的移动镜头，逐帧查看《无物结同心》的人物换脸与下巴去痣。">
+<link rel="canonical" href="/portfolio/tongxin/">
+<meta property="og:image" content="https://zhuqing.tech/media/portfolio/tongxin/film0.webp">
+<meta property="og:title" content="《无物结同心》换脸与去痣 · 祝庆">
+<meta name="theme-color" content="#100c0b">
+<title>无物结同心 · 人物换脸视效分解 | 祝庆 Zhu Qing</title>
+<style is:inline>*{box-sizing:border-box}
+:root{--paper:#fff0d8;--gold:#e7b181;--red:#ec563c;--dim:#bba99a;--line:#efcb9f38;--gap:clamp(20px,5vw,100px);--top:64px;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:var(--top)}
+body{margin:0;background:#100c0b;color:var(--paper);font:16px/1.55 "Microsoft YaHei",sans-serif}
+button,a,input{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,h1,h2,p{padding:0;background:none;border:0;margin:0}
+button,a{transition:color .2s}
+button:hover,a:hover{color:var(--gold)}
+i{font:normal 12px/1.3 Consolas,monospace;letter-spacing:.1em}
+header,footer,nav,#home,.heading,.heading>div,.modes,.transport,.picker>div,.eyebrow,.start{display:flex;align-items:center}
+header,footer,.heading,.picker>div{justify-content:space-between}
+header{position:fixed;inset:0 0 auto;z-index:8;height:var(--top);padding:0 var(--gap);background:linear-gradient(#0c0706ba,transparent);transition:background .3s}
+header.solid{background:#100c0bf7;border-bottom:1px solid var(--line)}
+#home{font:bold 20px SimSun,serif;gap:10px}
+#home svg,footer svg{color:var(--red);width:36px;height:36px}
+nav{gap:clamp(16px,3vw,54px);font-size:14px}
+#cover{position:relative;height:100vh;height:100svh;min-height:540px;isolation:isolate;overflow:hidden}
+#slides,#slides img,#cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#slides img{object-fit:cover;object-position:42% 50%;opacity:0;transition:opacity .7s}
+#slides img.on{opacity:1;z-index:-1}
+#cover:after{content:"";z-index:-1;background:linear-gradient(90deg,#090403da,transparent 66%),linear-gradient(0deg,#100c0b 0%,#100c0b9c 13%,transparent 46%)}
+.copy{position:absolute;top:45%;transform:translateY(-50%);left:8%;width:min(44vw,760px)}
+.eyebrow,.copy p{letter-spacing:.22em;font-size:14px}
+.eyebrow{gap:15px;color:var(--gold)}
+.eyebrow i{letter-spacing:.19em}
+.eyebrow b{width:34px;height:1px;background:currentColor}
+.logotype{display:block;width:100%;filter:drop-shadow(1px 2px 12px #13050070)}
+.thread{display:block;width:150%;margin:-1% 0 0 -24%;color:var(--red);mask-image:linear-gradient(90deg,transparent,#000 19% 71%,transparent)}
+.thread path{animation:unravel 2s ease forwards;stroke-dasharray:1}
+@keyframes unravel{from{stroke-dashoffset:1}}
+.copy p{font:normal clamp(18px,1.6vw,27px) SimSun,serif;letter-spacing:.22em}
+.copy p span{color:var(--gold);margin:0 .35em}
+.start{margin-top:6vh;width:fit-content;gap:14px;font-size:14px;letter-spacing:.12em}
+.start span,#launch span{display:grid;place-items:center;border-radius:50%;border:1px solid #ffecd285;width:42px;height:42px;font:20px Arial;transition:background .2s}
+.start:hover span,#launch:hover span{background:#a33920bb;color:white}
+.picker{position:absolute;right:var(--gap);bottom:5%;width:min(47vw,760px)}
+.picker i{color:#f2decb}
+.strip{gap:6px;margin-top:12px}
+.strip button{flex:1;min-width:0;opacity:.63;border-bottom:2px solid transparent;padding-bottom:5px;transition:opacity .2s}
+.strip img{width:100%;display:block;aspect-ratio:2;object-fit:cover}
+.strip button[aria-pressed=true],.strip button:hover{opacity:1;border-color:var(--red)}
+.sequence{height:355svh;min-height:1750px}
+.pin,.block,footer{margin:auto;width:min(100% - var(--gap)*2,1210px)}
+.pin{position:sticky;top:var(--top);height:calc(100svh - var(--top));display:flex;flex-direction:column;justify-content:center;gap:14px;--w:min(100%,(100svh - var(--top) - 225px)*1.7778)}
+.pin>*{width:var(--w);margin-inline:auto}
+.heading>div{gap:16px}
+.heading i{color:var(--gold)}
+h2{font:normal clamp(21px,2vw,29px) SimSun,serif;letter-spacing:.1em}
+.heading a{font-size:14px}
+.stage{position:relative;isolation:isolate;background:#070504;overflow:hidden;aspect-ratio:16/9}
+canvas{width:100%;height:100%;display:block}
+.stage.lit canvas{filter:brightness(1.65)}
+.split,.labels,.wipe{display:none}
+.stage.pair :is(.split,.labels,.wipe){display:flex}
+.split{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:1px;background:#ffdfbca8;align-items:end;pointer-events:none}
+.split span{position:absolute;left:50%;transform:translateX(clamp(calc(26px - var(--pospx)),0px,calc(var(--total) - var(--pospx) - 26px))) translateX(-50%);bottom:8%;background:#160c09b8;border:1px solid #ffecd28c;border-radius:24px;width:49px;line-height:32px;text-align:center}
+.labels{position:absolute;top:12px;left:14px;right:14px;justify-content:space-between;pointer-events:none;font-size:13px}
+.labels span,#portrait span{background:#110906ad;padding:3px 10px}
+.wipe{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+.stage:focus-within{outline:1px solid var(--gold)}
+.modes{gap:clamp(15px,3vw,40px)}
+.modes button{border-bottom:2px solid transparent;color:var(--dim);padding:6px 0}
+.modes button[aria-pressed=true]{color:var(--paper);border-color:var(--red)}
+.lift{margin-left:auto;color:var(--gold)}
+.lift:disabled{opacity:.4}
+.note{margin:9px 0 4px;color:#eedccd;min-height:1.6em}
+.transport{gap:14px}
+.run{width:40px;height:40px;display:grid;place-items:center}
+.run span{border-left:13px solid var(--gold);border-block:8px solid transparent}
+.run.playing span{border-block:0;border-inline:4px solid var(--gold);width:12px;height:14px}
+input{margin:0}
+.frame{flex:1;min-width:0;accent-color:var(--red);height:38px}
+.block{padding-top:6vh;margin-top:9vh}
+.block .heading{margin-bottom:24px}
+.video,#portrait{position:relative;width:100%;overflow:hidden;display:block}
+.video{background:black;aspect-ratio:2.387}
+.video iframe,#launch,#launch img{display:block;width:100%;height:100%;border:none}
+.video:has(iframe){aspect-ratio:16/9}
+#launch span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#100c0b9e;width:clamp(50px,6vw,90px);height:auto;aspect-ratio:1}
+#portrait img{display:block;width:100%;aspect-ratio:1.88;object-fit:cover;object-position:50% 38%}
+#portrait span{position:absolute;bottom:12px;right:12px;font-size:14px}
+dialog{background:transparent;border:0;padding:0;max-width:100vw;max-height:100svh}
+dialog::backdrop{background:#080606f5}
+dialog img{max-height:99svh;max-width:100vw;display:block}
+dialog button{position:fixed;top:10px;right:10px;background:#100c0bab;border-radius:50%;width:44px;height:44px;font-size:24px}
+footer{padding:45px 0 55px;color:var(--dim);font-size:14px}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+:root{--top:56px}
+#home{font-size:17px;gap:4px}
+#home svg{width:28px}
+#home i{display:none}
+nav{gap:14px;font-size:13px}
+.copy{left:6%;width:min(86%,520px);top:58%}
+#cover:after{background:linear-gradient(0deg,#100c0b 0%,#100c0bc7 38%,transparent 71%,#100c0b70)}
+#slides img{object-position:60% 50%;height:83%;mask-image:linear-gradient(#000 64%,transparent)}
+.eyebrow{font-size:12px;gap:9px}
+.eyebrow i{font-size:10px}
+.start{margin-top:20px}
+.start span{width:32px;height:32px}
+.picker{width:90%;bottom:3%}
+.pin{--w:100%;gap:16px}
+.stage{aspect-ratio:1.05;max-height:calc(100svh - var(--top) - 245px)}
+.modes{justify-content:space-between;font-size:15px;gap:0}
+.lift{margin:0}
+.note{min-height:3.2em;font-size:15px}
+.block .heading{margin-bottom:16px}
+.heading>div{gap:9px}
+.heading i{font-size:11px}
+#portrait img{aspect-ratio:auto}
+}
+@media(max-height:570px) and (orientation:landscape){
+:root{--top:42px}
+#cover{min-height:420px}
+.pin{display:grid;grid-template-columns:57% 40%;grid-template-rows:32px auto;gap:6px 3%;align-content:center;--w:100%}
+.pin .heading{grid-column:1/-1}
+.stage{aspect-ratio:16/9;max-height:calc(100svh - 100px);align-self:center}
+.desk{font-size:13px}
+.modes{gap:10px;flex-wrap:wrap}
+.note{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}.sequence{height:auto;min-height:0}}
+
+.frame{appearance:none;background:linear-gradient(to right,var(--gold) var(--played),#f2cca439 var(--played)) center/100% 2px no-repeat}
+.frame::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:var(--gold);border-radius:50%}
+.frame::-moz-range-thumb{background:var(--gold);border:0;width:12px;height:12px}
+#slides img:nth-child(3){object-position:85% 50%}
+#slides img:nth-child(5){object-position:40% 50%}
+@media(max-height:570px) and (orientation:landscape){.picker{bottom:10%}}
+@media(max-width:360px){nav{gap:11px;font-size:12px}}
+@media(max-height:740px) and (orientation:portrait){.copy{top:61%}.eyebrow{display:none}#slides img{height:78%}.start{margin-top:13px}}
+
+#retouch .stage.lit canvas{filter:brightness(var(--light,1.65)) saturate(var(--color,1))}
+.modes .lift:not([aria-pressed=true]){color:var(--dim)}
+nav a[aria-current]{color:var(--gold)}
+nav a{padding:10px 0}
+.strip img{filter:brightness(1.18)}
+@media(max-width:370px){nav{gap:10px}#home svg{width:24px}.heading i{letter-spacing:.05em}.note{font-size:14px}}
+@media(max-height:540px) and (orientation:portrait){.pin{gap:8px}.stage{max-height:calc(100svh - var(--top) - 216px)}}
+@media(max-height:570px) and (orientation:landscape){.modes{justify-content:space-between;gap:4px}.modes button{font-size:13px}.modes .lift{margin:0}.note{min-height:4.65em}}
+@media(prefers-reduced-motion:reduce){.sequence{min-height:0;height:auto}.pin{position:relative;top:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="knot" viewBox="-36 -36 72 72"><g fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(45)">
+<rect x="-31" y="-8" width="62" height="16" rx="8"/><rect x="-8" y="-31" width="16" height="62" rx="8"/>
+<rect x="-21" y="-14" width="42" height="28" rx="8"/><rect x="-14" y="-21" width="28" height="42" rx="8"/>
+</g></symbol>
+</defs></svg>
+<header>
+<a href="/portfolio/#tongxin" id="home"><svg><use href="#knot"/></svg>祝庆 <i>ZHU QING</i></a>
+<nav><a href="#study">换脸</a><a href="#retouch">去痣</a><a href="#film">完整视频</a><a href="#crew">剧组照</a></nav>
+</header>
+<main>
+<section id="cover">
+<div id="slides"><img alt="" class="on" src="/media/portfolio/tongxin/film0.webp" fetchpriority="high"><img alt="" class="" src="/media/portfolio/tongxin/film80.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film188.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film325.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film485.webp" fetchpriority="low"></div>
+<div class="copy">
+<div class="eyebrow"><b></b> 短片视效 <i>FACE REPLACEMENT</i></div>
+<h1 aria-label="无物结同心"><svg class="logotype" viewBox="0 0 540 148" fill="currentColor" aria-hidden="true"><path transform="translate(0 123) rotate(-6) scale(0.128 -0.128)" d="M943 56Q952 37 956.0 25.5Q960 14 955.5 5.5Q951 -3 937.5 -11.0Q924 -19 899 -29Q872 -41 832.0 -47.5Q792 -54 749.5 -55.5Q707 -57 665.5 -53.0Q624 -49 594 -39Q556 -27 531.0 -13.0Q506 1 492.0 22.5Q478 44 474.0 74.5Q470 105 473 150Q477 204 479.0 238.0Q481 272 480.5 292.5Q480 313 478.0 323.5Q476 334 472 340Q451 261 423.5 203.0Q396 145 357.5 102.5Q319 60 267.5 29.0Q216 -2 146 -27Q63 -56 58.5 -48.5Q54 -41 126 6Q178 40 217.5 77.5Q257 115 287.0 157.0Q317 199 338.5 247.0Q360 295 375 349Q335 337 310.5 331.0Q286 325 268.5 324.0Q251 323 236.5 328.0Q222 333 202 344Q164 363 167.0 371.5Q170 380 218 383Q229 384 275.0 392.0Q321 400 392 414Q403 463 406.5 495.0Q410 527 407 553Q395 552 384.5 552.5Q374 553 363.5 554.5Q353 556 341.0 559.5Q329 563 312 569Q273 583 275.5 590.5Q278 598 321 602Q350 605 383.5 610.5Q417 616 448.0 623.5Q479 631 505.5 639.0Q532 647 548 655Q573 667 590.5 673.0Q608 679 622.5 680.0Q637 681 650.0 677.0Q663 673 680 666Q718 649 718.0 633.5Q718 618 680 607Q645 596 599.5 585.5Q554 575 506 566Q532 549 534.0 539.5Q536 530 520 513Q513 505 506.5 487.0Q500 469 494 436Q519 441 534.5 445.0Q550 449 563 453Q612 467 641.0 474.5Q670 482 687.5 484.5Q705 487 715.0 484.5Q725 482 735 476Q794 441 787.0 422.0Q780 403 692 400Q660 398 612.5 392.5Q565 387 510 377Q540 362 556.5 352.5Q573 343 579.5 333.5Q586 324 583.5 312.0Q581 300 574 281Q566 262 561.0 225.0Q556 188 557 143Q558 100 575.0 76.5Q592 53 630 46Q703 34 767 46Q792 51 809.0 58.0Q826 65 838.5 78.5Q851 92 860.5 113.5Q870 135 879 170Q898 239 905.5 238.0Q913 237 918 166Q919 146 920.5 131.0Q922 116 925.0 103.5Q928 91 932.5 80.0Q937 69 943 56Z"/><path transform="translate(115 122) rotate(1) scale(0.106 -0.106)" d="M912 397Q905 388 900.0 378.0Q895 368 889.5 348.5Q884 329 877.5 296.0Q871 263 862 207Q851 141 838.5 94.0Q826 47 810.5 13.5Q795 -20 776.5 -42.0Q758 -64 736 -79Q704 -100 686.0 -94.0Q668 -88 664 -64Q659 -33 650.5 -11.0Q642 11 625 38Q600 77 605.5 82.0Q611 87 649 69Q666 61 677.5 57.0Q689 53 697.0 54.0Q705 55 710.5 59.5Q716 64 721 72Q735 95 748.5 137.5Q762 180 772.0 228.5Q782 277 787.5 326.0Q793 375 791 411Q790 429 784.5 434.0Q779 439 767 437Q755 435 744.0 433.0Q733 431 720 429Q745 411 758.0 398.0Q771 385 774.5 375.0Q778 365 774.5 358.5Q771 352 762 347Q751 341 744.0 331.5Q737 322 726 300Q687 225 656.0 175.5Q625 126 592.5 93.0Q560 60 522.5 38.0Q485 16 434 -5Q386 -25 384.5 -20.0Q383 -15 425 21Q476 64 519.5 114.0Q563 164 595.0 215.5Q627 267 645.0 319.0Q663 371 662 418Q647 415 634.0 412.5Q621 410 607 407Q638 383 640.0 369.0Q642 355 626 341Q612 330 606.0 324.0Q600 318 594 308Q577 281 560.0 260.0Q543 239 523.5 222.0Q504 205 480.5 190.5Q457 176 427 162Q392 145 389.0 149.0Q386 153 413 179Q437 202 459.5 230.0Q482 258 500.5 287.0Q519 316 531.5 343.5Q544 371 548 394H533Q519 379 504.0 366.0Q489 353 469 339Q438 316 431.5 321.5Q425 327 450 363Q480 406 503.5 455.0Q527 504 542.0 549.5Q557 595 562.0 632.0Q567 669 560 687Q537 741 556.5 752.0Q576 763 640 728Q671 711 687.0 698.5Q703 686 707.5 676.5Q712 667 706.0 657.5Q700 648 687 637Q673 626 665.5 614.5Q658 603 646 580Q623 535 605.5 503.5Q588 472 573 448Q598 451 627.5 457.5Q657 464 684.0 472.0Q711 480 733.0 489.5Q755 499 766 508Q777 516 785.0 520.5Q793 525 803.5 523.5Q814 522 828.5 514.5Q843 507 866 492Q892 475 906.5 463.5Q921 452 925.5 441.5Q930 431 926.0 421.0Q922 411 912 397ZM437 423Q415 414 396.5 407.0Q378 400 358 394Q356 371 355.5 347.5Q355 324 354 298Q380 313 398.5 320.0Q417 327 422 322Q428 317 408.0 294.0Q388 271 353 245Q353 210 353.0 172.0Q353 134 354 90Q355 60 355.0 41.5Q355 23 354.5 9.0Q354 -5 352.5 -17.5Q351 -30 348 -46Q343 -76 331.5 -93.0Q320 -110 306.0 -111.0Q292 -112 276.5 -95.5Q261 -79 248 -41Q241 -20 242.5 1.5Q244 23 258 57Q261 64 263.0 72.5Q265 81 267.0 95.0Q269 109 270.5 131.0Q272 153 274 187Q239 160 208.0 133.0Q177 106 164 86Q156 74 149.5 67.5Q143 61 134.5 61.5Q126 62 113.0 70.0Q100 78 80 93Q54 113 42.5 126.5Q31 140 33.0 149.0Q35 158 50.5 163.0Q66 168 94 172Q117 175 163.0 195.0Q209 215 278 253Q280 280 281.0 309.5Q282 339 284 375Q257 370 234.0 370.5Q211 371 191 375Q173 345 154.0 325.5Q135 306 104 288Q74 270 69.0 275.0Q64 280 82 305Q100 330 118.0 365.5Q136 401 148 437Q164 485 154 512Q143 547 154.0 556.5Q165 566 215 543Q240 531 252.5 521.5Q265 512 268.0 503.0Q271 494 266.0 485.0Q261 476 251 465Q240 453 231.5 443.0Q223 433 213 416Q241 420 287 438Q292 556 285.5 623.5Q279 691 262 708Q221 749 236.0 764.5Q251 780 331 755Q359 746 375.0 738.0Q391 730 396.5 721.5Q402 713 399.0 703.0Q396 693 387 679Q381 670 377.5 658.5Q374 647 371.5 624.5Q369 602 367.0 565.5Q365 529 362 469Q385 477 401.5 479.0Q418 481 437 477Q470 469 471.0 453.0Q472 437 437 423Z"/><path transform="translate(212 125) rotate(-5) scale(0.119 -0.119)" d="M917 473Q935 458 941.5 446.0Q948 434 941.0 426.0Q934 418 912.5 414.0Q891 410 853 411Q822 413 782.5 410.5Q743 408 700 403L693 301Q707 304 719.5 307.5Q732 311 744 314Q778 322 798.5 320.0Q819 318 839 302Q872 276 862.0 259.0Q852 242 789 246Q732 250 677.0 243.0Q622 236 564 219Q533 209 516.5 209.5Q500 210 479 225Q448 245 450.0 256.5Q452 268 487 267Q504 266 535.0 270.5Q566 275 603 282L606 390Q592 388 578.0 385.5Q564 383 551 381Q520 375 502.0 372.5Q484 370 473.0 370.5Q462 371 455.5 374.0Q449 377 440 383Q405 408 409.5 416.0Q414 424 455 425Q484 425 524.5 429.5Q565 434 608 441Q612 551 608.5 606.5Q605 662 590 680Q570 703 563.0 717.5Q556 732 565.0 738.0Q574 744 598.5 740.5Q623 737 666 724Q699 713 716.5 703.5Q734 694 740.0 683.5Q746 673 742.5 661.5Q739 650 729 636Q724 628 720.5 620.0Q717 612 715.0 594.0Q713 576 710.5 544.0Q708 512 704 458Q723 463 739.5 467.0Q756 471 770 476Q824 493 858.5 493.0Q893 493 917 473ZM447 470Q438 465 418.0 446.5Q398 428 371.5 400.5Q345 373 315.0 339.0Q285 305 257 268Q294 276 325.5 281.5Q357 287 392 293Q442 302 444.0 291.0Q446 280 410 265Q331 232 288.5 208.5Q246 185 223 166Q207 152 196.5 146.0Q186 140 177.0 142.5Q168 145 159.5 158.0Q151 171 139 197Q131 214 127.5 224.0Q124 234 125.5 240.0Q127 246 134.0 249.0Q141 252 155 256Q170 260 181.5 265.5Q193 271 206.0 283.0Q219 295 236.5 317.5Q254 340 281 379Q230 364 205.5 355.0Q181 346 172 338Q149 318 134.0 323.0Q119 328 104 360Q95 380 91.0 391.5Q87 403 89.5 410.0Q92 417 100.5 420.5Q109 424 124 427Q137 430 147.5 436.0Q158 442 170.0 456.0Q182 470 197.0 493.5Q212 517 233 555Q255 594 261.5 626.0Q268 658 261 681Q252 717 266.0 723.0Q280 729 334 697Q365 679 380.0 666.5Q395 654 397.5 643.5Q400 633 391.0 623.0Q382 613 365 600Q353 591 339.0 577.0Q325 563 320 556Q296 526 269.5 496.0Q243 466 203 423Q222 424 235.5 424.5Q249 425 261.0 425.5Q273 426 285.5 427.0Q298 428 315 429Q330 453 338.5 470.5Q347 488 351.5 501.5Q356 515 357.0 525.5Q358 536 358 544Q356 573 371.5 580.0Q387 587 429 555Q452 537 463.0 525.0Q474 513 475.0 503.5Q476 494 468.0 486.0Q460 478 447 470ZM395 126Q348 100 314.0 80.5Q280 61 256.5 45.5Q233 30 218.0 18.5Q203 7 193 -3Q180 -15 171.0 -21.5Q162 -28 151.5 -26.0Q141 -24 128.0 -13.0Q115 -2 95 19Q52 65 54.5 81.0Q57 97 107 91Q119 89 138.5 91.5Q158 94 189.5 102.5Q221 111 266.5 126.0Q312 141 375 164Q401 173 418.0 174.0Q435 175 439.0 169.5Q443 164 433.0 152.5Q423 141 395 126ZM876 84Q839 62 815 10Q855 -12 845.5 -28.0Q836 -44 766 -47Q741 -49 721.5 -50.0Q702 -51 680.5 -52.5Q659 -54 633.5 -55.5Q608 -57 571 -60Q568 -80 558.0 -90.0Q548 -100 538 -100Q508 -100 494 -30Q483 25 472.5 62.0Q462 99 451 113Q441 126 437.0 136.5Q433 147 440.0 152.5Q447 158 466.0 157.5Q485 157 521 148Q557 150 591.5 154.5Q626 159 655.0 164.0Q684 169 705.0 174.0Q726 179 735 184Q749 191 758.5 194.5Q768 198 776.5 198.0Q785 198 793.5 195.0Q802 192 814 186Q851 168 873 151Q908 127 906.5 114.0Q905 101 876 84ZM745 97Q747 107 746.0 113.0Q745 119 737.0 121.5Q729 124 710.5 122.5Q692 121 660 115Q643 112 630.5 110.0Q618 108 607.0 106.0Q596 104 584.0 102.5Q572 101 556 99Q559 70 561.0 46.5Q563 23 566 -3Q612 0 647.5 5.0Q683 10 723 18Q728 34 734.0 54.5Q740 75 745 97Z"/><path transform="translate(326 118) rotate(-2) scale(0.106 -0.106)" d="M605 535Q645 520 639.5 501.0Q634 482 580 472Q524 461 490.0 455.5Q456 450 435.0 448.5Q414 447 402.0 449.0Q390 451 379 455Q347 466 349.0 477.5Q351 489 388 495Q422 500 453.0 508.0Q484 516 508 525Q529 533 542.5 537.0Q556 541 566.5 542.0Q577 543 585.5 541.0Q594 539 605 535ZM835 592Q829 584 825.0 544.5Q821 505 819.0 439.5Q817 374 818.0 286.5Q819 199 823 96Q824 60 823.5 35.5Q823 11 819.0 -8.0Q815 -27 806.5 -42.0Q798 -57 784 -74Q746 -121 723.5 -124.0Q701 -127 690 -95Q679 -62 662.0 -39.5Q645 -17 620 3Q585 32 591.0 43.0Q597 54 643 44Q667 39 681.0 38.5Q695 38 702.5 43.5Q710 49 713.0 62.0Q716 75 717 96Q719 142 720.0 200.0Q721 258 720.5 319.0Q720 380 718.0 439.5Q716 499 712 549Q709 581 705.5 599.0Q702 617 693.5 625.5Q685 634 668.5 634.5Q652 635 624 633Q588 630 547.5 626.5Q507 623 464.5 618.5Q422 614 378.5 609.0Q335 604 294 599Q294 540 292.0 473.5Q290 407 287.5 338.0Q285 269 281.5 200.0Q278 131 274 68Q272 36 269.0 14.5Q266 -7 264 -19Q253 -79 228.5 -82.5Q204 -86 173 -36Q155 -8 155.0 16.0Q155 40 176 79Q182 90 186.5 129.0Q191 168 194.0 221.0Q197 274 198.5 333.5Q200 393 199.0 445.0Q198 497 195.5 534.5Q193 572 189 582Q175 612 171.0 630.5Q167 649 176.0 656.5Q185 664 208.5 661.0Q232 658 272 645Q457 663 559.0 680.0Q661 697 681 709Q696 718 706.5 722.0Q717 726 730.0 723.5Q743 721 760.5 711.5Q778 702 806 683Q827 669 838.0 658.5Q849 648 852.0 637.5Q855 627 850.0 616.5Q845 606 835 592ZM658 298Q648 288 641.0 280.0Q634 272 628.5 264.0Q623 256 618.0 246.5Q613 237 609 225Q638 205 631.0 187.0Q624 169 576 165Q559 163 545.0 162.0Q531 161 516.0 159.5Q501 158 483.0 156.5Q465 155 440 152Q426 124 411.5 124.0Q397 124 384 148Q378 159 374.5 172.5Q371 186 367 210Q353 303 333 323Q325 331 323.0 338.5Q321 346 329.0 350.5Q337 355 357.5 355.0Q378 355 415 348Q466 354 495.5 364.5Q525 375 550 392Q557 396 564.0 397.5Q571 399 579.0 397.5Q587 396 598.0 390.0Q609 384 625 374Q649 359 661.0 349.0Q673 339 676.0 331.5Q679 324 674.0 316.5Q669 309 658 298ZM551 288Q556 311 552.5 316.5Q549 322 538 321Q521 320 497.0 317.5Q473 315 437 310Q440 284 442.0 255.5Q444 227 446 197Q476 200 493.5 205.0Q511 210 534 218Q539 230 543.5 250.5Q548 271 551 288Z"/><path transform="translate(420 118) rotate(4) scale(0.124 -0.124)" d="M542 420Q539 398 531.5 386.0Q524 374 514.5 370.0Q505 366 494.5 368.0Q484 370 474 377Q465 383 456.0 391.5Q447 400 435.0 415.0Q423 430 407.0 453.5Q391 477 367 514Q343 552 350.0 562.0Q357 572 405 557Q455 541 484.0 527.5Q513 514 527.0 498.5Q541 483 543.5 464.0Q546 445 542 420ZM917 399Q921 377 915.0 363.0Q909 349 898.0 342.5Q887 336 872.0 337.5Q857 339 843 349Q832 356 816.0 370.0Q800 384 781.5 401.0Q763 418 743.0 437.0Q723 456 704 475Q684 494 674.5 505.0Q665 516 667.5 521.0Q670 526 685.0 525.5Q700 525 729 522Q783 517 817.0 509.0Q851 501 871.5 487.5Q892 474 901.5 452.5Q911 431 917 399ZM213 240Q204 205 190.5 177.5Q177 150 166 140Q143 119 124.5 124.0Q106 129 88 165Q72 196 73.0 216.5Q74 237 91 260Q112 287 124.5 315.0Q137 343 139 382Q141 421 156.5 424.0Q172 427 199 381Q220 345 222.5 314.0Q225 283 213 240ZM867 152Q907 130 904.5 108.0Q902 86 852 61Q812 41 774.0 29.0Q736 17 697.5 12.5Q659 8 619.5 10.5Q580 13 537 22Q488 32 448.5 53.0Q409 74 377.0 110.0Q345 146 318.5 200.0Q292 254 269 329Q255 374 270 377Q284 380 296.5 370.5Q309 361 325 326Q352 266 387.0 224.0Q422 182 453 162Q501 130 556.0 126.0Q611 122 688 139Q694 140 697.0 145.0Q700 150 697.0 164.0Q694 178 684.0 203.5Q674 229 653 272Q643 293 640.5 308.0Q638 323 643.0 328.0Q648 333 662.0 326.0Q676 319 699 295Q747 246 790.0 208.5Q833 171 867 152Z"/></svg></h1>
+<svg class="thread" viewBox="0 0 810 65" fill="none" aria-hidden="true"><path pathLength="1" d="M0 45 C120 25 278 64 446 30 S529 62 515 34 S588 49 567 16 C552 -6 530 46 612 30 Q704 14 809 41" stroke="currentColor" stroke-width="1.5"/></svg>
+<p>人物换脸 <span>／</span> 视效分解</p>
+<a class="start" href="#study"><span>↓</span>滚动看分解</a>
+</div>
+<div class="picker"><div><i id="coverTC">00:00:00:00</i><i>24 FPS</i></div>
+<div class="strip" aria-label="镜头选帧"><button data-n="0" aria-label="查看第 0 帧" aria-pressed="true"><img alt="" src="/media/portfolio/tongxin/thumb0.webp"></button><button data-n="80" aria-label="查看第 80 帧" aria-pressed="false"><img alt="" src="/media/portfolio/tongxin/thumb80.webp"></button><button data-n="188" aria-label="查看第 188 帧" aria-pressed="false"><img alt="" src="/media/portfolio/tongxin/thumb188.webp"></button><button data-n="325" aria-label="查看第 325 帧" aria-pressed="false"><img alt="" src="/media/portfolio/tongxin/thumb325.webp"></button><button data-n="485" aria-label="查看第 485 帧" aria-pressed="false"><img alt="" src="/media/portfolio/tongxin/thumb485.webp"></button></div></div>
+</section>
+<section class="sequence" id="study">
+<div class="pin">
+<div class="heading"><div><i class="index">01</i><h2>换脸分解</h2></div><i class="tc"></i></div>
+<div class="stage">
+<canvas width="1344" height="756" aria-label="同一帧的全景与换脸前后对照"></canvas>
+<div class="split"><span>‹ &nbsp; ›</span></div>
+<input type="range" class="wipe" min="0" max="100" value="50" aria-label="拖动划像线，左侧换脸前，右侧换脸后">
+<div class="labels"><span>换脸前</span><span>换脸后</span></div>
+</div>
+<div class="desk">
+<div class="modes"><button>全景</button><button>划像</button><button>成片</button><button class="lift" aria-pressed="true">☼ 提亮</button></div>
+<p class="note"></p>
+<div class="transport">
+<button class="run" aria-label="连播选帧" title="连播选帧"><span></span></button>
+<input type="range" min="0" max="34" step="1" value="21" class="frame" aria-label="选择同一镜头的帧">
+<i class="number"></i>
+</div>
+</div>
+</div>
+</section>
+<section class="sequence" id="retouch">
+<div class="pin">
+<div class="heading"><div><i class="index">02</i><h2>去痣修复</h2></div><i class="tc"></i></div>
+<div class="stage">
+<canvas width="1344" height="756" aria-label="同一帧的全景与去痣前后对照"></canvas>
+<div class="split"><span>‹ &nbsp; ›</span></div>
+<input type="range" class="wipe" min="0" max="100" value="50" aria-label="拖动划像线，左侧去痣前，右侧去痣后">
+<div class="labels"><span>去痣前</span><span>去痣后</span></div>
+</div>
+<div class="desk">
+<div class="modes"><button>全景</button><button>划像</button><button>成片</button><button class="lift" aria-pressed="true">☼ 提亮</button></div>
+<p class="note"></p>
+<div class="transport">
+<button class="run" aria-label="连播选帧" title="连播选帧"><span></span></button>
+<input type="range" min="0" max="19" step="1" value="7" class="frame" aria-label="选择同一镜头的帧">
+<i class="number"></i>
+</div>
+</div>
+</div>
+</section>
+<section id="film" class="block">
+<div class="heading"><div><i class="index">03</i><h2>完整分解视频</h2></div><a href="https://www.bilibili.com/video/BV1nZMg6XEDq/?p=3" target="_blank" rel="noreferrer">在 B 站看 ↗</a></div>
+<div class="video"><button id="launch" aria-label="播放《无物结同心》换脸分解视频"><img src="/media/portfolio/tongxin/film80.webp" alt="" loading="lazy"><span>▶</span></button></div>
+</section>
+<section id="crew" class="block">
+<div class="heading"><div><i class="index">04</i><h2>剧组照</h2></div><i>BEHIND THE SCENES</i></div>
+<button id="portrait" aria-label="查看完整剧组照"><img src="/media/portfolio/tongxin/crew.webp" alt="《无物结同心》剧组在拍摄现场的合照" loading="lazy"><span>查看全幅 ↗</span></button>
+</section>
+<dialog><img src="/media/portfolio/tongxin/crew.webp" alt="剧组合照全幅"><button aria-label="关闭">×</button></dialog>
+</main>
+<footer><a href="#cover">返回片头 ↑</a><svg><use href="#knot"/></svg><a href="/portfolio/">更多作品 ↗</a></footer>
+<script is:inline>(()=>{
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const sequences=[[[124, 1900, 0], [127, 1970, 0], [130, 2040, 0], [133, 2110, 0], [136, 2180, 0], [139, 2214, 0], [142, 2249, 0], [145, 2283, 0], [148, 2317, 0], [151, 2355, 0], [154, 2400, 0], [157, 2445, 0], [160, 2490, 0], [163, 2556, 0], [166, 2622, 0], [169, 2688, 0], [172, 2746, 0], [175, 2801, 0], [178, 2856, 0], [181, 2902, 0], [184, 2934, 0], [187, 2934, 0], [190, 2920, 0], [193, 2918, 0], [196, 2916, 0], [199, 2916, 0], [202, 2918, 0], [205, 2920, 0], [208, 2933, 0], [211, 2947, 0], [214, 2960, 0], [217, 2960, 0], [220, 2960, 0], [223, 2973, 0], [226, 2986, 0]], [[418, 3422, 8], [420, 3412, 34], [422, 3402, 60], [424, 3402, 72], [426, 3401, 83], [428, 3402, 90], [430, 3404, 98], [432, 3426, 92], [434, 3444, 83], [436, 3461, 74], [438, 3488, 72], [440, 3515, 70], [442, 3518, 57], [444, 3522, 44], [446, 3536, 38], [448, 3551, 32], [450, 3562, 24], [452, 3572, 15], [454, 3584, 4], [456, 3595, 0]]], urls=[["/media/portfolio/tongxin/f124.webp", "/media/portfolio/tongxin/f127.webp", "/media/portfolio/tongxin/f130.webp", "/media/portfolio/tongxin/f133.webp", "/media/portfolio/tongxin/f136.webp", "/media/portfolio/tongxin/f139.webp", "/media/portfolio/tongxin/f142.webp", "/media/portfolio/tongxin/f145.webp", "/media/portfolio/tongxin/f148.webp", "/media/portfolio/tongxin/f151.webp", "/media/portfolio/tongxin/f154.webp", "/media/portfolio/tongxin/f157.webp", "/media/portfolio/tongxin/f160.webp", "/media/portfolio/tongxin/f163.webp", "/media/portfolio/tongxin/f166.webp", "/media/portfolio/tongxin/f169.webp", "/media/portfolio/tongxin/f172.webp", "/media/portfolio/tongxin/f175.webp", "/media/portfolio/tongxin/f178.webp", "/media/portfolio/tongxin/f181.webp", "/media/portfolio/tongxin/f184.webp", "/media/portfolio/tongxin/f187.webp", "/media/portfolio/tongxin/f190.webp", "/media/portfolio/tongxin/f193.webp", "/media/portfolio/tongxin/f196.webp", "/media/portfolio/tongxin/f199.webp", "/media/portfolio/tongxin/f202.webp", "/media/portfolio/tongxin/f205.webp", "/media/portfolio/tongxin/f208.webp", "/media/portfolio/tongxin/f211.webp", "/media/portfolio/tongxin/f214.webp", "/media/portfolio/tongxin/f217.webp", "/media/portfolio/tongxin/f220.webp", "/media/portfolio/tongxin/f223.webp", "/media/portfolio/tongxin/f226.webp"], ["/media/portfolio/tongxin/c418.webp", "/media/portfolio/tongxin/c420.webp", "/media/portfolio/tongxin/c422.webp", "/media/portfolio/tongxin/c424.webp", "/media/portfolio/tongxin/c426.webp", "/media/portfolio/tongxin/c428.webp", "/media/portfolio/tongxin/c430.webp", "/media/portfolio/tongxin/c432.webp", "/media/portfolio/tongxin/c434.webp", "/media/portfolio/tongxin/c436.webp", "/media/portfolio/tongxin/c438.webp", "/media/portfolio/tongxin/c440.webp", "/media/portfolio/tongxin/c442.webp", "/media/portfolio/tongxin/c444.webp", "/media/portfolio/tongxin/c446.webp", "/media/portfolio/tongxin/c448.webp", "/media/portfolio/tongxin/c450.webp", "/media/portfolio/tongxin/c452.webp", "/media/portfolio/tongxin/c454.webp", "/media/portfolio/tongxin/c456.webp"]], reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const pad=n=>('0'+n).slice(-2),tc=n=>'00:00:'+pad(Math.floor(n/24))+':'+pad(n%24);
+const slides=all('#slides img'),thumbs=all('.strip button');
+thumbs.forEach((b,i)=>b.onclick=()=>{
+ slides.forEach((s,j)=>{s.classList.toggle('on',i===j);thumbs[j].setAttribute('aria-pressed',String(i===j))});
+ $('#coverTC').textContent=tc(+b.dataset.n)
+});
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>{const t=clamp(v);return t*t*(3-2*t)};
+function viewer(section,id){
+ const frames=sequences[id],paths=urls[id],end=frames.length-1,key=id?7:21;
+ const q=s=>section.querySelector(s), stage=q('.stage'),pin=q('.pin'),canvas=q('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+ const modes=Array.from(section.querySelectorAll('.modes button:not(.lift)'));
+ const wipe=q('.wipe'),frame=q('.frame'),lift=q('.lift'),run=q('.run'),note=q('.note');
+ const notes=id?['人物走近镜头，下唇和下巴的两颗痣进入画面。','拖动划像线，看下唇和下巴的痣如何淡出。','痣已去掉，下巴的明暗仍随脚步变化。']:['吧台右侧，穿深色毛衣的人从后方走来。','左右拖动分界线，留意眉眼和嘴角，发丝仍在原处。','回到暖光下，看看脸侧的阴影能否跟上脚步。'];
+ const cw=id?480:960,ch=id?300:600;
+ let index=0,mode=0,zoom=0,raised=true,timer=0,lastY=null,lockY=null,active=false;
+ const cache=new Map(),requests=new Map(),failures=new Set();
+ function load(i){
+   if(i<0||i>end||cache.has(i)||requests.has(i)||failures.has(i))return;
+   const img=new Image();requests.set(i,img);
+   img.onload=()=>{
+     requests.delete(i);
+     if(!active)return;
+     cache.set(i,img);
+     for(const j of cache.keys())if(Math.abs(index-j)>5&&j!==key&&cache.size>10)cache.delete(j);
+     if(i===index||!cache.has(index))draw()
+   };
+   img.onerror=()=>{requests.delete(i);failures.add(i);if(i===index)note.textContent='此帧未加载，拖动时间轴可查看其他帧。'};
+   img.src=paths[i]
+ }
+ function draw(){
+   if(!active)return;
+   let i=index;
+   if(!cache.has(i)){
+     load(i);
+     i=[...cache.keys()].sort((a,b)=>Math.abs(a-index)-Math.abs(b-index))[0];
+     if(i==null)return
+   }
+   const im=cache.get(i),[n,x,y]=frames[i],width=stage.clientWidth,height=stage.clientHeight;
+   if(!width||!height)return;
+   const ratio=width/height,w=Math.min(1600,Math.round(width*Math.min(devicePixelRatio,2))),h=Math.round(w/ratio);
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   const sw=Math.min(cw,ch*ratio),sh=sw/ratio,sx=(cw-sw)/2,sy=(ch-sh)*(id?.64:.24);
+   const layer=row=>ctx.drawImage(im,sx+(id?cw*row:0),402+sy+(id?0:ch*row),sw,sh,0,0,w,h);
+   ctx.fillStyle='#090606';ctx.fillRect(0,0,w,h);
+   if(mode===0){
+     const k=960/4096,mag=Math.min(w/960,h/402),z=zoom;
+     const s=mag+(w/(sw*k)-mag)*z;
+     const dx=(w-960*mag)/2*(1-z)-(x+sx)*w/sw*z,dy=(h-402*mag)/2*(1-z)-(y+sy)*w/sw*z;
+     ctx.drawImage(im,0,0,960,402,dx,dy,960*s,402*s);
+     if(z>.48){ctx.globalAlpha=ease((z-.48)/.52);layer(0);ctx.globalAlpha=1}
+     if(z<.75){
+       const X=dx+(x+(id?139:300))*k*s,Y=dy+(y+(id?93:54))*k*s,A=(id?202:360)*k*s,B=(id?166:382)*k*s,t=A*.2;
+       ctx.strokeStyle='#ffcea0';ctx.lineWidth=Math.max(1.4,w/610);ctx.globalAlpha=1-ease((z-.4)/.35);
+       for(let a of [0,1])for(let b of [0,1]){
+         const u=X+A*a,v=Y+B*b;ctx.beginPath();ctx.moveTo(u+(1-a*2)*t,v);ctx.lineTo(u,v);ctx.lineTo(u,v+(1-b*2)*t);ctx.stroke()
+       }
+       ctx.globalAlpha=1
+     }
+   }else{
+     layer(1);
+     if(mode===1){ctx.save();ctx.beginPath();ctx.rect(0,0,w*wipe.value/100,h);ctx.clip();layer(0);ctx.restore()}
+   }
+   q('.tc').textContent=tc(n);q('.number').textContent='F '+n;
+   stage.dataset.frame=n;
+   frame.value=i;frame.style.setProperty('--played',i/end*100+'%');
+   stage.style.setProperty('--pospx',width*wipe.value/100+'px');stage.style.setProperty('--total',width+'px')
+ }
+ function show(m,idx,split=50,z=0){
+   mode=m;index=idx;zoom=z;
+   wipe.value=split;stage.style.setProperty('--pos',wipe.value+'%');
+   stage.classList.toggle('pair',m===1);
+   stage.classList.toggle('lit',raised);
+   q('.labels span:first-child').style.opacity=clamp(split/16);
+   q('.labels span:last-child').style.opacity=clamp((100-split)/16);
+   if(id){
+     const strength=m===0?ease(z):1;
+     stage.style.setProperty('--light',1.65+3.2*strength);
+     stage.style.setProperty('--color',1-.5*strength)
+   }
+   modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)));
+   lift.title=raised?'关闭提亮，查看原亮度':'同步提亮两版画面';lift.setAttribute('aria-pressed',String(raised));
+   note.textContent=notes[m];
+   if(!active)return;
+   load(idx);draw();
+   for(const delta of [1,2,-1,3])load(idx+delta)
+ }
+ function stop(){
+   clearInterval(timer);timer=0;run.classList.remove('playing');run.setAttribute('aria-label','连播选帧');run.title='连播选帧'
+ }
+ function control(){lockY=scrollY;stop()}
+ modes.forEach((b,i)=>b.onclick=()=>{control();show(i,index)});
+ frame.oninput=()=>{control();show(mode,+frame.value,+wipe.value)};
+ wipe.oninput=()=>{control();show(1,index,+wipe.value)};
+ lift.onclick=()=>{raised=!raised;show(mode,index,+wipe.value,zoom)};
+ run.onclick=()=>{
+   if(timer){stop();return}
+   lockY=scrollY;
+   run.classList.add('playing');run.setAttribute('aria-label','暂停');run.title='暂停';
+   if(index===end)show(mode,0,+wipe.value,zoom);
+   timer=setInterval(()=>{
+     if(index>=end||document.hidden||!active){stop();return}
+     if(!cache.has(index+1)&&!failures.has(index+1)){load(index+1);return}
+     show(mode,index+1,+wipe.value,zoom)
+   },id?84:125)
+ };
+ function update(){
+   const top=$('header').offsetHeight,box=section.getBoundingClientRect();
+   if(!active)return;
+   if(box.bottom<=top||box.top>=innerHeight)stop();
+   if(reduced.matches)return;
+   const p=clamp((top-box.top)/Math.max(1,box.height-pin.offsetHeight));
+   if(p===lastY)return;
+   if(lockY!=null&&Math.abs(scrollY-lockY)<32)return;
+   lockY=null;lastY=p;stop();
+   if(p<.28)show(0,Math.round(key*ease(p/.28)),0,ease((p-.045)/.235));
+   else if(p<.64)show(1,key,Math.round(100-50*ease((p-.28)/.13)-50*ease((p-.5)/.14)));
+   else if(p<.71)show(2,key);
+   else{
+     const t=clamp((p-.71)/.26);
+     show(t===1?2:1,key+Math.round(t*(end-key)),Math.round(100*ease(t/.24)*(1-ease((t-.3)/.68))))
+   }
+ }
+ new ResizeObserver(()=>{draw();update()}).observe(stage);
+ new IntersectionObserver(([e])=>{
+   active=e.isIntersecting;
+   if(!active){stop();cache.clear();lastY=null;return}
+   if(reduced.matches)show(1,key);else{update();show(mode,index,+wipe.value,zoom)}
+   load(key)
+ },{rootMargin:'55% 0px'}).observe(section);
+ reduced.addEventListener('change',()=>{stop();lockY=null;lastY=null;if(reduced.matches)show(1,key);else update()});
+ return {update,stop}
+}
+const viewers=all('.sequence').map(viewer);
+let raf=0;
+const links=all('nav a');
+function refresh(){
+ raf=0;
+ $('header').classList.toggle('solid',scrollY>50);
+ let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.4).at(-1);
+ for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ for(const v of viewers)v.update()
+}
+window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(refresh)},{passive:true});
+refresh();
+$('#launch').onclick=()=>{
+ for(const v of viewers)v.stop();
+ const f=document.createElement('iframe');f.src='https://player.bilibili.com/player.html?bvid=BV1nZMg6XEDq&page=3&p=3&danmaku=0&autoplay=1';
+ f.title='《无物结同心》换脸分解';f.allow='fullscreen; autoplay; picture-in-picture';f.allowFullscreen=true;
+ $('#launch').replaceWith(f)
+};
+$('#portrait').onclick=()=>$('dialog').showModal();
+$('dialog').onclick=()=>$('dialog').close();
+})();
+</script>
+</body></html>

@@ -51,12 +51,12 @@ const reelItems = [
         tags: ["Houdini", "UE", "Procedural"],
     },
     {
-        titleCn: "短片人物换脸 VFX",
-        titleEn: "Short Film Face Swap VFX",
+        titleCn: "《无物结同心》人物换脸 VFX",
+        titleEn: "无物结同心 · Face Replacement",
         categoryCn: "VFX / Face Swap / Short Film",
         categoryEn: "VFX / Face Swap / Short Film",
-        descriptionCn: "短片项目中的人物换脸视效测试，重点关注面部替换后的匹配、融合、光影一致性和镜头内自然度。",
-        descriptionEn: "A short-film face swap VFX test focused on matching, blending, lighting consistency, and shot-level believability.",
+        descriptionCn: "从吧台远景到下巴特写，拖动划像线，查看同一帧里的换脸与去痣。",
+        descriptionEn: "Follow the actor from the bar into close-up. Drag the wipe to compare face replacement and skin cleanup on matching frames.",
         bvid: "BV1nZMg6XEDq",
         page: 3,
         poster: "/media/portfolio/reel-covers/face-replacement-vfx.jpg",
@@ -90,6 +90,7 @@ const collectionStructuredData = {
             { "@type": "CreativeWork", name: "《底特律：化身为人》场景与交互复刻", url: new URL(withBase("/portfolio/detroit/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "UE5 剧情动画与交互扫描流程", url: new URL(withBase("/portfolio/ue-cinematics-pipeline/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《奈亚的橱窗》视效解析", url: new URL(withBase("/portfolio/visage-gallery/"), Astro.site ?? Astro.url.origin).toString() },
+            { "@type": "CreativeWork", name: "《无物结同心》人物换脸与去痣", url: new URL(withBase("/portfolio/tongxin/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《扑光：今夜回家》", url: new URL(withBase("/portfolio/puguang/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "《星际险境》", url: new URL(withBase("/portfolio/space-previs/"), Astro.site ?? Astro.url.origin).toString() },
             { "@type": "CreativeWork", name: "从 XML 到银幕 · DCP 放映测试", url: new URL(withBase("/portfolio/festival-dcp/"), Astro.site ?? Astro.url.origin).toString() },
@@ -253,7 +254,7 @@ const collectionStructuredData = {
 
             <div class="reel-showcase">
                 {reelItems.map((reel) => (
-                    <article id={reel.page===1?"blade-video":undefined} class="reel-card" data-reveal>
+                    <article id={reel.page===1?"blade-video":reel.page===3?"tongxin":undefined} class="reel-card" data-reveal>
                         <div class="reel-card__player">
                             <ClickToPlayBilibili
                                 bvid={reel.bvid}
@@ -273,6 +274,7 @@ const collectionStructuredData = {
                                 <span>{reel.duration}</span>
                                 {reel.tags.map((tag) => <em>{tag}</em>)}
                             </div>
+                            {reel.page === 3 && <a class="br-reel-link" href={withBase("/portfolio/tongxin/")} data-i18n-cn="查看换脸与去痣分解 ↗" data-i18n-en="Explore the face replacement and cleanup ↗">查看换脸与去痣分解 ↗</a>}
                             {reel.page === 1 && <a class="br-reel-link" href={withBase("/portfolio/blade-runner-2049/")} data-i18n-cn="查看视效与调色分解 ↗" data-i18n-en="Explore the interactive breakdown ↗">查看视效与调色分解 ↗</a>}
                             <a class="reel-card__link" data-i18n-cn="在 Bilibili 打开" data-i18n-en="Open on Bilibili" href={`https://www.bilibili.com/video/${reel.bvid}/?p=${reel.page}`} target="_blank" rel="noreferrer">
                                 在 Bilibili 打开
@@ -425,7 +427,7 @@ const collectionStructuredData = {
         .br-still h2{width:48%;left:4%}
         .br-still h2>span:last-child{margin-top:4cqw;font-size:2.7cqw;letter-spacing:.08em}
     }
-    #blade-video{scroll-margin-top:calc(var(--header-height) + 22px)}
+    #blade-video,#tongxin{scroll-margin-top:calc(var(--header-height) + 22px)}
     #blade-video :global(.bilibili-embed-player__copy){display:none}
     #blade-video :global(.bilibili-embed-player__poster img){object-fit:contain;filter:none;background:#060d10}
 
