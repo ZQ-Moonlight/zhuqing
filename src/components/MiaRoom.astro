@@ -1,0 +1,120 @@
+---
+import { withBase } from "../lib/paths";
+import MiaIcons from "./MiaIcons.astro";
+import T from "./StudyText.astro";
+import "../styles/mia-room.css";
+
+const media = (name: string) => withBase("/media/portfolio/visage-gallery/mia/mia-"+name+"?v=1");
+const gifts = [
+  ["box","星愿礼盒","Wish box"],["rose","甜心玫瑰","Rose"],["cake","奶油蛋糕","Cake"],
+  ["crown","闪耀皇冠","Crown"],["castle","梦幻城堡","Castle"]
+];
+const wishes = [
+  ["生日快乐呀，Mia！","Happy birthday, Mia!"],["点亮粉丝灯牌","Lights up for Mia!"],
+  ["要一直开心呀！","Keep smiling!"],["许个愿吧 ✦","Make a wish ✦"]
+];
+---
+<dialog id="live-room" data-mia-room aria-label="MiaMia 的生日直播间" data-aria-cn="MiaMia 的生日直播间" data-aria-en="MiaMia’s birthday stream" aria-describedby="mia-privacy">
+  <MiaIcons/>
+  <div class="mia-shell">
+    <div class="mia-player">
+      <header class="mia-header">
+        <button type="button" class="mia-back" data-close aria-label="退出直播间，返回奈亚的橱窗" data-aria-cn="退出直播间，返回奈亚的橱窗" data-aria-en="Close and return to The Visage Gallery" autofocus>
+          <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M22 10H2m8-8-8 8 8 8"/></svg>
+          <T cn="奈亚的橱窗" en="The Visage Gallery"/>
+        </button>
+        <div class="mia-switches">
+          <button type="button" data-play-room>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="mia-stop" d="M6 3v14M14 3v14"/><path class="mia-go" d="M5 3l11 7-11 7z"/></svg>
+            <span class="mia-stop"><T cn="暂停" en="Pause"/></span><span class="mia-go"><T cn="播放" en="Play"/></span>
+          </button>
+          <button type="button" data-clean aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V3h4m8 0h4v4M2 13v4h4m8 0h4v-4"/><path class="mia-eye" d="M6 10h8"/></svg>
+            <span class="mia-on"><T cn="清屏" en="Clean"/></span><span class="mia-off"><T cn="恢复界面" en="Show UI"/></span>
+          </button>
+        </div>
+      </header>
+      <div class="mia-console">
+        <div class="mia-screen">
+          <div class="mia-plate">
+            <video class="mia-main" loop muted playsinline disablepictureinpicture preload="none" width="960" height="720" data-file={media("room.mp4")} data-still={media("still.webp")} aria-label="MiaMia 托着下巴和观众说话" data-aria-cn="MiaMia 托着下巴和观众说话" data-aria-en="MiaMia talks with her chin resting on her hands."></video>
+            <video class="mia-response" muted playsinline disablepictureinpicture preload="none" width="960" height="720" data-file={media("gift.mp4")} aria-hidden="true"></video>
+          </div>
+          <div class="mia-overlay">
+            <img class="mia-frame" data-file={media("trim.webp")} alt="" width="1636" height="1206" decoding="async"/>
+            <button type="button" class="mia-follow" aria-pressed="false" aria-label="模拟关注 MiaMia" data-aria-cn="模拟关注 MiaMia" data-aria-en="Follow MiaMia in this simulation">
+              <T cn="已关注" en="Following"/>
+            </button>
+            <div class="mia-stats" aria-hidden="true">
+              <svg><use href="#mia-heart"/></svg><span data-mia-likes>538,000</span>
+              <i></i><svg><use href="#mia-users"/></svg><span data-viewers>2,143</span>
+            </div>
+            <div class="mia-rank"><T cn="当前位居人气榜第十名！" en="Trending at No. 10!"/></div>
+            <div class="mia-flights" aria-hidden="true"></div>
+            <div class="mia-notices">
+              <div class="mia-notice mia-auto" aria-hidden="true">
+                <svg><use href="#mia-cake"/></svg><span></span>
+              </div>
+              <button type="button" class="mia-notice mia-mine" hidden>
+                <svg aria-hidden="true"><use href="#mia-box"/></svg>
+                <span class="mia-receipt"></span><strong>×1</strong><small><T cn="连送" en="Again"/></small>
+              </button>
+            </div>
+            <div class="mia-fx" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="mia-feed" aria-label="模拟评论" data-aria-cn="模拟评论" data-aria-en="Simulated comments" role="list"></div>
+        <div class="mia-tools">
+          <form class="mia-compose" autocomplete="off">
+            <div class="mia-field">
+              <input type="text" maxlength="48" autocomplete="off" spellcheck="false" enterkeyhint="send"
+                aria-label="输入弹幕" data-aria-cn="输入弹幕" data-aria-en="Write a comment"
+                placeholder="说点什么……" data-placeholder-cn="说点什么……" data-placeholder-en="Say something…"/>
+              <button type="button" class="mia-smile" data-panel="emoji" aria-controls="mia-emoji" aria-expanded="false" aria-label="表情" data-aria-cn="表情" data-aria-en="Emoticons">
+                <svg aria-hidden="true"><use href="#mia-smile"/></svg>
+              </button>
+            </div>
+            <button class="mia-send" type="submit" aria-label="发送弹幕" data-aria-cn="发送弹幕" data-aria-en="Send comment" title="发送弹幕" data-title-cn="发送弹幕" data-title-en="Send comment">
+              <svg aria-hidden="true"><use href="#mia-send"/></svg>
+            </button>
+          </form>
+          <div class="mia-buttons">
+            <button type="button" data-panel="gifts" aria-controls="mia-gifts" aria-expanded="false" aria-label="送礼物" data-aria-cn="送礼物" data-aria-en="Send a gift" title="送礼物" data-title-cn="送礼物" data-title-en="Send a gift">
+              <svg aria-hidden="true"><use href="#mia-gift"/></svg>
+            </button>
+            <button type="button" data-panel="wishes" aria-controls="mia-wishes" aria-expanded="false" aria-label="快捷祝福" data-aria-cn="快捷祝福" data-aria-en="Birthday wishes" title="快捷祝福" data-title-cn="快捷祝福" data-title-en="Birthday wishes">
+              <svg aria-hidden="true"><use href="#mia-envelope"/></svg>
+            </button>
+            <button type="button" class="mia-love" aria-label="点赞" data-aria-cn="点赞" data-aria-en="Like" title="点赞" data-title-cn="点赞" data-title-en="Like">
+              <svg aria-hidden="true"><use href="#mia-heart"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mia-drawer" hidden>
+          <div class="mia-picks" id="mia-gifts" hidden>
+            {gifts.map(([icon,cn,en])=>(
+              <button type="button" data-gift={icon}>
+                <svg aria-hidden="true"><use href={"#mia-"+icon}/></svg><T cn={cn} en={en}/>
+              </button>
+            ))}
+          </div>
+          <div class="mia-picks" id="mia-wishes" hidden>
+            {wishes.map(([cn,en])=><button type="button" data-wish><T cn={cn} en={en}/></button>)}
+          </div>
+          <div class="mia-picks" id="mia-emoji" hidden>
+            {["♡","✦","(｡•̀ᴗ-)✧","(≧▽≦)","☆","♪"].map(mark=><button type="button" data-emote>{mark}</button>)}
+          </div>
+        </div>
+      </div>
+      <footer class="mia-footer" id="mia-privacy">
+        <span aria-hidden="true">✦</span>
+        <T cn="模拟直播 · 弹幕仅自己可见 · 礼物免费" en="Simulation · Private chat · Free gifts"/>
+        <span aria-hidden="true">✦</span>
+      </footer>
+      <span class="sr-only" data-mia-status role="status"></span>
+    </div>
+  </div>
+</dialog>
+<script>
+  import "../scripts/mia-room";
+</script>
