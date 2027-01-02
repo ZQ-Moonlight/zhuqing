@@ -1,0 +1,135 @@
+---
+import DetroitTitle from "./DetroitTitle.astro";
+import DetroitLight from "./DetroitLight.astro";
+import "../styles/detroit-entry.css";
+import {withBase} from "../lib/paths";
+---
+<section class="detroit-hero" aria-labelledby="detroit-heading">
+  <script is:inline>
+    // Set before first paint. Never block navigation or history restoration.
+    ((hero) => {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const historyEntry = performance.getEntriesByType("navigation")[0];
+      if (!location.hash && historyEntry?.type !== "back_forward" && !reduced.matches) {
+        hero.setAttribute("data-intro", "");
+        if (document.referrer && new URL(document.referrer).origin === location.origin &&
+            /\/portfolio\/?$/.test(new URL(document.referrer).pathname)) hero.setAttribute("data-from-works", "");
+      }
+    })(document.currentScript.parentElement)
+  </script>
+  <div class="detroit-portrait">
+    <img src={withBase("/media/portfolio/detroit/images/cover.webp")} width="1672" height="941" fetchpriority="high" alt=""/>
+  </div>
+  <div class="detroit-copy">
+    <h1 id="detroit-heading">
+      <span class="sr-only" data-i18n-cn="底特律：化身为人" data-i18n-en="Detroit: Become Human">底特律：化身为人</span>
+      <DetroitTitle edition="hero"/>
+      <span class="detroit-scene" data-i18n-cn="来自死者" data-i18n-en="From the Dead">来自死者</span>
+    </h1>
+  </div>
+  <div class="detroit-opening" aria-hidden="true">
+    <DetroitLight layer="sky"/>
+    <div class="opening-type"><DetroitTitle edition="opening"/></div>
+    <DetroitLight layer="glass"/>
+  </div>
+  <button type="button" class="detroit-replay" id="detroit-controls" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+      <path class="repeat" d="M4 10a8.5 8.5 0 1 1 1.7 7M4 4v6h6"/>
+      <path class="skip" d="m5 5 10 7-10 7z M18 5v14"/>
+    </svg>
+    <span class="skip" data-i18n-cn="跳过片头" data-i18n-en="Skip intro">跳过片头</span>
+    <span class="repeat" data-i18n-cn="重播片头" data-i18n-en="Replay intro">重播片头</span>
+  </button>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>(".detroit-hero");
+  if (hero) {
+    const btn = hero.querySelector<HTMLButtonElement>(".detroit-replay")!;
+    const intro = hero.querySelector<HTMLElement>(".detroit-opening")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const finish = () => {
+      hero.removeAttribute("data-intro");
+      hero.removeAttribute("data-from-works");
+    };
+    function syncMotion(){
+      btn.hidden = reduced.matches;
+      if(reduced.matches) finish();
+    }
+    syncMotion();
+    reduced.addEventListener("change",syncMotion);
+    btn.addEventListener("click", () => {
+      if (hero.hasAttribute("data-intro")) finish();
+      else if (!reduced.matches) hero.setAttribute("data-intro", "");
+    });
+    intro.addEventListener("animationend",e=>{ if (e.target===intro) finish() });
+    document.addEventListener("keydown",e=>{if (e.key==="Escape") finish()});
+    document.addEventListener("focusin",e=>{if (e.target!==btn) finish()});
+    window.addEventListener("scroll",()=>{if(scrollY>12 && hero.hasAttribute("data-intro")) finish()},{passive:true});
+    window.addEventListener("wheel",e=>{if(e.deltaY>0) finish()},{passive:true});
+    window.addEventListener("pagehide",finish);
+  }
+</script>
+<style>
+  .detroit-hero {
+    --logo-time:2.85s;
+    position:relative;z-index:10;isolation:isolate;overflow:hidden;
+    height:clamp(494px,calc(87svh - var(--header-height)),890px);margin-top:var(--header-height);
+    display:grid;align-items:center;background:#050918;color:#f3f7ff;
+  }
+  .detroit-portrait{position:absolute;z-index:-2;inset:0 0 0 41%;overflow:hidden;background:#122340}
+  .detroit-portrait img{position:absolute;inset:0;width:100%;height:144%;object-fit:cover;object-position:50% 0%;filter:saturate(.75) contrast(1.04)}
+  .detroit-hero:before,.detroit-hero:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
+  .detroit-hero:before{background:linear-gradient(90deg,#010513 0%,#080f27 40%,#080f27ba 51%,transparent 70%,#09153138 85%,#071127ae),linear-gradient(#051025c2,transparent 30%,transparent 60%,#020718c9)}
+  .detroit-hero:after{background:linear-gradient(59deg,transparent 28%,#738eff0a 28% 36%,transparent 36% 42%,#6688ff0a 42% 45%,transparent 45%),
+    linear-gradient(-59deg,transparent 35%,#a3b9ff0a 35% 42%,transparent 42% 57%,#657aff10 57% 68%,transparent 68%),
+    radial-gradient(ellipse 50% 52% at 20% 35%,#3e4cc133,transparent);mask-image:linear-gradient(90deg,#000 0 40%,transparent 70%)}
+  .detroit-copy{position:relative;width:min(42%,780px);margin:4vh 0 0 7%;text-align:center}
+  .detroit-copy h1{margin:0;font:500 clamp(18px,1.72vw,34px)/1.4 var(--font-sans);color:white}
+  .detroit-scene{display:block;margin:clamp(18px,3.8vh,47px) 0 0;letter-spacing:.56em;text-indent:.56em}
+  :global(html[lang="en"]) .detroit-scene{text-transform:uppercase;letter-spacing:.24em;text-indent:.24em;font-size:.77em}
+  .detroit-replay{display:inline-flex;align-items:center;justify-content:center;gap:.75em;min-height:44px}
+  .detroit-replay{position:absolute;right:var(--page-x);top:var(--return-inset);z-index:4;cursor:pointer;background:none;border:none;padding:0;color:white;font:500 .83rem/1 var(--font-sans);text-shadow:0 1px 5px #02050a}
+  .detroit-replay svg{filter:drop-shadow(0 1px 3px #030919)}
+  .detroit-replay:hover{color:#b5e5ff}
+  .detroit-replay[hidden],.detroit-hero:not([data-intro]) .skip,[data-intro] .repeat{display:none}
+  .detroit-opening{position:fixed;inset:0;z-index:2;display:none;align-items:center;justify-content:center;overflow:hidden;background:#020419}
+  .detroit-opening:before{content:"";position:absolute;z-index:5;bottom:max(11%,env(safe-area-inset-bottom));height:1px;width:clamp(120px,18vw,300px);background:linear-gradient(90deg,transparent,#7795e7 30%,#e0f5ff);transform-origin:left;opacity:0}
+  .detroit-opening:after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(#0207178c,transparent 17%,transparent 88%,#02061733)}
+  .opening-type{position:relative;width:min(50%,960px);z-index:1}
+  .detroit-hero :is(a,button):focus-visible{outline:2px solid #b0e8ff;outline-offset:5px}
+  @media(prefers-reduced-motion:no-preference){
+    .detroit-hero[data-intro]{z-index:200}
+    [data-intro] .detroit-opening{display:flex;animation:opening var(--logo-time) both}
+    [data-intro] .detroit-replay{position:fixed;top:calc(12px + env(safe-area-inset-top));animation:skip-in .4s .25s both}
+    [data-intro] .detroit-opening:before{animation:load-line var(--logo-time) both}
+    [data-intro] .opening-type :global(.detroit-title){animation:dolly var(--logo-time) both}
+    [data-intro] .detroit-portrait{animation:settle var(--logo-time) both}
+    [data-intro] .detroit-copy{animation:arrival var(--logo-time) both;pointer-events:none}
+  }
+  @keyframes load-line{0%,10%{transform:scaleX(0);opacity:0}24%{transform:scaleX(.35);opacity:.66}70%{transform:scaleX(.88);opacity:.6}83%,100%{transform:scaleX(1);opacity:0}}
+  @keyframes skip-in{from{opacity:0}to{opacity:.76}}
+  @keyframes opening{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+  @keyframes dolly{
+    0%{transform:scale(var(--first-scale,1.5));opacity:var(--first-opacity,0)}8%{transform:scale(var(--peak-scale,1.29));opacity:1}
+    30%{transform:scale(1.08)}60%{transform:scale(1)}77%{transform:scale(.92);opacity:1}
+    85%,100%{transform:scale(.82);opacity:0}
+  }
+  @keyframes settle{0%,82%{transform:scale(1.045)}100%{transform:scale(1)}}
+  @keyframes arrival{0%,85%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+  @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
+    .detroit-hero{height:clamp(540px,calc(94svh - var(--header-height)),1040px);align-items:end}
+    .detroit-portrait{inset:0 0 31%}
+    .detroit-portrait img{height:138%;object-position:50% 4%}
+    .detroit-hero:before{background:linear-gradient(#07122bc2,transparent 22%,#0916320d 36%,#060d22cd 60%,#060b1d 69%,#030614)}
+    .detroit-hero:after{mask-image:linear-gradient(transparent 30%,#000 80%)}
+    .detroit-copy{margin:0 auto clamp(60px,10svh,126px);width:78%}
+    .detroit-scene{margin-top:16px;font-size:1.1rem}
+    .opening-type{width:77%;--first-scale:1.24;--peak-scale:1.16}
+  }
+  @media(max-height:530px) and (orientation:landscape){
+    .detroit-hero{height:max(295px,calc(100svh - var(--header-height)))}
+    .detroit-copy{margin-top:38px;width:39%}
+    .detroit-scene{margin-top:12px;font-size:.95rem}
+  }
+  [data-from-works] .opening-type{--first-opacity:1;--first-scale:1;--peak-scale:1.07}
+</style>

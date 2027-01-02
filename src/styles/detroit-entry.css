@@ -1,0 +1,33 @@
+/* Only Works and the Detroit showcase opt in. The real link navigates as
+   usual. Browsers without document transitions start on the title card. */
+@media (prefers-reduced-motion:no-preference) {
+    [data-cover="detroit"] .still,
+    .detroit-hero[data-intro] .detroit-opening {
+        view-transition-name: detroit-window;
+    }
+    /* Move a single wordmark from the lower left to the middle of the
+       opening. Keep the portrait out of the transparent title layer. */
+    .art-detroit .android-word,
+    .detroit-hero[data-intro] .opening-type { view-transition-name: detroit-word; }
+    ::view-transition-group(detroit-window),
+    ::view-transition-group(detroit-word) {
+        animation-duration: .46s;
+        animation-timing-function: cubic-bezier(.24,.72,.23,1);
+    }
+    ::view-transition-group(detroit-window) {overflow:clip}
+    ::view-transition-group(detroit-word) {z-index:2}
+    ::view-transition-old(detroit-window),
+    ::view-transition-new(detroit-window) {
+        height: 100%;
+        object-fit: cover;
+        mix-blend-mode: normal;
+    }
+    ::view-transition-old(detroit-window) { animation:none }
+    ::view-transition-new(detroit-window) { animation: detroit-in .4s ease-out both }
+    ::view-transition-old(detroit-word) {animation:none;opacity:0}
+    ::view-transition-new(detroit-word) {animation:none;mix-blend-mode:normal}
+    /* Keep the Works grid in place behind the expanding card. */
+    ::view-transition-old(root) { animation:none; mix-blend-mode:normal }
+    ::view-transition-new(root) { animation:none; opacity:0 }
+    @keyframes detroit-in { 0%,14%{opacity:0} 94%,100%{opacity:1} }
+}

@@ -20,7 +20,6 @@ const documentUrl = withBase("/media/portfolio/guangying-changqing/files/workflo
         <img src={heroImage} alt="" loading="eager" fetchpriority="high" />
         <div class="work-hero__shade"></div>
         <div class="work-hero__content" data-reveal>
-            <a class="back-link" href={withBase("/portfolio")} data-i18n-cn="返回作品集 / Works" data-i18n-en="Back to Works">返回作品集 / Works</a>
             <span class="eyebrow" data-i18n-cn="数字人 / 高斯泼溅 / 叙事短片" data-i18n-en="Digital Human / Gaussian Splatting / Narrative Film">数字人 / 高斯泼溅 / 叙事短片</span>
             <h1>光影长青</h1>
             <p class="subtitle">Light and Shadow, Evergreen</p>
@@ -112,28 +111,6 @@ const documentUrl = withBase("/media/portfolio/guangying-changqing/files/workflo
         z-index: 2;
         width: min(900px, 100%);
         padding: calc(var(--header-height) + 74px) var(--page-x) 10vh;
-    }
-
-    .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        width: fit-content;
-        margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 999px;
-        background: rgba(5, 5, 5, 0.54);
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        letter-spacing: 0.04em;
-        padding: 8px 13px;
-        text-decoration: none;
-    }
-
-    .back-link::before {
-        content: "\2190";
-        color: var(--accent);
     }
 
     .work-hero h1 {

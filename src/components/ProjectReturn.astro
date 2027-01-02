@@ -1,0 +1,51 @@
+---
+import {withBase} from "../lib/paths";
+interface Props { slug: string }
+const {slug} = Astro.props;
+const covers: Record<string,string> = {
+    detroit: "detroit-pair",
+    "ue-cinematics-pipeline": "detroit-process",
+    "blade-runner-2049": "blade-runner",
+};
+const target = withBase("/portfolio/#" + (covers[slug] ?? slug));
+---
+<a class="project-return" data-case={slug} data-project-return={slug} href={target}
+   aria-label="返回作品集" data-aria-cn="返回作品集" data-aria-en="Back to Works">
+  <svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M23 9H2m6-6L2 9l6 6"/>
+  </svg>
+  <span lang="en">Works</span>
+</a>
+<style>
+  .project-return{
+    position:absolute;left:var(--page-x);top:calc(var(--header-height) + var(--return-inset));
+    display:inline-flex;align-items:center;gap:10px;min-height:44px;z-index:80;
+    color:#f5f6fc;text-decoration:none;white-space:nowrap;line-height:1;
+    font:500 1rem/1 var(--font-sans);padding:0 6px 0 0;letter-spacing:.015em;
+    text-shadow:0 1px 4px #0009,0 0 15px #0007;
+  }
+  .project-return svg{height:18px;width:25px;flex:none;color:var(--project-accent);stroke-width:1.4;transition:transform .23s ease}
+  .project-return:is(:hover,:focus-visible) svg{transform:translateX(-4px)}
+  .project-return:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  .project-return:hover{color:var(--project-accent)}
+  [data-project-return="detroit"],[data-project-return="ue-cinematics-pipeline"]{font:600 .81rem/1 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase}
+  [data-project-return="blade-runner-2049"]{font:italic 800 1.05rem/1 "Arial Black",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+  [data-project-return="photobook"]{position:fixed;font:italic 1.18rem/1 "Times New Roman",serif;color:var(--ink);text-shadow:none}
+  [data-project-return="photobook"] svg{stroke-width:1.1}
+  [data-project-return="tongxin"]{position:fixed;font:italic 1.2rem/1 Georgia,serif;color:#ffe8ce}
+  [data-project-return="guangying-changqing"],[data-project-return="visage-gallery"]{font:500 1.08rem/1 Georgia,serif;letter-spacing:.055em}
+  [data-project-return="festival-dcp"],[data-project-return="ndisplay"]{font:500 .86rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+  [data-project-return="puguang"]{font:700 1rem/1 "Trebuchet MS",sans-serif;letter-spacing:.02em}
+  [data-project-return="space-previs"]{font:400 .86rem/1 var(--font-sans);text-transform:uppercase;letter-spacing:.24em}
+  [data-project-return="metahuman"]{font:500 1rem/1 var(--font-sans);letter-spacing:-.025em}
+  :is([data-project-return="blade-runner-2049"],[data-project-return="visage-gallery"],[data-project-return="festival-dcp"]){
+    text-shadow:none;color:var(--text-main)
+  }
+  :is([data-project-return="blade-runner-2049"],[data-project-return="visage-gallery"],[data-project-return="festival-dcp"]):hover{color:var(--project-accent)}
+  @media(max-width:640px){
+    .project-return{gap:7px}
+    .project-return svg{width:20px}
+    [data-project-return="tongxin"]{font-size:1rem}
+  }
+  @media(prefers-reduced-motion:reduce){.project-return svg{transition:none}}
+</style>

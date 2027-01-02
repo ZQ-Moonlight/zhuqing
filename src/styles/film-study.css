@@ -1,5 +1,4 @@
 /* Shared furniture for the two film post-production studies. */
-:root body:has(.film-study) .glass-header.is-scrolled{background:color-mix(in srgb,var(--bg-base) 97%,transparent)}
 .film-study {
     --gutter:clamp(20px,5vw,82px);
     --measure:min(1256px, 100% - 2 * var(--gutter));
@@ -24,11 +23,11 @@
 .film-study .overline:before{content:"";display:inline-block;width:32px;height:1px;background:currentColor}
 .film-study :is(section,article,div)[id]{scroll-margin-top:calc(var(--header-height) + 22px)}
 .film-study .crumbs,.film-study .study-end{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.film-study .crumbs{padding-block:19px;color:var(--text-muted)}
-.film-study .crumbs a,.film-study .study-end a{display:inline-flex;align-items:center;gap:11px;font-weight:500;font-size:.92rem;color:var(--ink);min-height:32px}
-.film-study .crumbs a:before,.film-study .study-end a:first-child:before{content:"←";font:1.18rem/1 var(--font-sans);color:var(--spot);transition:transform .3s}
-.film-study .crumbs a:hover:before,.film-study .study-end a:hover:before{transform:translateX(-4px)}
-.film-study .crumbs a:hover,.film-study .study-end a:hover{color:var(--text-main)}
+.film-study .crumbs{justify-content:flex-end;min-height:calc(44px + var(--return-inset) * 2);color:var(--text-muted);width:auto;margin-inline:var(--page-x)}
+.film-study .study-end a{display:inline-flex;align-items:center;gap:11px;font-weight:500;font-size:.92rem;color:var(--ink);min-height:32px}
+.film-study .study-end a:first-child:before{content:"←";font:1.18rem/1 var(--font-sans);color:var(--spot);transition:transform .3s}
+.film-study .study-end a:hover:before{transform:translateX(-4px)}
+.film-study .study-end a:hover{color:var(--text-main)}
 .film-study .study-end{border-top:1px solid var(--edge);margin-top:clamp(50px,7vw,105px);padding-top:24px}
 .film-study .study-end a:last-child{text-align:right}
 .film-study .study-end a:last-child:after{content:"→";font-size:1.2rem;color:var(--spot)}
@@ -55,7 +54,6 @@
     .film-study .study-nav a:first-child{padding-left:0}
 }
 @media(max-width:640px){
-    .film-study .crumbs{padding-block:9px}
     .film-study .crumbs .mono{font-size:.6rem;letter-spacing:.04em}
     .film-study .mono{font-size:.68rem}
     .film-study .study-nav a,.film-study .study-nav a+a{display:grid;grid-template-rows:auto 1fr;align-content:start;align-items:start;font-size:.84rem;gap:3px;padding:16px 0 16px 12px}

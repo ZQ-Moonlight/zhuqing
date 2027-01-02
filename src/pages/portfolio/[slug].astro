@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import DetroitTitle from "../../components/DetroitTitle.astro";
 import ClickToPlayBilibili from "../../components/ClickToPlayBilibili.astro";
 import { withBase } from "../../lib/paths";
 
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const isDetroitProcess = item.id === "ue-cinematics-pipeline";
 const { Content } = await render(item);
 const isGuangyingCase = item.id === "guangying-changqing";
 const archiveUrl = isGuangyingCase ? withBase("/blog/guangying-changqing-workflow/") : undefined;
@@ -110,12 +112,16 @@ const relatedAssetLinks =
     preloadImage={item.data.heroImage}
     structuredData={structuredData}
 >
-    <section class="case-detail-hero">
+    <section class:list={["case-detail-hero",{"detroit-process":isDetroitProcess}]}>
         <img src={heroImage} alt="" loading="eager" fetchpriority="high" />
         <div class="case-detail-hero__shade"></div>
         <div class="case-detail-hero__content" data-reveal>
-            <a class="case-back-link" href={withBase("/portfolio")} data-i18n-cn="返回作品集 / Works" data-i18n-en="Back to Works">返回作品集 / Works</a>
-            <span class="eyebrow">{item.data.category}</span>
+            {isDetroitProcess ? (
+                <a class="process-mark" href={withBase("/portfolio/detroit/")} aria-label="底特律 · 查看交互演示"
+                   data-aria-cn="底特律 · 查看交互演示" data-aria-en="Detroit · View the interactive showcase">
+                    <DetroitTitle edition="breakdown"/>
+                </a>
+            ) : <span class="eyebrow">{item.data.category}</span>}
             <h1>{item.data.title}</h1>
             {item.data.subtitle && <p class="subtitle">{item.data.subtitle}</p>}
             <p>{item.data.description}</p>
@@ -329,37 +335,6 @@ const relatedAssetLinks =
         padding: calc(var(--header-height) + 74px) var(--page-x) 10vh;
     }
 
-    .case-back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        width: fit-content;
-        margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 999px;
-        background: rgba(5, 5, 5, 0.54);
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        letter-spacing: 0.04em;
-        padding: 8px 13px;
-        text-decoration: none;
-        transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-    }
-
-    .case-back-link::before {
-        content: "\2190";
-        color: var(--accent);
-        font-size: 0.92rem;
-        line-height: 1;
-    }
-
-    .case-back-link:hover {
-        border-color: rgba(255, 94, 0, 0.58);
-        background: rgba(255, 94, 0, 0.2);
-        color: #fff;
-    }
-
     .case-detail-hero h1 {
         margin: 14px 0 12px;
         color: #fff;
@@ -367,6 +342,11 @@ const relatedAssetLinks =
         font-size: var(--title-article);
         line-height: 1.06;
         text-wrap: balance;
+    }
+    .process-mark{display:block;width:clamp(185px,24vw,320px);max-width:82%;margin:0 0 clamp(20px,3.4vh,42px)}
+    .process-mark:focus-visible{outline:2px solid #afdaff;outline-offset:7px}
+    .detroit-process .case-detail-hero__shade{
+        background:linear-gradient(0deg,#04081bd9,transparent 64%),linear-gradient(90deg,#060d26f7,#050b207d 68%,#04081726)
     }
 
     .case-detail-hero p {
@@ -414,12 +394,12 @@ const relatedAssetLinks =
         top: var(--header-height);
         z-index: 70;
         display: flex;
-        justify-content: center;
+        justify-content: safe center;
         gap: clamp(12px, 2.4vw, 26px);
         padding: 14px var(--page-x);
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
-        background: rgba(5, 5, 5, 0.82);
+        background: color-mix(in srgb, var(--bg-base) 90%, transparent);
         backdrop-filter: blur(14px);
         overflow-x: auto;
     }

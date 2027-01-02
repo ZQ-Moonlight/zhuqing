@@ -204,13 +204,18 @@ body:has(.br-study) .film-grain{display:none}
   .br-study .br-measure .br-readout{font-size:.85rem}
   html[lang=en] .br-reel{--cap:132px}
 }
-@media(max-width:510px){
+@media(max-width:596px){
   .br-index-label{display:none}
 }
-@media(max-width:390px){
+@media(max-width:476px){
   .br-deck .br-watch svg{display:none}
-  .br-study .br-cuts .mono{width:clamp(35px,11.1vw,45px)}
-  .br-deck{gap:12px}
+  .br-study .br-cuts .mono{width:clamp(31px,10.2vw,45px)}
+  .br-deck{gap:clamp(8px,2.7vw,12px);padding-inline:3.5vw}
+}
+@media(max-width:365px){
+  .br-deck .br-jump,.br-deck .br-watch{font-size:.8rem}
+  .br-deck{padding-inline:2.25vw;gap:7px}
+  .br-study .br-cuts .mono{width:9.6vw;font-size:.91rem}
 }
 @media(max-width:760px) and (max-height:740px){
   .br-reel{--deck:42px;--cap:102px;--bay:96px;--jog:18px;--gap:16px}
@@ -261,22 +266,9 @@ body:has(.br-study) .film-grain{display:none}
   }
   .br-inspect .br-measure{padding-inline:clamp(9px,3vw,18px);gap:6px}
 }
-@media(max-width:499px) and (max-height:740px) and (orientation:portrait){
-  :root:has(.br-study){--header-height:76px}
-  body:has(.br-study) .glass-header{gap:4px;padding-block:6px}
-}
-@media(min-width:500px) and (max-width:760px) and (orientation:portrait){
-  :root:has(.br-study){--header-height:48px}
-  body:has(.br-study) .glass-header{display:flex;gap:10px;padding:5px 3vw}
-  body:has(.br-study) .glass-header .nav-links{width:auto;gap:12px}
-}
-
 /* A short landscape viewport gets a three-row strip beside the image. */
 @media(min-width:520px) and (max-height:609px) and (orientation:landscape),
       (min-width:520px) and (max-width:760px) and (orientation:landscape){
-  :root:has(.br-study){--header-height:46px}
-  body:has(.br-study) .glass-header{display:flex;gap:10px;padding:4px 3.4vw}
-  body:has(.br-study) .glass-header .nav-links{width:auto;gap:14px}
   .br-reel{--width:min(1320px,96%);--cap:59px;--deck:38px;--jog:14px;--room:calc(100svh - var(--flag) - var(--deck) - var(--jog) - 10px)}
   .br-reel .br-pin{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,29%,310px);grid-template-areas:"monitor toolbox" "caption toolbox" "jog jog";grid-template-rows:minmax(0,1fr) var(--cap) var(--jog);height:calc(var(--room) + var(--jog));gap:0 14px}
   html[lang=en] .br-reel{--cap:65px}

@@ -1,5 +1,5 @@
 ---
-import WorkDate from "./WorkDate.astro";
+import WorkCaption from "./WorkCaption.astro";
 import { withBase } from "../lib/paths";
 
 const print = (name: string) => withBase("/media/portfolio/photobook/print/" + name + ".webp");
@@ -13,76 +13,45 @@ const views = [
     ["field-b", 883, 478, 208, 289]
 ] as const;
 ---
-<a data-cover="photobook" class="photo-entry" id="photobook" href={withBase("/portfolio/photobook/")} data-reveal>
-  <div class="title">
-    <WorkDate project="photobook" />
-    <h2 data-i18n-cn="黑白影像册" data-i18n-en="Photobook">黑白影像册</h2>
-    <p lang="en">Black <em>&amp;</em> White</p>
-    <span class="visit">
-      <span data-i18n-cn="翻阅影像册" data-i18n-en="Open book">翻阅影像册</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19 19 5M6 5h13v13"/></svg>
-    </span>
-  </div>
-  <div class="editions" aria-hidden="true">
-    <div class="cover">
-      <img width="300" height="284" loading="lazy" decoding="async" src={print("cover-300")}
-        srcset={print("cover-300") + " 300w," + print("cover-1140") + " 1140w"} sizes="(max-width: 700px) 25vw, min(17vw, 252px)" alt="" />
-      <svg viewBox="0 0 595.276 841.89" fill="currentColor">
-        <g font-family="Arial,sans-serif" font-size="28" letter-spacing="1">
-          <text x="54" y="633">B<tspan font-size="19">LACK</tspan></text><text x="54" y="659" font-size="20">&amp;</text>
-          <text x="54" y="685">W<tspan font-size="19">HITE</tspan></text>
-        </g>
-        <path d="M444 635h88" stroke="currentColor"/>
-        <g font-family="Times New Roman,serif" font-size="16"><text x="444" y="655">Photography</text><text x="444" y="674">by Zhu Qing</text><text x="444" y="774" font-size="12">2025</text></g>
-      </svg>
-    </div>
-    <div class="spread">
-      {views.map(([key,x,y,w,h]) => <img alt="" loading="lazy" decoding="async"
-        src={print(key+"-300")} style={{left:(x/1190.55*100)+"%",top:(y/841.89*100)+"%",width:(w/1190.55*100)+"%",height:(h/841.89*100)+"%"}}/>)}
-      <svg viewBox="0 0 1190.55 841.89" fill="currentColor" font-family="Times New Roman,serif">
-        <text x="633" y="405" font-size="10">19.　Frames</text>
-        <text x="650" y="419" font-size="8">All the images on this page are cut from</text>
-        <text x="650" y="429" font-size="8">a single photo.</text>
-        <path d="M36 421h30M1124 421h30" stroke="currentColor" stroke-width=".6"/>
-        <g text-anchor="middle" font-size="12">
-         <text x="51" y="411">26</text><text x="1139" y="411">27</text>
-         <text x="51" y="441">32</text><text x="1139" y="441">41</text>
-         <text x="675" y="819" font-size="22">27</text>
-        </g>
-      </svg>
+<a data-cover="photobook" class="photo-entry" id="photobook" href={withBase("/portfolio/photobook/")} data-reveal
+   aria-label="黑白影像册 · Black &amp; White" data-aria-cn="黑白影像册 · Black &amp; White" data-aria-en="Photobook">
+  <div class="paper">
+    <h2 lang="en">Black <em>&amp;</em> White</h2>
+    <div class="editions" aria-hidden="true">
+      <div class="cover">
+        <img width="300" height="284" loading="lazy" decoding="async" src={print("cover-300")}
+          srcset={print("cover-300") + " 300w," + print("cover-1140") + " 1140w"} sizes="(max-width: 700px) 25vw, min(17vw, 252px)" alt="" />
+      </div>
+      <div class="spread">
+        {views.map(([key,x,y,w,h]) => <img alt="" loading="lazy" decoding="async"
+          src={print(key+"-300")} style={{left:(x/1190.55*100)+"%",top:(y/841.89*100)+"%",width:(w/1190.55*100)+"%",height:(h/841.89*100)+"%"}}/>)}
+      </div>
     </div>
   </div>
+  <WorkCaption project="photobook" cn="黑白影像册" en="Photobook" />
 </a>
 <style>
- .photo-entry{display:grid;grid-template-columns:37% 59%;align-items:center;gap:4%;padding:1.85% 6%;background:#efeeeb;color:#242322;scroll-margin-top:calc(var(--header-height) + 24px);text-decoration:none;container-type:inline-size;--date-color:#635f59;border-radius:6px}
- .photo-entry .title{display:flex;flex-direction:column;align-items:flex-start}
- .photo-entry h2{font:500 clamp(17px,2cqw,28px)/1.2 "Songti SC","SimSun",serif;letter-spacing:.15em;margin:1.5em 0 .47em;color:inherit}
- .title p{font:400 6.2cqw/1 "Times New Roman",serif;letter-spacing:-.067em;white-space:nowrap;margin:0;color:inherit}
- .title em{font-size:.72em}
- .visit{font:clamp(13px,1.2cqw,17px) var(--font-sans);margin-top:2.7cqw;padding-bottom:.37em;border-bottom:1px solid;display:flex;align-items:center;gap:.8em}
- .visit svg{width:1.23em}
+ .photo-entry{display:block;scroll-margin-top:calc(var(--header-height) + 24px);text-decoration:none}
+ .paper{display:grid;grid-template-columns:37% 59%;align-items:center;gap:4%;padding:1.85% 6%;background:#efeeeb;color:#242322;container-type:inline-size;border-radius:var(--cover-radius)}
+ h2{font:400 6.2cqw/1 "Times New Roman",serif;letter-spacing:-.067em;white-space:nowrap;margin:0;color:inherit}
+ h2 em{font-size:.72em}
  .editions{display:grid;grid-template-columns:1fr 2fr;gap:4%;align-items:center}
  .editions>div{background:white;position:relative;box-shadow:0 0 0 1px #211c1610,0 2px 5px #211c1610,0 10px 28px #211c1612}
- .editions img,.editions svg{position:absolute;display:block;object-fit:cover;border-radius:0}
- .editions svg{inset:0;width:100%;height:100%}
+ .editions img{position:absolute;display:block;object-fit:cover;border-radius:0}
  .editions .cover{aspect-ratio:595.276/841.89}
  .cover img{inset:0 0 auto;width:100%;height:67.15%}
  .spread{aspect-ratio:1190.55/841.89}
  .photo-entry:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
  @media(prefers-reduced-motion:no-preference){
-    .editions>div,.visit svg{transition:transform .7s cubic-bezier(.18,.7,.21,1),box-shadow .7s ease}
+    .editions>div{transition:transform .7s cubic-bezier(.18,.7,.21,1),box-shadow .7s ease}
     .photo-entry[data-peek] .cover{transform:translate(-2%,-2.4%);box-shadow:0 15px 29px #211c1626}
     .photo-entry[data-peek] .spread{transform:translate(1.2%,1.6%)}
-    .photo-entry[data-peek] .visit svg{transform:translate(12%,-12%)}
     .photo-entry[data-peek] .spread img{animation:develop 1.1s ease}
     .photo-entry[data-peek] .spread img:nth-child(n+4){animation-delay:.13s}
     @keyframes develop{40%{opacity:.47}100%{opacity:1}}
  }
  @media(max-width:700px){
-    .photo-entry{display:flex;flex-direction:column;gap:7cqw;padding:6.5%;align-items:stretch}
-    .title{position:relative}
-    .photo-entry h2{font-size:20px;margin:.85em 0 .32em}
-    .title p{font-size:10.8cqw}
-    .visit{position:absolute;right:0;top:0;font-size:12px;margin:0}
+    .paper{display:flex;flex-direction:column;gap:7cqw;padding:7%;align-items:stretch}
+    h2{font-size:10.8cqw}
  }
 </style>

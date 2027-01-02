@@ -1,11 +1,10 @@
 ---
 import WorkArtwork from "../components/WorkArtwork.astro";
 import PhotoBookEntry from "../components/PhotoBookEntry.astro";
-import WorkDate from "../components/WorkDate.astro";
+import WorkCaption from "../components/WorkCaption.astro";
 import BladeTitle from "../components/BladeTitle.astro";
 import TongxinEntry from "../components/TongxinEntry.astro";
 import DetroitPair from "../components/DetroitPair.astro";
-import RubyCaption from "../components/RubyCaption.astro";
 import { dcpMedia, visageMedia } from "../lib/filmMedia";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClickToPlayBilibili from "../components/ClickToPlayBilibili.astro";
@@ -13,10 +12,9 @@ import { getReferenceGroups } from "../lib/contentArchive";
 import { withBase } from "../lib/paths";
 
 const shareDocs = (await getReferenceGroups()).find((group) => group.label === "分享资料")?.items ?? [];
-const shareDocCopy: Record<string, { titleEn: string; descriptionEn?: string }> = {
+const shareDocCopy: Record<string, { titleEn: string }> = {
     "DIT 快速入门手册 V1.1": {
         titleEn: "DIT Quick Start Guide V1.1",
-        descriptionEn: "A DIT workflow guide for on-set media management, transcoding, verification, backup, and data handoff.",
     },
 };
 const ditPath = "分享资料/DIT快速入门手册_V1.1.pdf";
@@ -26,64 +24,40 @@ const duboisAnaglyphUrl = "https://github.com/ZQ-Moonlight/dubois-anaglyph-conve
 const guangyingWorkflowUrl = withBase("/blog/guangying-changqing-workflow/");
 const reelItems = [
     {
-        titleCn: "银翼杀手2049 仿拍后期视效分解",
-        titleEn: "Blade Runner 2049 Inspired VFX Breakdown",
-        categoryCn: "VFX / Breakdown / Compositing",
-        categoryEn: "VFX / Breakdown / Compositing",
-        descriptionCn: "以《银翼杀手2049》的影像气质为参考，展示仿拍镜头的后期视效制作过程、画面氛围塑造与前后对比。",
-        descriptionEn: "A VFX breakdown for a Blade Runner 2049-inspired recreation, covering compositing, atmosphere, and before-after comparisons.",
+        titleCn: "银翼杀手 2049 · 视效分解",
+        titleEn: "Blade Runner 2049 · VFX breakdown",
         bvid: "BV1nZMg6XEDq",
         work: "blade" as const,
         cover: "slate" as const,
         page: 1,
-        poster: "/media/portfolio/blade-runner-2049/study/slate.webp",
-        duration: "P1",
-        tags: ["VFX", "Breakdown", "2049"],
+        poster: "/media/portfolio/blade-runner-2049/study/cover.webp",
     },
     {
-        titleCn: "Houdini 导入 UE 程序化破损练习过程",
+        titleCn: "Houdini 与 UE · 程序化破损",
         titleEn: "Houdini to UE Procedural Fracture Study",
-        categoryCn: "Houdini / Unreal Engine / Procedural",
-        categoryEn: "Houdini / Unreal Engine / Procedural",
-        descriptionCn: "记录 Houdini 程序化破损资产的制作思路，以及导入 Unreal Engine 后的材质、展示和镜头效果测试。",
-        descriptionEn: "A Houdini procedural fracture study brought into Unreal Engine, covering asset setup, materials, presentation, and shot tests.",
         bvid: "BV1nZMg6XEDq",
         work: "houdini" as const,
         cover: "fracture" as const,
         page: 2,
         poster: "/media/portfolio/reel-covers/houdini-ue-fracture.jpg",
-        duration: "P2",
-        tags: ["Houdini", "UE", "Procedural"],
     },
     {
-        titleCn: "《无物结同心》人物换脸 VFX",
+        titleCn: "无物结同心 · 人物换脸",
         titleEn: "无物结同心 · Face Replacement",
-        categoryCn: "VFX / Face Swap / Short Film",
-        categoryEn: "VFX / Face Swap / Short Film",
-        descriptionCn: "从吧台远景到下巴特写，拖动划像线，查看同一帧里的换脸与去痣。",
-        descriptionEn: "Follow the actor from the bar into close-up. Drag the wipe to compare face replacement and skin cleanup on matching frames.",
         bvid: "BV1nZMg6XEDq",
         work: "tongxin" as const,
         cover: "retouch" as const,
         page: 3,
         poster: "/media/portfolio/reel-covers/face-replacement-vfx.jpg",
-        duration: "P3",
-        tags: ["Face Swap", "VFX", "Compositing"],
     },
     {
-        titleCn: "DaVinci 调色练习 Reel",
+        titleCn: "DaVinci Resolve · 调色练习",
         titleEn: "DaVinci Resolve Color Grading Reel",
-        categoryCn: "Color Grading / DaVinci Resolve",
-        categoryEn: "Color Grading / DaVinci Resolve",
-        descriptionCn: "DaVinci Resolve 调色练习整理，包含不同画面风格、色彩倾向和影调控制的阶段性测试。",
-        descriptionEn: "A DaVinci Resolve color grading reel collecting style, color direction, and tonal-control studies.",
         bvid: "BV1nZMg6XEDq",
         work: "grading" as const,
         cover: "grading" as const,
         page: 4,
         poster: "/media/portfolio/reel-covers/davinci-color-reel.jpg",
-        duration: "P4",
-        tags: ["DaVinci", "Color", "Reel"],
     },
 ];
 const portfolioUrl = new URL(withBase("/portfolio/"), Astro.site ?? Astro.url.origin).toString();
@@ -125,223 +99,136 @@ const collectionStructuredData = {
 >
     <main class="page-shell portfolio-layout">
         <header class="portfolio-hero">
-            <h1 id="works-title"><span lang="zh-CN">作品</span> <i lang="en">Works</i></h1>
-            <nav class="works-index" aria-label="作品集目录" data-aria-cn="作品集目录" data-aria-en="Portfolio index">
-                <a href="#blade-runner" data-i18n-cn="视效解析" data-i18n-en="Breakdowns">视效解析</a>
-                <a href="#photobook" data-i18n-cn="摄影" data-i18n-en="Photography">摄影</a>
-                <a href="#reels" data-i18n-cn="影像练习" data-i18n-en="Reels">影像练习</a>
-                <a href="#tools" data-i18n-cn="工具" data-i18n-en="Tools">工具</a>
-                {shareDocs.length > 0 && <a href="#documents" data-i18n-cn="资料" data-i18n-en="Documents">资料</a>}
-            </nav>
+            <span class="eyebrow" data-i18n-cn="作品 / 流程 / 后期" data-i18n-en="Works / Pipeline / Post">作品 / 流程 / 后期</span>
+            <h1 id="works-title" data-i18n-cn="作品 Works" data-i18n-en="Works">作品 Works</h1>
+            <p data-i18n-cn="从摄影、游戏和交互叙事，到电影的视效、调色与放映。" data-i18n-en="From photography, games and interactive storytelling to visual effects, color grading and film projection.">从摄影、游戏和交互叙事，到电影的视效、调色与放映。</p>
         </header>
-
-        <section class="work-section" aria-labelledby="works-title">
+        <section class="work-section" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <h2 id="projects-title" data-i18n-cn="精选项目" data-i18n-en="Selected projects">精选项目</h2>
+            </div>
             <div class="work-grid">
                 <DetroitPair />
 
                 <article data-cover="blade" id="blade-runner" class="br-work" data-reveal>
-                    <a class="br-still" data-metal href={withBase("/portfolio/blade-runner-2049/")}>
+                    <a class="br-still" data-metal href={withBase("/portfolio/blade-runner-2049/")}
+                        aria-label="银翼杀手 2049 · 仿拍视效与调色" data-aria-cn="银翼杀手 2049 · 仿拍视效与调色" data-aria-en="Blade Runner 2049 · VFX and color grade">
                         <img src={withBase("/media/portfolio/blade-runner-2049/study/door.webp")} alt="" width="2048" height="858" loading="lazy" decoding="async" />
-                        <h2>
-                            <BladeTitle/>
-                            <span data-i18n-cn="VFX 解析 · 仿拍与调色" data-i18n-en="VFX Breakdown · Color Grade">VFX 解析 · 仿拍与调色</span>
-                        </h2>
+                        <h2><BladeTitle /></h2>
                     </a>
-                    <div class="card-info">
-                        <div class="br-chapters">
-                            <a href={withBase("/portfolio/blade-runner-2049/#doorway")} data-i18n-cn="门厅调色 ↗" data-i18n-en="Opening ↗">门厅调色 ↗</a>
-                            <a href={withBase("/portfolio/blade-runner-2049/#warp")} data-i18n-cn="人脸合成 ↗" data-i18n-en="Faces ↗">人脸合成 ↗</a>
-                            <a href="#blade-video" data-i18n-cn="完整视频 ↓" data-i18n-en="Video ↓">完整视频 ↓</a>
-                            <WorkDate project="blade" />
-                        </div>
-                    </div>
+                    <WorkCaption project="blade" cn="银翼杀手 2049 · 视效与调色" en="Blade Runner 2049 · VFX and color" />
                 </article>
 
                 <div class="work-row left-wide">
-                    <a href={withBase("/portfolio/puguang/")} class="project-card" data-cover="puguang" data-reveal>
+                    <a href={withBase("/portfolio/puguang/")} class="project-card" id="puguang" data-cover="puguang" data-reveal
+                        aria-label="扑光：今夜回家 · 独立游戏" data-aria-cn="扑光：今夜回家 · 独立游戏" data-aria-en="Puguang: Home Tonight · Indie game">
                         <div class="card-image">
-                            <img src={withBase("/media/portfolio/puguang/cover.webp")} alt="《扑光：今夜回家》正式宣传封面，提灯少女与飞蛾" width="1920" height="1080" loading="lazy" decoding="async" />
+                            <img src={withBase("/media/portfolio/puguang/cover.webp")} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
                             <WorkArtwork kind="puguang" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="独立游戏 / 玩法与关卡设计" data-i18n-en="Independent Game / Gameplay & Level Design">独立游戏 / 玩法与关卡设计</span>
-                                <WorkDate project="puguang" />
-                            </div>
-                            <h2 data-i18n-cn="《扑光：今夜回家》" data-i18n-en="Puguang: Home Tonight">《扑光：今夜回家》</h2>
-                            <p data-i18n-cn="《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。" data-i18n-en="A warm, light-guided puzzle game. Join Xiaoye, the garden's keeper, along twenty paths through the night, guiding lost moths home with lights and tools.">《扑光：今夜回家》是一款温暖的光影引导解谜游戏。你将与守候花园的小叶一起，走过二十段夜色中的小路，用灯光和道具引导迷路的绒蝶，寻找回家的方向。</p>
-                        </div>
+                        <WorkCaption project="puguang" cn="扑光：今夜回家" en="Puguang: Home Tonight" />
                     </a>
-
-                    <a href={withBase("/portfolio/metahuman")} class="project-card" data-cover="metahuman" data-reveal>
+                    <a href={withBase("/portfolio/metahuman")} class="project-card" id="metahuman" data-cover="metahuman" data-reveal
+                        aria-label="MetaHuman · 数字人光场" data-aria-cn="MetaHuman · 数字人光场" data-aria-en="MetaHuman · Light Stage">
                         <div class="card-image">
-                            <img src={withBase("/media/portfolio/metahuman/images/lightstage-article-cover.webp")} alt="MetaHuman and Light Stage workflow" loading="lazy" />
+                            <img src={withBase("/media/portfolio/metahuman/images/lightstage-article-cover.webp")} alt="" loading="lazy" decoding="async" />
                             <WorkArtwork kind="metahuman" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="数字人 / 工作流" data-i18n-en="Digital Human / Workflow">数字人 / 工作流</span>
-                                <WorkDate project="metahuman" />
-                            </div>
-                            <h2 data-i18n-cn="MetaHuman 与数字人光场流程" data-i18n-en="MetaHuman and Digital-Human Light-Stage Pipeline">MetaHuman 与数字人光场流程</h2>
-                            <p data-i18n-cn="研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。" data-i18n-en="Research into digital-human asset standards, facial and material workflows, and high-precision lighting capture for believable real-time characters.">研究数字人资产规范、表情/材质流程与高精度光照采集，探索实时数字人的视觉可信度边界。</p>
-                        </div>
+                        <WorkCaption project="metahuman" cn="MetaHuman · 数字人光场" en="MetaHuman · Light Stage" />
                     </a>
                 </div>
 
                 <PhotoBookEntry />
 
                 <div class="work-row right-wide">
-                    <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-cover="visage" data-reveal>
+                    <a id="visage-gallery" class="project-card story-card" href={withBase("/portfolio/visage-gallery/")} data-cover="visage" data-reveal
+                        aria-label="奈亚的橱窗 · 视效合成" data-aria-cn="奈亚的橱窗 · 视效合成" data-aria-en="The Visage Gallery · Compositing">
                         <div class="card-image broadcast-cover">
                             <img src={visageMedia("livestream-4109.webp")}
                                 srcset={visageMedia("livestream-4109-sm.webp") + " 832w, " + visageMedia("livestream-4109.webp") + " 1600w"}
-                                sizes="(max-width: 900px) 91vw, (max-width: 1420px) 48vw, 660px"
-                                alt="戴粉色假发的主播托着下巴，弹幕和礼物沿直播窗口两侧出现" width="1600" height="1200" loading="lazy" decoding="async" />
+                                sizes="(max-width: 900px) 91vw, (max-width: 1420px) 38vw, 515px"
+                                alt="" width="1600" height="1200" loading="lazy" decoding="async" />
                             <WorkArtwork kind="visage" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="短片 / 视效合成" data-i18n-en="Short Film / VFX Breakdown">短片 / 视效合成</span>
-                                <WorkDate project="visage" />
-                            </div>
-                            <h2 data-i18n-cn="《奈亚的橱窗》视效解析" data-i18n-en="The Visage Gallery · VFX Breakdown">《奈亚的橱窗》视效解析</h2>
-                            <p data-i18n-cn="搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。" data-i18n-en="Building a fictional livestream, wrapping comments around a mirror and replacing a moving phone screen.">搭一间虚构的直播间，让评论绕过镜框，再把一段视频放进手持手机的屏幕。</p>
-                        </div>
+                        <WorkCaption project="visage" cn="奈亚的橱窗 · 视效合成" en="The Visage Gallery · Compositing" />
                     </a>
-
                     <article class="tongxin-work">
                         <TongxinEntry />
-                        <div class="br-chapters">
-                            <a href={withBase("/portfolio/tongxin/#study")} data-i18n-cn="人物换脸 ↗" data-i18n-en="Faces ↗">人物换脸 ↗</a>
-                            <a href={withBase("/portfolio/tongxin/#retouch")} data-i18n-cn="去痣 ↗" data-i18n-en="Retouch ↗">去痣 ↗</a>
-                            <a href="#tongxin-video" data-i18n-cn="完整视频 ↓" data-i18n-en="Video ↓">完整视频 ↓</a>
-                            <WorkDate project="tongxin" />
-                        </div>
+                        <WorkCaption project="tongxin" cn="无物结同心 · 人物换脸与去痣" en="无物结同心 · Face replacement and skin cleanup" />
                     </article>
                 </div>
 
-                <a href={withBase("/portfolio/space-previs/")} class="project-card space-work" data-cover="space" data-reveal>
+                <a href={withBase("/portfolio/space-previs/")} class="project-card space-work" id="space-previs" data-cover="space" data-reveal
+                    aria-label="星际险境 · 分镜与预演" data-aria-cn="星际险境 · 分镜与预演" data-aria-en="Peril in Space · Previsualization">
                     <div class="card-image">
-                        <img src={withBase("/media/portfolio/space-previs/black-hole-poster.webp")} alt="行星弧面后方的黑洞与玫红色吸积盘" width="1920" height="804" loading="lazy" decoding="async" />
+                        <img src={withBase("/media/portfolio/space-previs/black-hole-poster.webp")} alt="" width="1920" height="804" loading="lazy" decoding="async" />
                         <WorkArtwork kind="space" />
                     </div>
-                    <div class="card-info">
-                        <div class="work-meta">
-                            <span class="category" data-i18n-cn="分镜设计 / 镜头试制" data-i18n-en="Storyboarding / Shot Tests">分镜设计 / 镜头试制</span>
-                            <WorkDate project="space" />
-                        </div>
-                        <h2 data-i18n-cn="《星际险境》" data-i18n-en="Peril in Space">《星际险境》</h2>
-                    </div>
+                    <WorkCaption project="space" cn="星际险境 · 分镜与预演" en="Peril in Space · Previsualization" />
                 </a>
 
                 <div class="work-row">
-                    <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-cover="dcp" data-reveal>
-                        <div class="card-image ruby-cover">
-                            <img src={dcpMedia("ruby-278.webp")} alt="《新世纪福音战士》片头的日文竖排注音练习" width="912" height="684" loading="lazy" decoding="async" />
-                            <RubyCaption cue={1}/>
+                    <a id="festival-dcp" class="project-card story-card" href={withBase("/portfolio/festival-dcp/")} data-cover="dcp" data-reveal
+                        aria-label="DCP 放映测试 · 日语竖排字幕" data-aria-cn="DCP 放映测试 · 日语竖排字幕" data-aria-en="DCP projection test · Japanese subtitles">
+                        <div class="card-image">
+                            <img src={dcpMedia("ruby-278.webp")} alt="" width="912" height="684" loading="lazy" decoding="async" />
                             <WorkArtwork kind="dcp" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="数字影院 / 外挂字幕" data-i18n-en="Digital Cinema / Timed Text">数字影院 / 外挂字幕</span>
-                                <WorkDate project="dcp" />
-                            </div>
-                            <h2 data-i18n-cn="从 XML 到银幕 · DCP 放映测试" data-i18n-en="From XML to the Screen · DCP Projection Test">从 XML 到银幕 · DCP 放映测试</h2>
-                            <p data-i18n-cn="用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。" data-i18n-en="Explore vertical Japanese and ruby text in the Evangelion opening, then see my separate Barco projection test in C329.">用《新世纪福音战士》片头拆解日文竖排和 Ruby 注音，再看我在 C329 用 Barco 投影机做的放映测试。</p>
-                        </div>
+                        <WorkCaption project="dcp" cn="DCP 放映测试 · 日语竖排字幕" en="DCP projection test · Japanese subtitles" />
                     </a>
-
-                    <a href={withBase("/portfolio/ndisplay")} class="project-card" data-cover="ndisplay" data-reveal>
+                    <a href={withBase("/portfolio/ndisplay")} class="project-card" id="ndisplay" data-cover="ndisplay" data-reveal
+                        aria-label="nDisplay · 虚拟拍摄" data-aria-cn="nDisplay · 虚拟拍摄" data-aria-en="nDisplay · Virtual production">
                         <div class="card-image">
-                            <img src={withBase("/media/portfolio/ndisplay/images/cover.webp")} alt="nDisplay ICVFX LED volume workflow" loading="lazy" />
+                            <img src={withBase("/media/portfolio/ndisplay/images/cover.webp")} alt="" loading="lazy" decoding="async" />
                             <WorkArtwork kind="ndisplay" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="nDisplay / ICVFX / 虚拟拍摄" data-i18n-en="nDisplay / ICVFX / Virtual Production">nDisplay / ICVFX / 虚拟拍摄</span>
-                                <WorkDate project="ndisplay" />
-                            </div>
-                            <h2 data-i18n-cn="nDisplay 虚拟拍摄主摄影系统构建" data-i18n-en="nDisplay Virtual-Production Camera System">nDisplay 虚拟拍摄主摄影系统构建</h2>
-                            <p data-i18n-cn="围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。" data-i18n-en="An ICVFX workflow organized around LED volumes, nDisplay configuration, real-time playback, and main-camera viewpoint management.">围绕 LED 背景墙、nDisplay 配置、实时内容播放与主摄影机视角管理，整理 ICVFX 现场拍摄流程。</p>
-                        </div>
+                        <WorkCaption project="ndisplay" cn="nDisplay · 虚拟拍摄" en="nDisplay · Virtual production" />
                     </a>
                 </div>
-
                 <div class="work-row">
-                    <a href={withBase("/portfolio/guangying-changqing")} class="project-card" data-cover="evergreen" data-reveal>
+                    <a href={withBase("/portfolio/guangying-changqing")} class="project-card" id="guangying-changqing" data-cover="evergreen" data-reveal
+                        aria-label="光影长青 · 数字人短片" data-aria-cn="光影长青 · 数字人短片" data-aria-en="Evergreen · Digital human short">
                         <div class="card-image">
-                            <img src={withBase("/media/portfolio/guangying-changqing/images/still.webp")} alt="Light and Shadow Changqing digital image work" loading="lazy" />
+                            <img src={withBase("/media/portfolio/guangying-changqing/images/still.webp")} alt="" loading="lazy" decoding="async" />
                             <WorkArtwork kind="evergreen" />
                         </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="数字人 / 高斯泼溅 / 叙事短片" data-i18n-en="Digital Human / Gaussian Splatting / Narrative Film">数字人 / 高斯泼溅 / 叙事短片</span>
-                                <WorkDate project="evergreen" />
-                            </div>
-                            <h2 data-i18n-cn="《光影长青》" data-i18n-en="Light and Shadow, Evergreen">《光影长青》</h2>
-                            <p data-i18n-cn="结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。" data-i18n-en="A time-spanning visual dialogue combining MetaHuman digital humans, Gaussian Splatting campus reconstruction, and humanistic narrative design.">结合 MetaHuman 数字人、高斯泼溅校园场景重建与人文叙事，完成一段跨越时空的影像对话。</p>
-                        </div>
+                        <WorkCaption project="evergreen" cn="光影长青" en="Evergreen" />
                     </a>
-
-                    <article class="project-card project-card--summary" data-cover="brand" data-reveal>
-                        <div class="card-image">
-                            <span class="card-status" data-i18n-cn="项目简述" data-i18n-en="Brief">项目简述</span>
-                            <img src={withBase("/media/portfolio/post-production/images/brand-post-cover.webp")} alt="Post-production and color grading work" loading="lazy" />
-                            <WorkArtwork kind="brand" />
-                        </div>
-                        <div class="card-info">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn="后期 / 剪辑 / 调色" data-i18n-en="Post / Editing / Color">后期 / 剪辑 / 调色</span>
-                                <WorkDate project="brand" />
-                            </div>
-                            <h2 data-i18n-cn="商业与品牌后期合作" data-i18n-en="Commercial and Brand Post-Production">商业与品牌后期合作</h2>
-                            <p data-i18n-cn="参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。" data-i18n-en="Editing, color grading, and visual packaging for short-form and commercial projects, with DaVinci Resolve as the core finishing tool.">参与短片剪辑、调色和影像包装，熟练使用 DaVinci Resolve。合作对象包括小红书、国家地理等品牌内容。</p>
-                        </div>
-                    </article>
+                    <details class="project-card project-card--summary" data-cover="brand" data-reveal>
+                        <summary aria-label="商业与品牌后期合作 · 查看简介" data-aria-cn="商业与品牌后期合作 · 查看简介" data-aria-en="Commercial post-production · Read overview">
+                            <span class="card-image">
+                                <img src={withBase("/media/portfolio/post-production/images/brand-post-cover.webp")} alt="" loading="lazy" decoding="async" />
+                                <WorkArtwork kind="brand" />
+                            </span>
+                            <WorkCaption project="brand" cn="商业与品牌后期合作" en="Commercial post-production" />
+                        </summary>
+                        <p data-i18n-cn="参与国家地理、小红书等品牌内容的剪辑、调色与包装。" data-i18n-en="Editing, color grading and motion graphics for projects including National Geographic and Xiaohongshu.">参与国家地理、小红书等品牌内容的剪辑、调色与包装。</p>
+                    </details>
                 </div>
             </div>
-
         </section>
 
         <section id="reels" class="work-section reel-hub" aria-labelledby="reel-hub-title">
             <div class="section-heading" data-reveal>
                 <h2 id="reel-hub-title" data-i18n-cn="影像练习" data-i18n-en="Reels">影像练习</h2>
             </div>
-
             <div class="reel-showcase">
                 {reelItems.map((reel) => (
                     <article id={reel.page===1?"blade-video":reel.page===3?"tongxin-video":undefined} class="reel-card" data-cover={reel.cover} data-reveal>
                         <div class="reel-card__player">
-                            <ClickToPlayBilibili
-                                bvid={reel.bvid}
-                                page={reel.page}
-                                title={reel.titleCn}
-                                poster={reel.poster}
-                                eyebrow={`Bilibili ${reel.duration}`}
-                                heading={reel.titleCn}
-                                compact
-                            >
+                            <ClickToPlayBilibili bvid={reel.bvid} page={reel.page} title={reel.titleCn} poster={reel.poster} compact>
                                 <WorkArtwork kind={reel.cover} slot="poster" />
                             </ClickToPlayBilibili>
                         </div>
-                        <div class="reel-card__body">
-                            <div class="work-meta">
-                                <span class="category" data-i18n-cn={reel.categoryCn} data-i18n-en={reel.categoryEn}>{reel.categoryCn}</span>
-                                <WorkDate project={reel.work} />
-                            </div>
-                            <h3 data-i18n-cn={reel.titleCn} data-i18n-en={reel.titleEn}>{reel.titleCn}</h3>
-                            <p data-i18n-cn={reel.descriptionCn} data-i18n-en={reel.descriptionEn}>{reel.descriptionCn}</p>
-                            <div class="reel-card__meta">
-                                <span>{reel.duration}</span>
-                                {reel.tags.map((tag) => <em>{tag}</em>)}
-                            </div>
-                            {reel.page === 3 && <a class="br-reel-link" href={withBase("/portfolio/tongxin/")} data-i18n-cn="查看换脸与去痣分解 ↗" data-i18n-en="Explore the face replacement and cleanup ↗">查看换脸与去痣分解 ↗</a>}
-                            {reel.page === 1 && <a class="br-reel-link" href={withBase("/portfolio/blade-runner-2049/")} data-i18n-cn="查看视效与调色分解 ↗" data-i18n-en="Explore the interactive breakdown ↗">查看视效与调色分解 ↗</a>}
-                            <a class="reel-card__link" data-i18n-cn="在 Bilibili 打开" data-i18n-en="Open on Bilibili" href={`https://www.bilibili.com/video/${reel.bvid}/?p=${reel.page}`} target="_blank" rel="noreferrer">
-                                在 Bilibili 打开
+                        <WorkCaption project={reel.work} cn={reel.titleCn} en={reel.titleEn}>
+                            <a class="reel-card__link" href={"https://www.bilibili.com/video/"+reel.bvid+"/?p="+reel.page}
+                                target="_blank" rel="noreferrer" aria-label={"在 Bilibili 打开《"+reel.titleCn+"》"}
+                                data-aria-cn={"在 Bilibili 打开《"+reel.titleCn+"》"} data-aria-en={"Open on Bilibili · "+reel.titleEn}>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                                    <path d="M5 19 19 5M6 5h13v13" />
+                                </svg>
                             </a>
-                        </div>
+                        </WorkCaption>
                     </article>
                 ))}
             </div>
@@ -349,34 +236,20 @@ const collectionStructuredData = {
 
         <section id="tools" class="work-section tools-section" aria-labelledby="tools-title">
             <div class="section-heading" data-reveal>
-                <h2 id="tools-title" data-i18n-cn="实用小工具" data-i18n-en="Practical Tools">实用小工具</h2>
+                <h2 id="tools-title" data-i18n-cn="工具" data-i18n-en="Tools">工具</h2>
             </div>
-
             <div class="tool-grid">
                 <article data-cover="stereo" class="tool-card" data-reveal>
-                    <a class="tool-preview" href={stereoCalculatorUrl} target="_blank" rel="noreferrer" aria-label="Stereoscopic 3D Camera Base Calculator">
+                    <a class="tool-preview" href={stereoCalculatorUrl} target="_blank" rel="noreferrer" aria-label="立体摄影基线计算器" data-aria-cn="立体摄影基线计算器" data-aria-en="Stereoscopic 3D Camera Base Calculator">
                         <WorkArtwork kind="stereo" />
                     </a>
-                    <div class="tool-info">
-                        <div class="tool-title">
-                            <WorkDate project="stereo" />
-                            <h3>Stereoscopic 3D Camera Base Calculator</h3>
-                        </div>
-                        <a class="tool-button" href={stereoCalculatorUrl} target="_blank" rel="noreferrer" data-i18n-cn="打开网页" data-i18n-en="Open Tool">打开网页</a>
-                    </div>
+                    <WorkCaption project="stereo" cn="立体摄影基线计算器" en="Stereoscopic 3D Camera Base Calculator" />
                 </article>
-
                 <article data-cover="dubois" class="tool-card" data-reveal>
-                    <a class="tool-preview anaglyph-preview" href={duboisAnaglyphUrl} target="_blank" rel="noreferrer" aria-label="Dubois Anaglyph Converter">
+                    <a class="tool-preview anaglyph-preview" href={duboisAnaglyphUrl} target="_blank" rel="noreferrer" aria-label="Dubois 红青转换器" data-aria-cn="Dubois 红青转换器" data-aria-en="Dubois Anaglyph Converter">
                         <WorkArtwork kind="dubois" />
                     </a>
-                    <div class="tool-info">
-                        <div class="tool-title">
-                            <WorkDate project="dubois" />
-                            <h3>ZQ-Moonlight/dubois-anaglyph-converter</h3>
-                        </div>
-                        <a class="tool-button" href={duboisAnaglyphUrl} target="_blank" rel="noreferrer" data-i18n-cn="打开网页" data-i18n-en="Open Repository">打开网页</a>
-                    </div>
+                    <WorkCaption project="dubois" cn="Dubois 红青转换器" en="Dubois Anaglyph Converter" />
                 </article>
             </div>
         </section>
@@ -384,28 +257,17 @@ const collectionStructuredData = {
         {shareDocs.length > 0 && (
             <section id="documents" class="work-section reel-section" aria-labelledby="reel-title">
                 <div class="section-heading" data-reveal>
-                    <h2 id="reel-title" data-i18n-cn="分享资料" data-i18n-en="Shared Documents">分享资料</h2>
+                    <h2 id="reel-title" data-i18n-cn="资料" data-i18n-en="Documents">资料</h2>
                 </div>
-
                 <div class="reel-list">
                     {shareDocs.map((item) => (
-                        <a class="reel-item" data-cover={item.path === ditPath ? "dit" : undefined} href={item.href} target="_blank" rel="noreferrer" data-reveal>
-                            {item.path === ditPath ? (
-                                <span class="manual-cover"><WorkArtwork kind="dit" /></span>
-                            ) : <span class="file-chip">{item.kind}</span>}
-                            <span class="reel-item__main">
-                                <strong data-i18n-cn={item.title} data-i18n-en={getShareDocCopy(item.title).titleEn}>{item.title}</strong>
-                                {item.description && (
-                                    <small data-i18n-cn={item.description} data-i18n-en={getShareDocCopy(item.title).descriptionEn ?? item.description}>{item.description}</small>
-                                )}
-                                <span class="reel-meta">
-                                    {item.path === ditPath && <WorkDate project="dit" />}
-                                    <span>{item.kind} · {item.sizeLabel}</span>
-                                </span>
-                                <span class="reel-tags">
-                                    {item.tags.map((tag) => <em>{tag}</em>)}
-                                </span>
-                            </span>
+                        <a class="reel-item" data-cover={item.path===ditPath?"dit":undefined} href={item.href} target="_blank" rel="noreferrer" data-reveal>
+                            <div class="document-row">
+                                {item.path===ditPath && <span class="manual-cover"><WorkArtwork kind="dit" /></span>}
+                                <span class="document-title" data-i18n-cn={item.title} data-i18n-en={getShareDocCopy(item.title).titleEn}>{item.title}</span>
+                                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                            </div>
+                            <WorkCaption project={item.path===ditPath?"dit":undefined} cn={item.kind+" · "+item.sizeLabel} en={item.kind+" · "+item.sizeLabel} />
                         </a>
                     ))}
                 </div>
@@ -420,483 +282,121 @@ const collectionStructuredData = {
 </BaseLayout>
 
 <style>
-    .portfolio-layout { max-width:1420px; padding-top: calc(var(--header-height) + clamp(25px,3vw,46px)); }
+    .portfolio-layout {
+        --cover-radius: 6px;
+        --work-gap: clamp(24px, 2.6vw, 38px);
+        --row-gap: clamp(38px, 4.6vw, 72px);
+        max-width:1420px;
+        padding-top:calc(var(--header-height) + clamp(26px, 3.5vw, 54px));
+    }
     .portfolio-hero {
-        display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;
-        gap:12px 28px; margin:0 0 clamp(16px,2vw,25px);
+        width:min(820px,100%);
+        margin-bottom:clamp(58px,6.3vw,100px);
     }
     .portfolio-hero h1 {
-        margin:0; color:var(--text-main); font:600 clamp(2.15rem,4.2vw,3.85rem)/1.1 var(--font-display);
+        margin:12px 0 18px;
+        color:var(--text-main);
+        font:660 var(--title-page)/1.06 var(--font-display);
+        text-wrap:balance;
     }
-    .portfolio-hero h1 i {
-        font:italic 400 .74em/1 Georgia,"Times New Roman",serif;
-        color:var(--text-muted); letter-spacing:-.03em;
+    .portfolio-hero p {
+        margin:0;
+        color:var(--text-muted);
+        font-size:var(--text-lead);
+        line-height:1.78;
+        text-wrap:balance;
     }
-    :global(html[lang="en"]) .portfolio-hero h1 span { display:none }
-    :global(html[lang="en"]) .portfolio-hero h1 i { color:inherit; font:inherit }
-    .works-index { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px clamp(15px,2.7vw,36px) }
-    .works-index a {
-        display:inline-flex; align-items:center; min-height:38px; color:var(--text-muted);
-        font-size:.92rem; text-decoration:none; transition:color .18s;
-    }
-    .works-index a::after { content:"↘";font:1em/1 var(--font-mono);margin-left:7px;color:var(--accent) }
-    .works-index a:is(:hover,:focus-visible) { color:var(--text-main) }
-    .work-section[id] { scroll-margin-top:calc(var(--header-height) + 24px) }
-    @media(max-width:680px) {
-        .portfolio-hero { display:block; margin-bottom:12px }
-        .works-index { margin-top:12px;justify-content:flex-start;gap:4px 16px }
-        .works-index a { font-size:.84rem }
-        .works-index a::after { margin-left:4px }
-    }
-    @media(max-width:480px) {
-        .works-index { justify-content:space-between; column-gap:6px; }
-        .works-index a::after { display:none; }
-        .reel-showcase .reel-card__body { padding:16px; }
-    }
-
-    .work-section {
-        margin-bottom: clamp(58px, 7vw, 96px);
-    }
-
-    .reel-section {
-        margin-top: 22px;
-    }
-
+    .portfolio-layout :is(a,summary,button,input):focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+    .portfolio-layout :global([data-cover]:focus-visible),
+    .portfolio-layout :global([data-cover]:has(:focus-visible)),
+    .portfolio-layout :global(.pair:has(:focus-visible)),
+    .portfolio-layout :global(.tongxin-work:has(:focus-visible)) {--year-alpha:.82}
+    .work-section {margin-bottom:clamp(60px,7vw,108px)}
+    .portfolio-layout [id]{scroll-margin-top:calc(var(--header-height) + 20px)}
+    .section-heading {margin-bottom:clamp(22px,2.2vw,34px)}
     .work-grid {
-        --work-gap: clamp(24px, 2.6vw, 38px);
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: clamp(32px, 4vw, 54px);
-        container-type: inline-size;
+        display:grid; grid-template-columns:minmax(0,1fr); gap:var(--row-gap);
+        container-type:inline-size;
+        --cover-height:calc((100cqw + var(--work-gap)) * 3.5 / 12 - var(--work-gap));
     }
-
-    .work-row {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--work-gap);
+    .work-row,.tool-grid,.reel-showcase,.reel-list {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:var(--row-gap) var(--work-gap);
     }
-
-    .work-row > *, .tool-card { min-width: 0; }
-    .tool-card { align-content:start; }
-    .tool-card .tool-preview { display:block; }
-    .tool-card .tool-preview:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-    .work-meta {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 4px 16px;
-        margin-bottom: 8px;
+    .work-row > *,.tool-card,.reel-card,.reel-item{min-width:0;align-self:start}
+    .portfolio-layout :is(.project-card,.reel-item,.br-still,.tool-preview){display:block;color:inherit;text-decoration:none}
+    .card-image,.br-still,.tool-preview,.reel-card__player {
+        display:block; width:100%; position:relative; overflow:hidden;
+        background:#0b1014; aspect-ratio:16 / 9; border-radius:var(--cover-radius);
     }
-    .reel-card__body .work-meta { margin-bottom: 0; }
-    .br-work { scroll-margin-top: calc(var(--header-height) + 30px); }
-    .space-work .card-image { aspect-ratio: 3.06; }
-    .space-work .card-image img { object-position: 50% 46%; filter: none; }
-    .space-work .work-meta { margin-bottom: 6px; }
-    .tool-title { display: grid; gap: 6px; min-width:0; }
-    .tool-title h3 { overflow-wrap: anywhere; }
-    .manual-cover {
-        display: block; position: relative; width: clamp(48px,6vw,78px);
-        aspect-ratio: .72; border-radius: 2px; overflow: hidden;
-        box-shadow: 2px 2px 0 #938f83, 3px 3px 0 #373532;
+    .card-image img,.br-still img {display:block;width:100%;height:100%;object-fit:cover}
+    .card-image img {filter:brightness(.9) saturate(.96)}
+    .project-card:is([data-cover="puguang"],.space-work,.story-card) .card-image > img {filter:none}
+    .project-card[data-cover="brand"] .card-image > img {filter:brightness(.94)}
+    .space-work .card-image img {object-position:50% 46%}
+    .broadcast-cover img {object-position:50% 42%}
+    .br-still {isolation:isolate;container-type:inline-size;aspect-ratio:2048 / 858}
+    .br-still img {object-position:center 38%}
+    .br-still:after {
+        content:""; position:absolute; inset:0;
+        background:linear-gradient(90deg,#010c12ba,#07111884 30%,transparent 53%);z-index:1
     }
-    @media(max-width:480px) {
-        .reel-section .reel-item { padding:14px; column-gap:13px; }
+    .br-still h2 {
+        position:absolute;left:6.5%;width:32%;top:50%;
+        transform:translateY(-50%);margin:0;z-index:2;color:#f1f6f4
     }
-
-    /* Both images meet the same baseline, including in the two asymmetrical rows. */
-    @media (min-width: 901px) {
-        .work-row.left-wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-        .work-row.right-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-        .work-row {
-            --cover-height: calc((100cqw + var(--work-gap)) * 3.5 / 12 - var(--work-gap));
-        }
-        .work-row .card-image { height: var(--cover-height); aspect-ratio: auto; }
-        .br-work .br-still { height: calc((100cqw + var(--work-gap)) * 3.5 / 12 - var(--work-gap)); }
-        .space-work .card-image { height: calc((100cqw + var(--work-gap)) * 4 / 12 - var(--work-gap)); aspect-ratio:auto; }
-        .br-work .br-still img { height: 100%; object-fit: cover; object-position: center 38%; }
-        .broadcast-cover img { object-position: 50% 42%; }
-    }
-
-    @media (max-width: 900px) {
-        .work-row { grid-template-columns: minmax(0,1fr); gap: inherit; }
-        .story-card .broadcast-cover { aspect-ratio: 4 / 3; }
-        .space-work .card-image { aspect-ratio: 1920 / 804; }
-    }
-
-    .br-still{position:relative;display:block;overflow:hidden;border-radius:6px;isolation:isolate;container-type:inline-size;background:#091215}
-    .br-still img{display:block;width:100%}
-    .br-still:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#010c12ba,#07111884 30%,transparent 53%),linear-gradient(0deg,#0003,transparent 25%);z-index:1}
-    .br-still h2{position:absolute;left:6%;width:34%;top:51%;transform:translateY(-50%);margin:0;text-align:center;z-index:2;color:#f1f6f4}
-    .br-still h2>span:last-child{display:block;margin-top:2cqw;font:500 clamp(.68rem,1.35cqw,1.2rem)/1.45 var(--font-mono);letter-spacing:.22em}
-    @media(max-width:660px){
-        .br-still img{aspect-ratio:1.52;object-fit:cover;object-position:26% 50%}
-        .br-still h2{width:48%;left:4%}
-        .br-still h2>span:last-child{margin-top:4cqw;font-size:2.7cqw;letter-spacing:.08em}
-    }
-    #blade-video,#tongxin-video{scroll-margin-top:calc(var(--header-height) + 22px)}
-    #blade-video :global(.bilibili-embed-player__poster img){object-fit:contain;filter:none;background:#060d10}
-
-    .br-chapters{display:flex;align-items:baseline;margin-top:10px;flex-wrap:wrap;column-gap:clamp(12px,2.2vw,24px)}
-    .br-chapters :global(.work-date){margin-inline-start:auto}
-    .br-chapters a,.br-reel-link{color:var(--text-main);font-size:clamp(.82rem,2.55vw,.93rem);text-underline-offset:6px;line-height:2.7}
-    .br-chapters a:hover,.br-reel-link:hover{color:var(--accent)}
-
-    .project-card {
-        display: block;
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .tool-card {
-        display: grid;
-        gap: 20px;
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .card-image {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        margin-bottom: 20px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: #111;
-    }
-
-    .card-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: brightness(.86) saturate(.94);
-        transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 260ms ease;
-    }
-
-    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-        .project-card:hover .card-image > img { filter: brightness(1) saturate(1); }
-    }
-    .project-card[data-cover="puguang"] .card-image > img { filter:none; }
-    .project-card[data-cover="brand"] .card-image > img { filter:brightness(.94); }
-    .project-card:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
-
-    .category {
-        display: block;
-        color: var(--accent);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 760;
-        letter-spacing: var(--tracking-kicker);
-        text-transform: uppercase;
-    }
-
-    .card-info h2 {
-        margin: 0 0 10px;
-        color: var(--text-main);
-        font-family: var(--font-display);
-        font-size: var(--title-card);
-        line-height: 1.32;
-    }
-
-    .story-card {scroll-margin-top:calc(var(--header-height) + 22px)}
-    .story-card .card-image {container-type:inline-size;background:#0b101d}
-    .story-card .card-image img {filter:none}
-    .ruby-cover {--cue-size:4.85cqw}
-
-    .card-status {
-        z-index: 2;
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 999px;
-        background: rgba(5, 5, 5, 0.68);
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        padding: 6px 9px;
-        text-transform: uppercase;
-    }
-
-    .card-info p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    .tools-section {
-        margin-top: 10px;
-    }
-
-    .tool-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(28px, 4vw, 44px);
-    }
-
-    .tool-info {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-    }
-
-    .tool-info h3 {
-        margin: 0;
-        color: var(--text-main);
-        font-family: var(--font-display);
-        font-size: var(--title-card);
-        line-height: 1.32;
-    }
-
-    .tool-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 38px;
-        border: 1px solid rgba(255, 94, 0, 0.52);
-        border-radius: 4px;
-        background: rgba(255, 94, 0, 0.1);
-        color: var(--text-main);
-        font-size: 0.86rem;
-        font-weight: 760;
-        line-height: 1;
-        padding: 10px 14px;
-        text-decoration: none;
-        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-    }
-
-    .tool-button:hover,
-    .tool-button:focus-visible {
-        border-color: var(--accent);
-        background: rgba(255, 94, 0, 0.22);
-        transform: translateY(-1px);
-    }
-
-    .tool-button:focus-visible {
-        outline: 2px solid rgba(255, 94, 0, 0.42);
-        outline-offset: 3px;
-    }
-
-    .tool-preview {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        margin-bottom: 0;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        display: grid;
-        place-items: center;
-        padding: 0;
-        background:
-            linear-gradient(135deg, rgba(0, 240, 255, 0.14), transparent 46%),
-            radial-gradient(circle at 78% 22%, rgba(255, 94, 0, 0.22), transparent 14rem),
-            #0b0f12;
-    }
-
-    .anaglyph-preview {
-        background: radial-gradient(ellipse at 25% 56%, #42111d, transparent 54%),
-                    radial-gradient(ellipse at 76% 34%, #073748, transparent 58%), #090d16;
-    }
-
-    .reel-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(18px, 3vw, 28px);
-    }
-
-    .reel-showcase {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(18px, 3vw, 28px);
-    }
-
-    .reel-card {
-        display: grid;
-        grid-template-rows: auto 1fr;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--bg-panel);
-        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-    }
-
-    .reel-card:hover {
-        border-color: rgba(255, 94, 0, 0.42);
-        background: var(--bg-panel-strong);
-        transform: translateY(-2px);
-    }
-
-    .reel-card__player {
-        position: relative;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: #050505;
-    }
-
-    .reel-card__body {
-        display: grid;
-        align-content: start;
-        gap: 10px;
-        padding: 20px;
-    }
-
-    .reel-card__body h3 {
-        margin: 0;
-        color: var(--text-main);
-        font-family: var(--font-display);
-        font-size: var(--title-card);
-        line-height: 1.32;
-    }
-
-    .reel-card__body p {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    .reel-card__meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 8px;
-    }
-
-    .reel-card__meta span,
-    .reel-card__meta em {
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        color: var(--text-muted);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-style: normal;
-        line-height: 1;
-        padding: 5px 9px;
-    }
-
+    .project-card--summary summary {display:block;cursor:pointer;list-style:none}
+    .project-card--summary summary::-webkit-details-marker {display:none}
+    .project-card--summary[open]{--year-alpha:.78;--year-size:12px}
+    .project-card--summary p {font-size:1rem;margin:8px 0 0;line-height:1.65;color:var(--text-muted)}
+    .reel-card__player {background:#050505}
     .reel-card__link {
-        width: fit-content;
-        margin-top: 4px;
-        border: 1px solid rgba(255, 94, 0, 0.52);
-        border-radius: 4px;
-        color: var(--accent);
-        font-size: 0.84rem;
-        font-weight: 760;
-        line-height: 1;
-        padding: 9px 12px;
-        text-decoration: none;
-        transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+        display:inline-flex;
+        position:relative;
+        align-self:center;
+        flex:none;
+        color:var(--text-muted);
+        text-decoration:none;
+    }
+    .reel-card__link::before {content:"";position:absolute;inset:-12px -6px}
+    .reel-card__link:hover {color:var(--text-main)}
+    .tool-preview {
+        background:linear-gradient(135deg,#00f0ff24,transparent 46%),radial-gradient(circle at 78% 22%, #ff5e0038, transparent 14rem),#0b0f12
+    }
+    .anaglyph-preview {background:radial-gradient(ellipse at 25% 56%, #42111d, transparent 54%),radial-gradient(ellipse at 76% 34%,#073748,transparent 58%),#090d16}
+    .document-row {
+        display:flex; align-items:center; gap:clamp(17px,2vw,28px);
+        padding:clamp(16px,2vw,28px); background:linear-gradient(120deg,#062426,#16151e 75%);
+        border-radius:var(--cover-radius);color:#f4f4f1
+    }
+    .document-title {font:600 var(--title-card)/1.5 var(--font-display);overflow-wrap:anywhere}
+    .document-row > svg {margin-left:auto; flex:none}
+    .manual-cover {
+        display:block; position:relative; width:clamp(48px,5.2vw,72px); flex:none;
+        aspect-ratio:.72; border-radius:2px; overflow:hidden; box-shadow:2px 2px 0 #938f83, 3px 3px 0 #373532
     }
 
-    .reel-card__link:hover,
-    .reel-card__link:focus-visible {
-        border-color: var(--accent);
-        background: rgba(255, 94, 0, 0.14);
-        color: var(--text-main);
+    @media(min-width:901px) {
+        .work-row.left-wide {grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+        .work-row.right-wide {grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+        .work-row .card-image,.br-work .br-still {height:var(--cover-height);aspect-ratio:auto}
+        .space-work .card-image {height:calc((100cqw + var(--work-gap)) * 4 / 12 - var(--work-gap));aspect-ratio:auto}
     }
-
-    .reel-item {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 18px;
-        align-items: start;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--bg-panel);
-        color: inherit;
-        padding: 20px;
-        text-decoration: none;
-        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    @media(max-width:900px){
+        .work-row,.tool-grid,.reel-showcase,.reel-list {grid-template-columns:minmax(0,1fr)}
+        .story-card .broadcast-cover {aspect-ratio:4/3}
+        .space-work .card-image {aspect-ratio:1920/804}
     }
-
-    .reel-item:hover {
-        border-color: rgba(255, 94, 0, 0.42);
-        background: var(--bg-panel-strong);
-        transform: translateY(-2px);
+    @media(max-width:660px){
+        .br-still {aspect-ratio:1.52}
+        .br-still img {object-position:26% 50%}
+        .br-still h2 {width:46%;left:5%}
     }
-
-    .reel-item__main {
-        display: grid;
-        gap: 8px;
-        min-width: 0;
+    @media(prefers-reduced-motion:no-preference){
+        .card-image img {transition:filter .32s ease}
     }
-
-    .reel-item strong {
-        color: var(--text-main);
-        font-size: 1.04rem;
-        line-height: 1.35;
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){
+        .project-card:hover .card-image > img {filter:brightness(1) saturate(1)}
     }
-
-    .reel-item small,
-    .reel-meta {
-        color: var(--text-muted);
-        font-size: 0.84rem;
-        line-height: 1.58;
-    }
-
-    .reel-meta,
-    .reel-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .reel-meta {
-        order: 10;
-        align-items: center;
-        gap: 14px;
-        margin-top: 6px;
-    }
-
-    .portfolio-layout .reel-meta :global(.work-date),
-    .portfolio-layout .reel-meta :global(.work-date time) { background:transparent; }
-    .reel-meta > span:last-child {
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        color: var(--text-muted);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        line-height: 1;
-        padding: 5px 9px;
-    }
-
-    .reel-tags em {
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        color: var(--text-muted);
-        font-size: 0.72rem;
-        font-style: normal;
-        line-height: 1;
-        padding: 4px 8px;
-    }
-
-    .file-chip {
-        border-radius: 4px;
-        background: var(--accent);
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        padding: 5px 9px;
-    }
-
-    @media (max-width: 900px) {
-        .tool-grid,
-        .reel-showcase,
-        .reel-list {
-            grid-template-columns: 1fr;
-        }
-    }
-    @media(max-width:355px){
-        :global(body:has(.portfolio-layout) .nav-links){gap:11px}
-        :global(body:has(.portfolio-layout) .nav-links a){font-size:.76rem}
-    }
+    @media (hover:none){.portfolio-layout{--year-alpha:.2}}
 </style>

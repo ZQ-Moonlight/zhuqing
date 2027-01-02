@@ -1,0 +1,34 @@
+---
+import WorkDate from "./WorkDate.astro";
+import type { WorkId } from "../data/workDates";
+
+interface Props {
+  project?: WorkId;
+  cn: string;
+  en: string;
+}
+const { project, cn, en } = Astro.props;
+---
+<span class="credit">
+  <span class="work-name" data-i18n-cn={cn} data-i18n-en={en}>{cn}</span>
+  <slot />
+  {project && <WorkDate project={project} />}
+</span>
+
+<style>
+  .credit {
+    display:flex;
+    align-items:baseline;
+    gap:0 .5rem;
+    padding-top:clamp(14px,1.25vw,20px);
+    color:var(--text-main);
+  }
+  .work-name {
+    display:block;
+    font:600 var(--title-card)/1.5 var(--font-display);
+    letter-spacing:0;
+    overflow-wrap:anywhere;
+    text-wrap:pretty;
+  }
+  .credit :global(.work-date) {margin-inline-start:auto;flex:none}
+</style>

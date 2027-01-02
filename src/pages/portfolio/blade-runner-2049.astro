@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BladeNodes from "../../components/BladeNodes.astro";
+import BladeCredits from "../../components/BladeCredits.astro";
 import { readFileSync } from "node:fs";
 import assets from "../../data/bladeAssets.json";
 import BladeTile from "../../components/BladeTile.astro";
@@ -13,7 +14,7 @@ import "../../styles/film-study.css";
 import "../../styles/blade-runner.css";
 
 const name = "《银翼杀手 2049》仿拍 · 视效与调色";
-const description = "从门厅的冷光，到两次表演合成的一道目光。滚动看四个仿拍镜头的变形、对齐、淡化与调色。";
+const description = "从门厅的冷光，到两次表演合成的一道目光。滚动看四个仿拍镜头的视效与调色，再看片尾的 BLADE RUNNER 如何变成 2049。";
 const still = (key:string) => withBase("/media/portfolio/blade-runner-2049/study/"+key+".webp");
 const original = "https://www.bilibili.com/video/BV1nZMg6XEDq/?p=1";
 const inlineWebp = (key:string) => "data:image/webp;base64," + readFileSync("public/media/portfolio/blade-runner-2049/demo/"+key+".webp").toString("base64");
@@ -27,7 +28,6 @@ const frame=(s:number,key:string)=>withBase("/media/portfolio/blade-runner-2049/
   activePath="/portfolio" backgroundVariant="portfolio" showInteractions={false}>
   <main class="film-study br-study">
     <div class="crumbs contain">
-      <a href={withBase("/portfolio/#blade-runner")}><T cn="作品集" en="Portfolio"/></a>
       <span>2024</span>
     </div>
     <header class="br-hero" data-metal>
@@ -53,6 +53,7 @@ const frame=(s:number,key:string)=>withBase("/media/portfolio/blade-runner-2049/
               aria-label={"镜头 "+pad(i+1)} data-aria-cn={"镜头 "+pad(i+1)} data-aria-en={"Shot "+pad(i+1)}>{pad(i+1)}</a>)}
           </div>
           <a class="br-jump" href="#nodes"><T cn="节点图" en="Nodes"/></a>
+          <a class="br-jump" href="#end-titles"><T cn="片尾" en="Titles"/></a>
           <a class="br-watch" href="#video">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.7v8.6l6.6-4.3Z" fill="currentColor"/></svg>
             <T cn="完整视频" en="Full video"/>
@@ -137,6 +138,7 @@ const frame=(s:number,key:string)=>withBase("/media/portfolio/blade-runner-2049/
       <p><T cn="中间步骤为演示重制，运动划像取自仿拍的调色前素材和成片。" en="Intermediate steps were rebuilt for this demonstration. The moving wipe pairs ungraded footage with the finished recreation."/></p>
       <a class="read-on" href={original} target="_blank" rel="noreferrer"><T cn="在 B 站看完整分解" en="Full breakdown on Bilibili"/> ↗</a>
     </aside>
+    <BladeCredits/>
     <section id="video" class="br-video contain">
       <h2 class="overline mono"><T cn="完整分解视频" en="Full breakdown"/></h2>
       <div class="br-player">

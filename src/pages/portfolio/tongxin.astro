@@ -1,3 +1,6 @@
+---
+import Header from "../../components/Header.astro";
+---
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -10,20 +13,18 @@
 <meta name="theme-color" content="#100c0b">
 <title>无物结同心 · 人物换脸视效分解 | 祝庆 Zhu Qing</title>
 <style is:inline>*{box-sizing:border-box}
-:root{--paper:#fff0d8;--gold:#e7b181;--red:#ec563c;--dim:#bba99a;--line:#efcb9f38;--gap:clamp(20px,5vw,100px);--top:64px;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:var(--top)}
+:root{--paper:#fff0d8;--gold:#e7b181;--red:#ec563c;--dim:#bba99a;--line:#efcb9f38;--gap:clamp(20px,5vw,100px);--top:calc(var(--header-height) + 44px + 2 * var(--return-inset));color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:var(--top)}
 body{margin:0;background:#100c0b;color:var(--paper);font:16px/1.55 "Microsoft YaHei",sans-serif}
 button,a,input{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
 button,h1,h2,p{padding:0;background:none;border:0;margin:0}
 button,a{transition:color .2s}
 button:hover,a:hover{color:var(--gold)}
 i{font:normal 12px/1.3 Consolas,monospace;letter-spacing:.1em}
-header,footer,nav,#home,.heading,.heading>div,.modes,.transport,.picker>div,.eyebrow,.start{display:flex;align-items:center}
-header,footer,.heading,.picker>div{justify-content:space-between}
-header{position:fixed;inset:0 0 auto;z-index:8;height:var(--top);padding:0 var(--gap);background:linear-gradient(#0c0706ba,transparent);transition:background .3s}
-header.solid{background:#100c0bf7;border-bottom:1px solid var(--line)}
-#home{font:bold 20px SimSun,serif;gap:10px}
-#home svg,footer svg{color:var(--red);width:36px;height:36px}
-nav{gap:clamp(16px,3vw,54px);font-size:14px}
+footer,.tx-index, .heading,.heading>div,.modes,.transport,.picker>div,.eyebrow,.start{display:flex;align-items:center}
+footer,.heading,.picker>div{justify-content:space-between}
+footer svg{color:var(--red);width:36px;height:36px}
+.tx-index{position:fixed;inset:var(--header-height) 0 auto;z-index:8;height:calc(var(--top) - var(--header-height));padding:0 var(--page-x);justify-content:flex-end;gap:clamp(16px,3vw,54px);font-size:14px;color:#ffebd1;background:linear-gradient(#0c0706ba,transparent);transition:background .3s}
+.tx-index.solid{background:#100c0bf7;border-bottom:1px solid #efcb9f38}
 #cover{position:relative;height:100vh;height:100svh;min-height:540px;isolation:isolate;overflow:hidden}
 #slides,#slides img,#cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 #slides img{object-fit:cover;object-position:42% 50%;opacity:0;transition:opacity .7s}
@@ -95,11 +96,7 @@ dialog img{max-height:99svh;max-width:100vw;display:block}
 dialog button{position:fixed;top:10px;right:10px;background:#100c0bab;border-radius:50%;width:44px;height:44px;font-size:24px}
 footer{padding:45px 0 55px;color:var(--dim);font-size:14px}
 @media(max-width:740px),(max-aspect-ratio:4/5){
-:root{--top:56px}
-#home{font-size:17px;gap:4px}
-#home svg{width:28px}
-#home i{display:none}
-nav{gap:14px;font-size:13px}
+.tx-index{gap:14px;font-size:13px}
 .copy{left:6%;width:min(86%,520px);top:58%}
 #cover:after{background:linear-gradient(0deg,#100c0b 0%,#100c0bc7 38%,transparent 71%,#100c0b70)}
 #slides img{object-position:60% 50%;height:83%;mask-image:linear-gradient(#000 64%,transparent)}
@@ -119,7 +116,6 @@ nav{gap:14px;font-size:13px}
 #portrait img{aspect-ratio:auto}
 }
 @media(max-height:570px) and (orientation:landscape){
-:root{--top:42px}
 #cover{min-height:420px}
 .pin{display:grid;grid-template-columns:57% 40%;grid-template-rows:32px auto;gap:6px 3%;align-content:center;--w:100%}
 .pin .heading{grid-column:1/-1}
@@ -136,31 +132,49 @@ nav{gap:14px;font-size:13px}
 #slides img:nth-child(3){object-position:85% 50%}
 #slides img:nth-child(5){object-position:40% 50%}
 @media(max-height:570px) and (orientation:landscape){.picker{bottom:10%}}
-@media(max-width:360px){nav{gap:11px;font-size:12px}}
+@media(max-width:360px){.tx-index{gap:11px;font-size:12px}}
 @media(max-height:740px) and (orientation:portrait){.copy{top:61%}.eyebrow{display:none}#slides img{height:78%}.start{margin-top:13px}}
 
 #retouch .stage.lit canvas{filter:brightness(var(--light,1.65)) saturate(var(--color,1))}
 .modes .lift:not([aria-pressed=true]){color:var(--dim)}
-nav a[aria-current]{color:var(--gold)}
-nav a{padding:10px 0}
+.tx-index a[aria-current]{color:var(--gold)}
+.tx-index a{padding:10px 0}
 .strip img{filter:brightness(1.18)}
-@media(max-width:370px){nav{gap:10px}#home svg{width:24px}.heading i{letter-spacing:.05em}.note{font-size:14px}}
+@media(max-width:370px){.tx-index{gap:10px}.heading i{letter-spacing:.05em}.note{font-size:14px}}
 @media(max-height:540px) and (orientation:portrait){.pin{gap:8px}.stage{max-height:calc(100svh - var(--top) - 216px)}}
 @media(max-height:570px) and (orientation:landscape){.modes{justify-content:space-between;gap:4px}.modes button{font-size:13px}.modes .lift{margin:0}.note{min-height:4.65em}}
 @media(prefers-reduced-motion:reduce){.sequence{min-height:0;height:auto}.pin{position:relative;top:auto}}
+
+:root{--text-main:#fff4e4;--text-muted:#d7c5b7;--bg-panel:#fff1;--bg-panel-strong:#fff2;--border:var(--line)}
+:root[data-theme=light]{--paper:#31211e;--dim:#664a3e;--gold:#8c441b;--line:#58211436;--text-main:#31211e;--text-muted:#755544;--red:#b0422c;color-scheme:light}
+:root[data-theme=light] body{color:var(--paper);background:#faf1e6}
+:root[data-theme=light] #cover,:root[data-theme=light] .tx-index{--gold:#e7b181;--red:#ec563c;--paper:#fff0d8;color:var(--paper)}
+:root[data-theme=light] .tx-index.solid{background:#271613}
+:root[data-theme=light] .stage,:root[data-theme=light] #launch,:root[data-theme=light] #portrait{color:#fff0d8}
+.glass-header .logo{letter-spacing:.04em}
+#slides img{top:var(--header-height);height:calc(100% - var(--header-height))}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #slides img{height:calc(84% - var(--header-height))}
+ .tx-index{gap:clamp(8px,3vw,14px);font-size:clamp(12px,3.24vw,14px)}
+ .copy{top:60%}
+ .stage{max-height:max(120px,calc(100svh - var(--top) - 244px))}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .copy{top:calc(45% + 54px)}
+ .stage{max-height:calc(100svh - var(--top) - 52px)}
+ #cover{min-height:505px}
+}
 </style>
 </head>
 <body>
+<Header activePath="/portfolio" />
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="knot" viewBox="-36 -36 72 72"><g fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(45)">
 <rect x="-31" y="-8" width="62" height="16" rx="8"/><rect x="-8" y="-31" width="16" height="62" rx="8"/>
 <rect x="-21" y="-14" width="42" height="28" rx="8"/><rect x="-14" y="-21" width="28" height="42" rx="8"/>
 </g></symbol>
 </defs></svg>
-<header>
-<a href="/portfolio/#tongxin" id="home"><svg><use href="#knot"/></svg>祝庆 <i>ZHU QING</i></a>
-<nav><a href="#study">换脸</a><a href="#retouch">去痣</a><a href="#film">完整视频</a><a href="#crew">剧组照</a></nav>
-</header>
+<nav class="tx-index" aria-label="无物结同心 · 章节"><a href="#study">换脸</a><a href="#retouch">去痣</a><a href="#film">完整视频</a><a href="#crew">剧组照</a></nav>
 <main>
 <section id="cover">
 <div id="slides"><img alt="" class="on" src="/media/portfolio/tongxin/film0.webp" fetchpriority="high"><img alt="" class="" src="/media/portfolio/tongxin/film80.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film188.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film325.webp" fetchpriority="low"><img alt="" class="" src="/media/portfolio/tongxin/film485.webp" fetchpriority="low"></div>
@@ -224,7 +238,7 @@ nav a{padding:10px 0}
 </section>
 <dialog><img src="/media/portfolio/tongxin/crew.webp" alt="剧组合照全幅"><button aria-label="关闭">×</button></dialog>
 </main>
-<footer><a href="#cover">返回片头 ↑</a><svg><use href="#knot"/></svg><a href="/portfolio/">更多作品 ↗</a></footer>
+<footer><a href="#cover">返回片头 ↑</a><svg><use href="#knot"/></svg><a href="/portfolio/#tongxin">更多作品 ↗</a></footer>
 <script is:inline>(()=>{
 'use strict';
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
@@ -335,7 +349,7 @@ function viewer(section,id){
    },id?84:125)
  };
  function update(){
-   const top=$('header').offsetHeight,box=section.getBoundingClientRect();
+   const top=$('.tx-index').getBoundingClientRect().bottom,box=section.getBoundingClientRect();
    if(!active)return;
    if(box.bottom<=top||box.top>=innerHeight)stop();
    if(reduced.matches)return;
@@ -363,10 +377,11 @@ function viewer(section,id){
 }
 const viewers=all('.sequence').map(viewer);
 let raf=0;
-const links=all('nav a');
+const links=all('.tx-index a');
 function refresh(){
  raf=0;
- $('header').classList.toggle('solid',scrollY>50);
+ $('.tx-index').classList.toggle('solid',scrollY>50);
+ $('[data-site-header]').classList.toggle('is-scrolled',scrollY>12);
  let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.4).at(-1);
  for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
  for(const v of viewers)v.update()

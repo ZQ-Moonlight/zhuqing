@@ -1,4 +1,6 @@
 ---
+import ProjectReturn from "./ProjectReturn.astro";
+import "../styles/site-header.css";
 import { withBase } from "../lib/paths";
 
 interface Props {
@@ -6,6 +8,8 @@ interface Props {
 }
 
 const { activePath = Astro.url.pathname } = Astro.props;
+
+const project = Astro.url.pathname.match(/\/portfolio\/([^/]+)/)?.[1];
 
 const links = [
     { href: "/", labelCn: "首页 / Home", labelEn: "Home" },
@@ -19,7 +23,7 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="glass-header" data-site-header>
+<header class="glass-header" data-site-header data-case={project}>
     <a class="logo" href={withBase("/")} aria-label="祝庆 Zhu Qing home" data-aria-cn="祝庆 Zhu Qing 首页" data-aria-en="Zhu Qing home">
         <span data-i18n-cn="祝庆 Zhu Qing" data-i18n-en="Zhu Qing">祝庆 Zhu Qing</span><span class="dot">.</span>
     </a>
@@ -30,7 +34,7 @@ const isActive = (href: string) => {
             </a>
         ))}
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换为明亮风格" title="切换风格">
+    <button class="theme-toggle" id={project==="photobook"?"tone":undefined} type="button" data-theme-toggle aria-label="切换为明亮风格" title="切换风格">
         <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"></path>
@@ -41,3 +45,70 @@ const isActive = (href: string) => {
         <span class="sr-only" data-theme-toggle-label>切换为明亮风格</span>
     </button>
 </header>
+{project && <ProjectReturn slug={project} />}
+
+<script is:inline>
+  // The two full-bleed readers also use this header, without the article layout.
+  (() => {
+    const header = document.querySelector("[data-site-header]");
+    const themeToggle = header.querySelector("[data-theme-toggle]");
+    const themeToggleLabel = themeToggle.querySelector("[data-theme-toggle-label]");
+    const book = header.dataset.case === "photobook";
+    const independent = book || header.dataset.case === "tongxin";
+    const root = document.documentElement;
+    const getUiLanguage = () => root.dataset.language === "en" ? "en" : "cn";
+    const stored = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+    function renderTheme(theme) {
+      root.dataset.theme = theme;
+      if (book) root.toggleAttribute("data-night", theme === "dark");
+      if (independent) {
+        const color = document.querySelector('meta[name="theme-color"]');
+        if (color) color.content = book ? (theme==="light" ? "#efeeeb" : "#151515") : (theme==="light" ? "#faf1e6" : "#100c0b");
+      }
+    }
+    function renderLabels(language){
+      const en = language === "en";
+      root.dataset.language = en ? "en" : "cn";
+      if(independent){
+        header.lang = en ? "en" : "zh-CN";
+        header.querySelectorAll("[data-i18n-cn]").forEach(el=>el.textContent=en?el.dataset.i18nEn:el.dataset.i18nCn);
+        document.querySelectorAll("[data-aria-cn]").forEach(el=>el.setAttribute("aria-label",en?el.dataset.ariaEn:el.dataset.ariaCn));
+      }
+      syncThemeLabel();
+    }
+    const syncThemeLabel = () => {
+        const isLight = document.documentElement.dataset.theme === "light";
+        const isEnglish = getUiLanguage() === "en";
+        const label = isEnglish
+            ? isLight
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            : isLight
+              ? "切换为黑暗风格"
+              : "切换为明亮风格";
+        if (themeToggleLabel) themeToggleLabel.textContent = label;
+        themeToggle?.setAttribute("aria-label", label);
+        themeToggle?.setAttribute("title", label);
+        themeToggle?.setAttribute("aria-pressed", String(book ? !isLight : isLight));
+    };
+
+
+    if(independent){
+      const light = book ? stored("zq-photobook") !== "night" : stored("zq-theme") === "light";
+      renderTheme(light ? "light" : "dark");
+      root.dataset.language = stored("zq-language") === "en" ? "en" : "cn";
+    }
+    renderLabels(getUiLanguage());
+    window.addEventListener("zq-language-change", e => renderLabels(e.detail?.language ?? getUiLanguage()));
+    themeToggle.addEventListener("click", () => {
+      const light = root.dataset.theme !== "light";
+      renderTheme(light ? "light" : "dark");
+      try {
+        if(book) localStorage.setItem("zq-photobook", light ? "day" : "night");
+        else localStorage.setItem("zq-theme", root.dataset.theme);
+      } catch {}
+      syncThemeLabel();
+    });
+  })();
+</script>

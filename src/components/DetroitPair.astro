@@ -1,78 +1,53 @@
 ---
 import WorkArtwork from "./WorkArtwork.astro";
-import WorkDate from "./WorkDate.astro";
+import WorkCaption from "./WorkCaption.astro";
+import "../styles/detroit-entry.css";
 import { withBase } from "../lib/paths";
+
 const entries = [
     {
-        name: "作品演示", en: "Project showcase",
-        href: "/portfolio/detroit", image: "/media/portfolio/detroit/images/cover.webp",
-        note: "从废弃场醒来，找回零件，重新站起。看一段完整的 UE5 交互演示。",
-        noteEn: "Follow the playable UE5 sequence from the first wake-up in the junkyard to getting back on your feet.",
-        size: [1672, 941]
+        cn: "底特律：化身为人 · 交互演示", en: "Detroit: Become Human · Showcase",
+        href: "/portfolio/detroit/", image: "/media/portfolio/detroit/images/cover.webp", size: [1672,941]
     },
     {
-        name: "制作拆解", en: "Technical breakdown",
-        href: "/portfolio/ue-cinematics-pipeline", image: "/media/portfolio/ue-cinematics-pipeline/images/cover.webp",
-        note: "回到白模和时间线，逐步拆开过场、扫描、QTE 和雨水材质。",
-        noteEn: "Step through the blockout, Sequencer shots, environment scan, QTEs and rain shaders.",
-        size: [1600, 900]
+        cn: "底特律：化身为人 · 制作拆解", en: "Detroit: Become Human · Breakdown",
+        href: "/portfolio/ue-cinematics-pipeline", image: "/media/portfolio/ue-cinematics-pipeline/images/cover.webp", size: [1600,900]
     }
 ];
 ---
-<section class="pair" id="detroit-pair" aria-labelledby="detroit-pair-title">
-    <div class="pair-title">
-        <div>
-            <div class="pair-meta">
-                <span class="eyebrow" data-i18n-cn="Unreal Engine 5 / 交互复刻" data-i18n-en="Unreal Engine 5 / Interactive recreation">Unreal Engine 5 / 交互复刻</span>
-                <WorkDate project="detroit" />
-            </div>
-            <h2 id="detroit-pair-title" data-i18n-cn="《底特律：化身为人》" data-i18n-en="Detroit: Become Human">《底特律：化身为人》</h2>
-        </div>
-        <span class="chapter" data-i18n-cn="来自死者" data-i18n-en="From the Dead">来自死者</span>
-    </div>
+<section class="pair" id="detroit-pair" aria-label="底特律：化身为人" data-aria-cn="底特律：化身为人" data-aria-en="Detroit: Become Human">
     <div class="pair-grid">
         {entries.map((item,i) => (
-            <a data-cover={i === 0 ? "detroit" : "sequence"} class="panel" href={withBase(item.href)} aria-label={item.name + " · 底特律：化身为人"} data-aria-cn={item.name + " · 底特律：化身为人"} data-aria-en={item.en + " · Detroit: Become Human"}>
+            <a id={i===1 ? "detroit-process" : undefined} data-cover={i === 0 ? "detroit" : "sequence"} class="panel" href={withBase(item.href)}
+                aria-label={item.cn} data-aria-cn={item.cn} data-aria-en={item.en}>
                 <div class="still">
-                    <img src={withBase(item.image)} loading="eager" fetchpriority={i === 0 ? "high" : "auto"} decoding="async" width={item.size[0]} height={item.size[1]} alt="" />
-                    <span class="index">0{i+1} / 02</span>
+                    <img src={withBase(item.image)} loading="eager" fetchpriority={i===0?"high":"auto"} decoding="async" width={item.size[0]} height={item.size[1]} alt="" />
                     <WorkArtwork kind={i === 0 ? "detroit" : "sequence"} />
                 </div>
-                <div class="caption">
-                    <h3><span class="cn">{item.name}</span><span class="en" lang="en">{item.en}</span></h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                </div>
-                <p data-i18n-cn={item.note} data-i18n-en={item.noteEn}>{item.note}</p>
+                <WorkCaption project={i===1?"detroit":undefined} cn={item.cn} en={item.en} />
             </a>
         ))}
     </div>
 </section>
+<script is:inline>
+  // Leave Back, modified clicks, fragments and the other projects alone.
+  window.addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const card = document.querySelector('[data-cover="detroit"]');
+    if (e.activation?.entry?.url !== card?.href || e.activation?.navigationType !== 'push' ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) e.viewTransition.skipTransition();
+  });
+  window.addEventListener('pagereveal', e => e.viewTransition?.skipTransition());
+</script>
 <style>
-    .pair { grid-column:1/-1; --ice:#96daed; padding:clamp(22px,3vw,40px) 0; margin-block:0; border-block:1px solid var(--border); scroll-margin-top:calc(var(--header-height) + 12px) }
-    :global(:root[data-theme="light"]) .pair { --ice:#00607e }
-    .pair-title,.caption,.caption h3 { display:flex;align-items:center;justify-content:space-between;gap:16px }
-    .pair-meta {display:flex;align-items:baseline;gap:3px 18px;flex-wrap:wrap}
-    .pair-title {margin-bottom:23px;align-items:end}
-    .pair h2 {margin:6px 0 0 -.46em;font:600 clamp(1.56rem,2.85vw,2.5rem)/1.36 var(--font-display)}
-    :global(html[lang="en"]) .pair h2{margin-left:0}
-    .eyebrow,.chapter{color:var(--ice);font:550 .74rem/1.6 var(--font-mono);letter-spacing:.095em}
-    .chapter {display:flex;align-items:center;gap:10px;white-space:nowrap;padding-bottom:5px}
-    .chapter::before {content:'';width:7px;aspect-ratio:1;border:1px solid currentColor;transform:rotate(45deg)}
-    .pair-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.9vw,28px)}
-    .panel {min-width:0;text-decoration:none;color:inherit;display:block}
-    .panel:focus-visible{outline:2px solid var(--ice);outline-offset:6px}
-    .still {isolation:isolate;position:relative;overflow:hidden;background:#0a1116;border-radius:5px;aspect-ratio:16/9}
-    .still img{width:100%;height:100%;object-fit:cover;filter:brightness(.92);transition:transform .7s cubic-bezier(.19,1,.22,1),filter .4s}
-    .still .index{position:absolute;z-index:2;top:14px;left:14px;border-left:2px solid #96daed;background:#07131ecc;color:#fff;padding:6px 11px;font:500 11px var(--font-mono);letter-spacing:.08em}
-    .caption {margin:17px 0 7px;gap:8px}
-    .caption h3{margin:0;justify-content:flex-start;flex-wrap:wrap;gap:5px 13px;font:600 clamp(1.13rem,1.6vw,1.4rem)/1.3 var(--font-display)}
-    .en{font:500 .88rem/1.45 var(--font-sans);color:var(--text-muted)}
-    :global(html[lang="en"]) .en{order:-1;font:inherit;color:inherit}
-    :global(html[lang="en"]) .cn{font:500 .86rem/1.4 var(--font-sans);color:var(--text-muted)}
-    .caption svg{color:var(--ice);flex-shrink:0;transition:transform .38s}
-    .panel p{margin:0;color:var(--text-muted);font-size:.95rem;line-height:1.74}
-    .panel:is(:hover,:focus-visible) .still img{filter:brightness(1)}
-    .panel:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}
-    @media(max-width:690px){.pair-grid{grid-template-columns:1fr;gap:28px}.chapter{display:none}.still .index{left:9px;top:9px}.pair-title{margin-bottom:17px}.pair{margin-block:0}.caption{margin-top:14px}.pair h2{font-size:clamp(1.32rem,6vw,1.7rem)}}
-    @media(prefers-reduced-motion:reduce){.panel .still img,.panel svg{transform:none!important;transition:none}}
+    .pair {scroll-margin-top:calc(var(--header-height) + 20px)}
+    .pair-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--work-gap);row-gap:var(--row-gap)}
+    .panel {scroll-margin-top:calc(var(--header-height) + 20px);display:block;min-width:0;text-decoration:none;color:inherit}
+    .panel:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+    .still {position:relative;overflow:hidden;border-radius:var(--cover-radius);background:#0a1116;aspect-ratio:16/9}
+    .still img {display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.94)}
+    .panel:is(:hover,:focus-visible) .still img {filter:brightness(1)}
+    @media(min-width:901px){.still{height:var(--cover-height);aspect-ratio:auto}}
+    @media(max-width:690px){.pair-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:no-preference){.still img{transition:filter .4s}}
 </style>

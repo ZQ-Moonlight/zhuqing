@@ -1,4 +1,5 @@
 ---
+import DetroitHero from "../../components/DetroitHero.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClickToPlayBilibili from "../../components/ClickToPlayBilibili.astro";
 import { withBase } from "../../lib/paths";
@@ -33,36 +34,26 @@ const detroitStructuredData = {
     preloadImage="/media/portfolio/detroit/images/cover.webp"
     structuredData={detroitStructuredData}
 >
-    <section class="case-hero">
-        <img src={withBase("/media/portfolio/detroit/images/cover.webp")} alt="Detroit UE5 recreation cover" loading="eager" fetchpriority="high" />
-        <div class="case-hero__overlay" data-reveal>
-            <a class="case-back-link" href={withBase("/portfolio")} data-i18n-cn="返回作品集 / Works" data-i18n-en="Back to Works">返回作品集 / Works</a>
-            <span class="eyebrow" data-i18n-cn="UE5 交互复盘 / Case Study" data-i18n-en="UE5 Interactive Case Study">UE5 交互复盘 / Case Study</span>
-            <h1>《底特律：化身为人》“来自死者”片段</h1>
-            <p>一段围绕人物操控、动画播放、自定义 QTE 与关卡序列互动搭建的虚幻引擎交互式体验。</p>
-            <div class="case-meta">
-                <span>UE5 交互复刻</span>
-                <span>Case Study</span>
-                <span>2025.01</span>
-            </div>
-        </div>
-    </section>
+    <DetroitHero />
 
-    <nav class="chapter-nav" aria-label="Case study chapters">
-        <a href="#intro">项目背景</a>
-        <a href="#video">演示视频</a>
-        <a href="#pipeline">技术拆解</a>
-        <a href="#gallery">场景截图</a>
-        <a href="#tech">技术实现</a>
-        <a href="#lessons">复盘</a>
-        <a href="#credits">致谢</a>
+    <nav class="chapter-nav" aria-label="章节" data-aria-cn="章节" data-aria-en="Case study chapters">
+        <a href="#intro" data-i18n-cn="项目背景" data-i18n-en="Overview">项目背景</a>
+        <a href="#pipeline" data-i18n-cn="技术拆解" data-i18n-en="Breakdown">技术拆解</a>
+        <a href="#video" data-i18n-cn="演示视频" data-i18n-en="Demo">演示视频</a>
+        <a href="#gallery" data-i18n-cn="场景截图" data-i18n-en="Stills">场景截图</a>
+        <a href="#tech" data-i18n-cn="技术实现" data-i18n-en="Techniques">技术实现</a>
+        <a href="#lessons" data-i18n-cn="复盘" data-i18n-en="Reflection">复盘</a>
+        <a href="#credits" data-i18n-cn="致谢" data-i18n-en="Credits">致谢</a>
     </nav>
+    <script>
+        import "../../scripts/detroitChapters";
+    </script>
 
     <main class="case-content">
         <section id="intro" class="case-section" data-reveal>
             <h2>项目内容介绍<span>01</span></h2>
             <div class="text-block">
-                <p class="lead">本项目实现了人物操控、动画播放、自定义 QTE（快速反应事件）与关卡序列互动，目标是复刻《底特律：化身为人》中马库斯从废弃垃圾场坑洞中重获新生的片段体验。</p>
+                <p class="lead">2025 年 1 月，我用 Unreal Engine 5 复刻了《底特律：化身为人》的“来自死者”片段。项目实现了人物操控、动画播放、自定义 QTE（快速反应事件）与关卡序列互动，串联起马库斯在废弃垃圾场重获新生的过程。</p>
                 <p>玩家将扮演马库斯（Markus），一位觉醒了自我意识的仿生人。在经历重重变故后，他被遗弃在荒芜的废弃垃圾场坑洞中，身体严重受损，四周散落着其他破损的仿生人部件。</p>
                 <ol class="flow-list">
                     <li>玩家需要调查周围环境，帮助马库斯获得修复视觉所需的眼睛组件。</li>
@@ -218,7 +209,7 @@ const detroitStructuredData = {
                 <h2 data-i18n-cn="继续查看作品集" data-i18n-en="Continue Browsing Works">继续查看作品集</h2>
                 <p data-i18n-cn="回到作品集大厅，查看更多影视后期、数字人与虚幻引擎相关项目。" data-i18n-en="Return to the works index for more post-production, digital-human, and Unreal Engine projects.">回到作品集大厅，查看更多影视后期、数字人与虚幻引擎相关项目。</p>
             </div>
-            <a href={withBase("/portfolio")} data-i18n-cn="返回作品集" data-i18n-en="Back to Works">返回作品集</a>
+            <a href={withBase("/portfolio/#detroit-pair")} data-i18n-cn="返回作品集" data-i18n-en="Back to Works">返回作品集</a>
         </section>
     </main>
 
@@ -226,106 +217,6 @@ const detroitStructuredData = {
 </BaseLayout>
 
 <style>
-    .case-hero {
-        position: relative;
-        z-index: 10;
-        min-height: 86vh;
-        display: grid;
-        align-items: end;
-        overflow: hidden;
-        background: #000;
-    }
-
-    .case-hero img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: brightness(0.43) contrast(1.13) saturate(0.82);
-    }
-
-    .case-hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-            linear-gradient(0deg, rgba(5, 5, 5, 0.94), rgba(5, 5, 5, 0.2) 46%, rgba(5, 5, 5, 0.68)),
-            linear-gradient(90deg, rgba(5, 5, 5, 0.78), transparent 66%);
-    }
-
-    .case-hero__overlay {
-        position: relative;
-        z-index: 2;
-        width: min(880px, 100%);
-        padding: calc(var(--header-height) + 80px) var(--page-x) 12vh;
-    }
-
-    .case-back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        width: fit-content;
-        margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 999px;
-        background: rgba(5, 5, 5, 0.54);
-        color: #fff;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        letter-spacing: 0.04em;
-        padding: 8px 13px;
-        text-decoration: none;
-        transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-    }
-
-    .case-back-link::before {
-        content: "\2190";
-        color: var(--accent);
-        font-size: 0.92rem;
-        line-height: 1;
-    }
-
-    .case-back-link:hover {
-        border-color: rgba(255, 94, 0, 0.58);
-        background: rgba(255, 94, 0, 0.2);
-        color: #fff;
-    }
-
-    .case-hero h1 {
-        margin: 14px 0 18px;
-        color: #fff;
-        font-family: var(--font-display);
-        font-size: var(--title-article);
-        line-height: 1.06;
-        letter-spacing: 0;
-        text-wrap: balance;
-    }
-
-    .case-hero p {
-        margin: 0;
-        color: #d2d2d4;
-        font-size: var(--text-lead);
-        line-height: 1.78;
-    }
-
-    .case-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-        margin-top: 26px;
-        color: #d4d4d8;
-        font-size: 0.86rem;
-        font-family: var(--font-mono);
-        letter-spacing: 0.04em;
-    }
-
-    .case-meta span:not(:last-child)::after {
-        content: "/";
-        margin-left: 18px;
-        color: var(--text-dim);
-    }
-
     .chapter-nav {
         position: sticky;
         top: var(--header-height);
@@ -333,21 +224,41 @@ const detroitStructuredData = {
         display: flex;
         justify-content: center;
         gap: clamp(14px, 3vw, 34px);
-        padding: 14px var(--page-x);
+        padding: 0 var(--page-x);
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
-        background: rgba(5, 5, 5, 0.82);
-        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg-base) 97%, transparent);
+        --chapter: #a6d2ff;
+        scrollbar-width: none;
     }
-
+    :global(html[data-theme="light"]) .chapter-nav { --chapter:#235296 }
+    .chapter-nav::-webkit-scrollbar {display:none}
     .chapter-nav a {
+        position:relative;
+        display: flex;
+        align-items:center;
+        min-height:50px;
+        flex:none;
         color: var(--text-muted);
         font-size: 0.86rem;
         text-decoration: none;
         transition: color 180ms ease;
     }
 
-    .chapter-nav a:hover {
+    .chapter-nav a::after {
+        content:"";
+        position:absolute;
+        inset:auto 0 0;
+        height:2px;
+        background:var(--chapter);
+        transform:scaleX(0);
+    }
+    .chapter-nav a[aria-current="location"] {color:var(--chapter)}
+    .chapter-nav a[aria-current="location"]::after {transform:scaleX(1)}
+    @media(prefers-reduced-motion:no-preference){
+        .chapter-nav a::after{transition:transform 190ms ease}
+    }
+    .chapter-nav a:hover,.chapter-nav a:focus-visible {
         color: var(--text-main);
     }
 
@@ -656,7 +567,7 @@ const detroitStructuredData = {
         color: #fff;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
         .chapter-nav {
             justify-content: flex-start;
             overflow-x: auto;
@@ -665,7 +576,9 @@ const detroitStructuredData = {
         .chapter-nav a {
             white-space: nowrap;
         }
+    }
 
+    @media (max-width: 760px) {
         .masonry-grid,
         .tech-grid {
             grid-template-columns: 1fr;
@@ -676,9 +589,5 @@ const detroitStructuredData = {
             flex-direction: column;
         }
 
-        .case-meta span:not(:last-child)::after {
-            content: "";
-            margin-left: 0;
-        }
     }
 </style>

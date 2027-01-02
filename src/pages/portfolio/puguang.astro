@@ -34,7 +34,7 @@ const structuredData = {
         <div class="store-backdrop" aria-hidden="true"><img src={wallpaperUrl} alt="" width="2400" height="758" fetchpriority="high" /></div>
         <div class="fireflies" aria-hidden="true">{Array.from({length: 14}, (_, i) => <i style={`--i:${i};left:${(i * 37 + 7) % 97}%;top:${(i * 17 + 11) % 85}%`}></i>)}</div>
         <main class="store-shell">
-            <div class="store-breadcrumb"><a href={withBase("/portfolio/")}>作品集</a><span>/</span><span>扑光：今夜回家</span><button class="effect-toggle" type="button" aria-label="关闭光点效果" aria-pressed="true" title="光点效果" data-effects-toggle><Icon name="spark" /></button></div>
+            <div class="store-breadcrumb"><button class="effect-toggle" type="button" aria-label="关闭光点效果" aria-pressed="true" title="光点效果" data-effects-toggle><Icon name="spark" /></button></div>
             <header class="store-heading">
                 <img src={asset("icon.webp")} alt="" width="56" height="56" class="game-icon" />
                 <div><h1>扑光：今夜回家 <span class="edition">先行服</span></h1><p>借一束光，送它们回家。</p></div>
@@ -74,7 +74,7 @@ const structuredData = {
                 <aside class="creator-note"><span class="sprite sprite--xiaoye" aria-hidden="true"></span><h2>开发者的话</h2><p>偷偷给大家递个小提示：游戏里的制作人名单别着急划走！我们在里面埋了个神秘小彩蛋，期待你们的发现~</p><p class="jam-note">这也是我第一次参加 TapTap GameJam，和 YYS 一起把这个小小的想法做成了可以试玩的游戏。</p><span class="note-signature">ZQ</span></aside>
             </section>
             <figure class="journey-banner"><img src={wallpaperUrl} alt="小叶提着灯，与绒蝶一起走过夜色中的小路" width="2400" height="758" loading="lazy" /></figure>
-            <footer class="store-footer"><a href={withBase("/portfolio/")}>← 返回作品集</a><span>© 2026 祝庆 Zhu Qing</span></footer>
+            <footer class="store-footer"><a href={withBase("/portfolio/#puguang")}>← 返回作品集</a><span>© 2026 祝庆 Zhu Qing</span></footer>
         </main>
         <dialog class="media-dialog" aria-labelledby="large-media-title" data-media-dialog>
             <div class="dialog-heading"><h2 id="large-media-title" data-large-label>宣传片</h2><button type="button" aria-label="关闭放大预览" data-dialog-close><Icon name="close" /></button></div>
@@ -168,10 +168,8 @@ const structuredData = {
     .store-backdrop { position: absolute; z-index: -2; inset: 0 0 auto; height: 820px; overflow: hidden; pointer-events: none; }
     .store-backdrop img { width: 100%; height: 570px; object-fit: cover; opacity: .31; filter: blur(1px) saturate(.8); mask-image: linear-gradient(#000 20%, transparent 100%); }
     .store-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #101d257a, transparent 70%), linear-gradient(0deg,#101d25,transparent 70%); }
-    .store-shell { position: relative; width: min(1180px, calc(100% - 80px)); margin: auto; padding-top: calc(var(--header-height) + 32px); }
-    .store-breadcrumb { display: flex; gap: 11px; align-items: center; color: #9eafb9; font-size: 12px; }
-    .store-breadcrumb a { color: inherit; text-decoration: none; }
-    .store-breadcrumb a:hover { color: var(--mint); }
+    .store-shell { position: relative; width: min(1180px, calc(100% - 80px)); margin: auto; padding-top: calc(var(--header-height) + var(--return-inset) + 4px); }
+    .store-breadcrumb { display:flex;align-items:center }
     .effect-toggle { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; color: var(--gold); background: #182b32b0; border: 1px solid var(--store-line); border-radius: 50%; cursor: pointer; }
     .effect-toggle[aria-pressed="false"] { color: #8a9ca3; }
     .effect-toggle :global(svg) { width: 17px; height: 17px; }
@@ -261,6 +259,6 @@ const structuredData = {
     @media (prefers-reduced-motion: reduce) { .fireflies { display: none; } .heading-moth { animation: none; } .puguang-store :global(*) { transition: none !important; scroll-behavior: auto !important; } }
     @media (min-width: 1600px) { .store-shell { width: min(1280px, calc(100% - 120px)); } .store-top { grid-template-columns: minmax(0,1fr) 350px; } .store-details { grid-template-columns: minmax(0,1fr) 350px; } }
     @media (max-width: 1000px) { .store-shell { width: calc(100% - 48px); } .store-top { grid-template-columns: minmax(0,1fr) 280px; gap: 20px; } .store-details { grid-template-columns: minmax(0,1fr) 280px; gap: 30px; } .game-intro { font-size: 12px; margin-top: 12px; } .media-thumbnails button { flex-basis: 105px; } }
-    @media (max-width: 760px) { .store-shell { width: calc(100% - 36px); padding-top: calc(var(--header-height) + 22px); } .store-heading { margin-top: 20px; gap: 12px; } .game-icon { width: 47px; height: 47px; border-radius: 10px; } .store-heading h1 { font-size: 22px; gap: 8px; } .store-heading p { font-size: 11px; } .heading-moth { display: none; } .store-top { display: flex; flex-direction: column; gap: 24px; } .gallery,.game-summary { width: 100%; } .game-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; } .summary-cover { grid-column: 1; grid-row: 1 / 3; } .game-intro { grid-column: 2; margin: 0 0 12px; } .game-facts { grid-column: 2; } .game-tags { grid-column: 1 / -1; margin: 15px 0; } .play-cta,.browser-play { grid-column: 1 / -1; } .store-details { grid-template-columns: 1fr; gap: 65px; margin-top: 35px; } .creator-note { margin-top: 0; } .sprite--xiaoye { right: 10px; } .store-breadcrumb { font-size: 11px; gap: 8px; } .effect-toggle { width: 34px; height: 34px; } .store-footer { flex-wrap: wrap; } }
+    @media (max-width: 760px) { .store-shell { width: calc(100% - 36px); } .store-heading { margin-top: 20px; gap: 12px; } .game-icon { width: 47px; height: 47px; border-radius: 10px; } .store-heading h1 { font-size: 22px; gap: 8px; } .store-heading p { font-size: 11px; } .heading-moth { display: none; } .store-top { display: flex; flex-direction: column; gap: 24px; } .gallery,.game-summary { width: 100%; } .game-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; } .summary-cover { grid-column: 1; grid-row: 1 / 3; } .game-intro { grid-column: 2; margin: 0 0 12px; } .game-facts { grid-column: 2; } .game-tags { grid-column: 1 / -1; margin: 15px 0; } .play-cta,.browser-play { grid-column: 1 / -1; } .store-details { grid-template-columns: 1fr; gap: 65px; margin-top: 35px; } .creator-note { margin-top: 0; } .sprite--xiaoye { right: 10px; } .store-breadcrumb { font-size: 11px; gap: 8px; } .effect-toggle { width: 34px; height: 34px; } .store-footer { flex-wrap: wrap; } }
     @media (max-width: 460px) { .store-shell { width: calc(100% - 28px); } .store-heading h1 { font-size: 20px; } .edition { font-size: 9px; padding: 2px 5px; } .store-heading p { letter-spacing: .025em; } .game-summary { display: block; } .summary-cover { display: none; } .game-intro { font-size: 13px; margin: 0 0 16px; } .stage-play > span { width: 50px; height: 50px; } .stage-play :global(svg) { width: 24px; height: 24px; } .media-thumbnails button { flex-basis: 103px; } .gallery-arrow { width: 24px; } .gallery-controls { gap: 5px; } .game-tags { margin-bottom: 20px; } .game-motto { font-size: 18px; } .official-copy :global(p) { font-size: 13px; } .journey-banner img { min-height: 150px; object-fit: cover; object-position: 68% center; } }
 </style>
